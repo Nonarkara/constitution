@@ -9,6 +9,7 @@ import { PageAction } from "./PageAction";
 import { palaceFor } from "@/lib/palace";
 import { citeFor, newsHomes } from "@/lib/news-palace";
 import {
+  eligibleHeadlines,
   filterHeadlines,
   parseNewsSnapshot,
   topicCounts,
@@ -77,7 +78,7 @@ export function NewsDesk() {
   // the shape of the edition.
   const all = useMemo(
     () =>
-      [...snapshot.headlines].sort((a, b) =>
+      eligibleHeadlines(snapshot.headlines).sort((a, b) =>
         (b.publishedAt || "").localeCompare(a.publishedAt || ""),
       ),
     [snapshot.headlines],

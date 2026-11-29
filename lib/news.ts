@@ -25,7 +25,7 @@ export const topics = [
     th: "รัฐธรรมนูญ",
     en: "Constitution",
     zh: "宪法",
-    terms: ["รัฐธรรมนูญ", "constitution"],
+    terms: ["รัฐธรรมนูญ", "รธน.", "รธน", "constitution"],
   },
   {
     id: "referendum",
@@ -39,9 +39,9 @@ export const topics = [
     th: "กฎหมาย",
     en: "Legislation",
     zh: "立法",
-    terms: ["กฎหมาย", "พ.ร.บ.", "พ.ร.ก.", "ร่างพรบ", "legislation"],
+    terms: ["กฎหมาย", "พ.ร.บ.", "พ.ร.ก.", "พรบ.", "พรก.", "ร่างพรบ", "พระราชบัญญัติ", "พระราชกำหนด", "ราชกิจจานุเบกษา", "legislation"],
   },
-  { id: "court", th: "ศาล", en: "Courts", zh: "法院", terms: ["ศาล", "court"] },
+  { id: "court", th: "ศาล", en: "Courts", zh: "法院", terms: ["ศาล", "คำพิพากษา", "คำวินิจฉัย", "ยื่นฟ้อง", "court"] },
   {
     id: "parliament",
     th: "รัฐสภา",
@@ -55,6 +55,8 @@ export const topics = [
       "ส.ส.",
       "สส.",
       "สว.",
+      "ซักฟอก",
+      "อภิปรายไม่ไว้วางใจ",
       "parliament",
     ],
   },
@@ -77,14 +79,14 @@ export const topics = [
     th: "งบประมาณ",
     en: "Budget",
     zh: "预算",
-    terms: ["งบประมาณ", "budget"],
+    terms: ["งบประมาณ", "ร่างงบ", "budget"],
   },
   {
     id: "military",
     th: "กองทัพ",
     en: "Military",
     zh: "军队",
-    terms: ["กองทัพ", "ทหาร", "military"],
+    terms: ["กองทัพ", "ทหาร", "กฎอัยการศึก", "military", "martial law"],
   },
 ] as const;
 export type Headline = {
@@ -110,12 +112,25 @@ export type NewsSnapshot = {
   headlines: Headline[];
   sources: FeedHealth[];
 };
+
+// A job title (MP, soldier, judge) can still tag a relevant headline. It is
+// not an editorial reason to admit campaign or routine government coverage.
+const legalCue = /รัฐธรรมนูญ|รธน\.?|ประชามติ|กฎหมาย|ร่าง\s*(?:พ\.?ร\.?บ\.?|งบ)|พ\.?ร\.?[บก]\.|พระราชบัญญัติ|พระราชกำหนด|ราชกิจจานุเบกษา|คำพิพากษา|คำวินิจฉัย|ศาล(?:รัฐธรรมนูญ|ปกครอง|สั่ง|รับฟ้อง)|ยื่นฟ้อง|คดีฮั้ว|ลงมติ|อภิปรายไม่ไว้วางใจ|ซักฟอก|เลือกตั้งล่วงหน้า|สิทธิมนุษยชน|สิทธิเสรีภาพ|สิทธิชุมชน|กฎอัยการศึก|\b(?:constitution(?:al)?|referendum|legislation|human rights|martial law|court rulings?)\b/iu;
+
 export function headlineTopics(title: string): string[] {
+  if (!legalCue.test(title)) return [];
+  const normalized = title.toLowerCase();
   return topics
-    .filter((t) =>
-      t.terms.some((word) => title.toLocaleLowerCase().includes(word)),
-    )
+    .filter((t) => t.terms.some((word) => normalized.includes(word)))
     .map((t) => t.id);
+}
+
+/** Reapply the current editorial rule to editions saved with older tags. */
+export function eligibleHeadlines(rows: Omit<Headline, "topics">[]): Headline[] {
+  return rows.flatMap((row) => {
+    const tags = headlineTopics(row.title);
+    return tags.length ? [{ ...row, topics: tags }] : [];
+  });
 }
 export function publisherURL(raw: string, host: string): string | null {
   try {

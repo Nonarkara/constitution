@@ -2770,14 +2770,14 @@
       "zh": "把标准与它针对的对象配对：9001管质量、14001管环境、27001管信息安全，只有31000给出适用于任何风险的原则、框架与流程。"
     },
     "explanation": {
-      "th": "ISO 31000 Risk management - Guidelines เป็นแนวทางบริหารความเสี่ยงที่ไม่จำกัดอุตสาหกรรมหรือภาคส่วน ISO 9001 เป็นระบบบริหารงานคุณภาพ ISO 14001 เป็นระบบการจัดการสิ่งแวดล้อม และ ISO/IEC 27001 เป็นระบบบริหารความมั่นคงปลอดภัยสารสนเทศ ซึ่ง แต่ละตัวจัดการความเสี่ยงเพียงด้านเดียว ชื่ออื่นที่ควรรู้คือ COSO ERM ซึ่งเป็นกรอบของ COSO ไม่ใช่มาตรฐาน ISO และ ISO 22301 ว่าด้วยการบริหารความต่อเนื่องทางธุรกิจ",
-      "en": "ISO 31000, Risk management - Guidelines, is a general approach to any type of risk and is not tied to any industry or sector. ISO 9001 covers quality management, ISO 14001 environmental management, and ISO/IEC 27001 information security management, each dealing with one slice of risk. Two other names to know: COSO ERM is COSO's framework, not an ISO standard, and ISO 22301 covers business continuity management.",
-      "zh": "ISO 31000《风险管理 指南》是适用于任何类型风险的通用方法，不限行业或部门。ISO 9001是质量管理体系，ISO 14001是环境管理体系，ISO/IEC 27001是信息安全管理体系，各自只处理某一方面的风险。另外两个应知道的名称：COSO ERM是COSO的框架，不是ISO标准；ISO 22301针对业务连续性管理。"
+      "th": "ISO 31000 Risk management - Guidelines เป็นแนวทางบริหารความเสี่ยงที่ไม่จำกัดอุตสาหกรรมหรือภาคส่วน ISO 9001 เป็นระบบบริหารงานคุณภาพ ISO 14001 เป็นระบบการจัดการสิ่งแวดล้อม และ ISO/IEC 27001 เป็นระบบบริหารความมั่นคงปลอดภัยสารสนเทศ ทั้งสามฉบับมีขอบเขตเฉพาะด้าน ชื่ออื่นที่ควรรู้คือ COSO ERM ซึ่งเป็นกรอบของ COSO ไม่ใช่มาตรฐาน ISO และ ISO 22301 ว่าด้วยการบริหารความต่อเนื่องทางธุรกิจ",
+      "en": "ISO 31000, Risk management - Guidelines, is a general approach to any type of risk and is not tied to any industry or sector. ISO 9001 covers quality management, ISO 14001 environmental management, and ISO/IEC 27001 information security management. These are standards for specific management systems. Two other names to know: COSO ERM is COSO's framework, not an ISO standard, and ISO 22301 covers business continuity management.",
+      "zh": "ISO 31000《风险管理 指南》是适用于任何类型风险的通用方法，不限行业或部门。ISO 9001是质量管理体系，ISO 14001是环境管理体系，ISO/IEC 27001是信息安全管理体系。这三项标准各有特定的管理领域。另外两个应知道的名称：COSO ERM是COSO的框架，不是ISO标准；ISO 22301针对业务连续性管理。"
     },
     "source": {
       "title": "ISO 31000:2018 Risk management - Guidelines",
-      "url": "https://www.iso.org/standard/65694.html",
-      "asOf": "2023"
+      "url": "https://www.iso.org/standard/31000",
+      "asOf": "2026-11"
     }
   },
   {
@@ -2822,14 +2822,14 @@
       "zh": "全部差别就在“指南”还是“要求”：能被认证的ISO标准必须属于要求类，因此31000可作审核指引，却无法自身取得认证。"
     },
     "explanation": {
-      "th": "ISO ระบุว่า ISO 31000 ใช้เพื่อการรับรองไม่ได้ แต่ให้แนวทางสำหรับการตรวจสอบภายใน และภายนอก ตัวลวงที่พบบ่อย คือคิดว่าขอใบรับรองได้เหมือน ISO 9001 ซึ่งเป็นมาตรฐานประเภทข้อกำหนด (Requirements) มาตรฐานนี้ใช้ได้กับความเสี่ยงทุกประเภท และทุกภาค ส่วน ฉบับ 2018 ได้รับการทบทวนและยืนยันให้ใช้ต่อเมื่อปี 2023",
-      "en": "ISO states that ISO 31000 cannot be used for certification but does guide internal and external audit programmes. The common trap is to assume it can be certified like ISO 9001, which is a requirements standard. It applies to any type of risk in any sector. The 2018 edition was reviewed and confirmed in 2023.",
-      "zh": "ISO明确指出ISO 31000不能用于认证，但可为内部和外部审核提供指引。常见陷阱是以为它能像ISO 9001那样认证，而ISO 9001属于\"要求\"类标准。ISO 31000适用于任何类型的风险和任何部门。2018版已于2023年复审并确认继续有效。"
+      "th": "ISO ระบุว่า ISO 31000 ใช้เพื่อการรับรองไม่ได้ แต่ให้แนวทางสำหรับการตรวจสอบภายใน และภายนอก ตัวลวงที่พบบ่อย คือคิดว่าขอใบรับรองได้เหมือน ISO 9001 ซึ่งเป็นมาตรฐานประเภทข้อกำหนด (Requirements) มาตรฐานนี้ใช้ได้กับความเสี่ยงทุกประเภท และทุกภาค ส่วน ฉบับ 2018 ยังเป็นฉบับที่เผยแพร่อยู่ ส่วนฉบับปรับปรุงอยู่ระหว่างจัดทำ",
+      "en": "ISO states that ISO 31000 cannot be used for certification but does guide internal and external audit programmes. The common trap is to assume it can be certified like ISO 9001, which is a requirements standard. It applies to any type of risk in any sector. The 2018 edition remains published while ISO prepares a revision.",
+      "zh": "ISO明确指出ISO 31000不能用于认证，但可为内部和外部审核提供指引。常见陷阱是以为它能像ISO 9001那样认证，而ISO 9001属于\"要求\"类标准。ISO 31000适用于任何类型的风险和任何部门。ISO正在修订这项标准，2018版仍是已发布的版本。"
     },
     "source": {
       "title": "ISO 31000:2018 Risk management - Guidelines",
-      "url": "https://www.iso.org/standard/65694.html",
-      "asOf": "2023"
+      "url": "https://www.iso.org/standard/31000",
+      "asOf": "2026-11"
     }
   },
   {
@@ -3959,9 +3959,9 @@
     ],
     "sections": [],
     "prompt": {
-      "th": "การอนุญาต ให้ผู้ผลิตใช้ตราสัญลักษณ์สิ่งบ่งชี้ทางภูมิศาสตร์ไทย (ตรา GI ไทย) มีอายุกี่ปี",
-      "en": "How long is a producer's permission to use the Thai Geographical Indication (GI) emblem valid?",
-      "zh": "泰国地理标志（GI）标志的使用许可有效期为几年？"
+      "th": "ตามระเบียบ พ.ศ. 2551 ข้อ 12 ผู้ผลิตได้รับอนุญาตให้ใช้ตรา GI ไทยได้นานเท่าไร",
+      "en": "Under clause 12 of the 2008 regulation, how long may a producer use the Thai GI emblem after permission is granted?",
+      "zh": "根据2008年规章第12条，生产者获准使用泰国地理标志（GI）标志后，使用许可有效期为多久？"
     },
     "choices": [
       {
@@ -3992,14 +3992,14 @@
       "zh": "要把两个期限分开：标志使用许可是两年一轮、两年续期一次，为的是让质量管控持续不断；那个长年限属于商标注册，是另一回事。"
     },
     "explanation": {
-      "th": "ระเบียบกรมทรัพย์สินทางปัญญาว่า ด้วยการอนุญาต ให้ใช้ตราสัญลักษณ์สิ่งบ่งชี้ทางภูมิศาสตร์ไทย พ.ศ. 2551 ข้อ 12 กำหนดให้การอนุญาตมีอายุ 2 ปีนับแต่วันที่ได้รับอนุญาต ผู้ผลิตที่จะใช้ต่อต้องขอต่ออายุทุก 2 ปี เพื่อให้มีการตรวจควบคุมคุณภาพต่อเนื่อง (ยังใช้ตามแนวปฏิบัติของกระทรวงพาณิชย์ ณ ปี 2567) ตัวลวงคือ 10 ปี ซึ่งเป็นอายุการจดทะเบียนเครื่องหมายการค้า คนละเรื่องกับการอนุญาตใช้ตรา GI และต้องแยกให้ออกว่าอายุ 2 ปีนี้เป็นอายุ “การอนุญาตใช้ตรา” ไม่ใช่อายุการขึ้นทะเบียนสินค้า GI",
-      "en": "Clause 12 of the Department of Intellectual Property Regulation on Permission to Use the Thai GI Emblem, B.E. 2551 (2008), makes permission valid for 2 years from the date granted. Producers must renew every 2 years so quality control stays continuous (still the Ministry of Commerce practice as of 2024). The trap is 10 years, which is the term of a trademark registration. Note that the 2-year term applies to permission to use the emblem, not to the registration of the GI product itself.",
-      "zh": "泰国知识产权厅《泰国地理标志标志使用许可规章》（佛历2551年/2008年）第12条规定，许可自获准之日起有效期为2年；生产者须每2年申请续期，以确保质量持续受控（截至2024年商务部仍按此执行）。陷阱是10年，那是商标注册的期限。还要分清：2年指的是“标志使用许可”的期限，而不是GI产品登记本身的期限。"
+      "th": "ข้อ 12 ของระเบียบ พ.ศ. 2551 กำหนดอายุการใช้ตรา GI ไทยไว้ 2 ปีนับแต่วันที่ได้รับอนุญาต หากจะใช้ต่อ ต้องขอต่ออายุ ตัวเลข 10 ปีเป็นอายุการจดทะเบียนเครื่องหมายการค้า ส่วนตราส่งเสริมสำหรับสินค้าแปรรูปที่ใช้วัตถุดิบ GI มีประกาศแยกในปี 2569",
+      "en": "Clause 12 of the 2008 regulation gives producers 2 years to use the Thai GI emblem from the date permission is granted. Continued use requires renewal. The 10-year term belongs to trademark registration. DIP issued a separate announcement in 2026 for the promotional emblem for processed goods made with GI ingredients.",
+      "zh": "2008年规章第12条规定，泰国地理标志标志的使用许可自获准之日起有效2年。继续使用须申请续期。10年是商标注册期限。泰国知识产权厅于2026年另行发布公告，规范使用地理标志原料的加工产品专用推广标志。"
     },
     "source": {
-      "title": "ระเบียบกรมทรัพย์สินทางปัญญา ว่าด้วยการอนุญาตให้ใช้ตราสัญลักษณ์สิ่งบ่งชี้ทางภูมิศาสตร์ไทย พ.ศ. 2551 (ข้อ 12); กระทรวงพาณิชย์ km.moc.go.th (2567)",
+      "title": "ระเบียบกรมทรัพย์สินทางปัญญา ว่าด้วยการอนุญาตให้ใช้ตราสัญลักษณ์สิ่งบ่งชี้ทางภูมิศาสตร์ไทย พ.ศ. 2551 (ข้อ 12)",
       "url": "https://qsds.go.th/wp-content/uploads/2017/pdf/2015-06-15-0011.pdf",
-      "asOf": "2024-05"
+      "asOf": "2008"
     }
   },
   {
@@ -4317,14 +4317,14 @@
       "zh": "先记住刻度方向：0是人人相等，1是一人独占全部，所以越接近1表示不平等越严重。"
     },
     "explanation": {
-      "th": "ค่า Gini คำนวณจากเส้นลอเรนซ์ ค่า 0 คือทุกคนมีรายได้ (หรือรายจ่าย) เท่ากันหมด ค่า 1 คือคนเพียงคนเดียวได้ไปทั้งหมด ตัวลวงที่สลับทิศ (ใกล้ 0 = เหลื่อมล้ำมาก) และ “ค่า 1 = เท่ากัน” จึงผิด และ Gini ไม่ได้วัดการเติบโตทางเศรษฐกิจ ตามรายงานของ สศช. (ต.ค. 2567) ค่า Gini ด้านรายได้ของไทยปี 2566 เท่ากับ 0.417 (ลดจาก 0.430 ในปี 2564) และด้านรายจ่ายเท่ากับ 0.335 มาตรา 75 วางแนวให้รัฐจัดระบบเศรษฐกิจ ให้ประชาชนได้รับประโยชน์จากการเติบโต ไปพร้อมกันอย่างทั่ว ถึง และเป็นธรรม",
-      "en": "The Gini coefficient is derived from the Lorenz curve. 0 means everyone has the same income (or spending), and 1 means one person has everything. The reversed option and “1 means equal” are wrong, and Gini does not measure growth. According to NESDC (October 2024), Thailand's income Gini for 2023 was 0.417 (down from 0.430 in 2021) and the expenditure Gini was 0.335. Section 75 directs the State to organise the economy so that people share the benefits of growth broadly and fairly.",
-      "zh": "基尼系数由洛伦兹曲线推算：0表示人人收入（或支出）相同，1表示一人独占全部，因此方向颠倒的选项和“1表示平等”都是错的，基尼系数也不衡量增长。据国家经济与社会发展委员会办公室（2024年10月）报告，泰国2023年收入基尼系数为0.417（低于2021年的0.430），支出基尼系数为0.335。宪法第75条要求国家安排经济制度，使人民普遍而公平地分享增长成果。"
+      "th": "ค่า Gini คำนวณจากเส้นลอเรนซ์ ค่า 0 คือทุกคนมีเท่ากัน ค่า 1 คือคนเดียวได้ทั้งหมด ค่ายิ่งสูงจึงยิ่งเหลื่อมล้ำ ตัวอย่างจากตารางที่ 4 ของ สศช. ค่าด้านรายจ่ายอยู่ที่ 0.335 ในปี 2566 และ 0.333 ในปี 2567 เปรียบเทียบรายจ่ายกับรายจ่าย เพื่ออ่านทิศทาง ให้ถูก มาตรา 75 วางหลักเพื่อแบ่งปันผลของการเติบโต ให้ประชาชนได้ประโยชน์อย่างทั่วถึง และเป็นธรรม",
+      "en": "The Gini coefficient comes from the Lorenz curve. At 0 everyone has the same amount. At 1 one person has everything. In NESDC’s Table 4, Thailand’s expenditure Gini was 0.335 in 2023 and 0.333 in 2024. Compare the same measure across years. Section 75 calls for the benefits of growth to be shared broadly and fairly.",
+      "zh": "基尼系数由洛伦兹曲线推算。0表示每个人所得相同，1表示一人独占全部。泰国国家经济与社会发展委员会办公室报告表4显示，泰国2023年的支出基尼系数为0.335，2024年为0.333。比较不同年份时要用同一个指标。宪法第75条要求人民广泛而公平地分享经济增长的成果。"
     },
     "source": {
-      "title": "ฐานเศรษฐกิจ รายงานผลการวิเคราะห์สถานการณ์ความยากจนและความเหลื่อมล้ำ ปี 2566 ของ สศช. (24 ต.ค. 2567)",
-      "url": "https://www.thansettakij.com/business/economy/610111",
-      "asOf": "2024-10"
+      "title": "สศช. รายงานการวิเคราะห์สถานการณ์ความยากจนและความเหลื่อมล้ำในประเทศไทย ปี 2567 (ตารางที่ 4, หน้า 93)",
+      "url": "https://www.nesdc.go.th/wp-content/uploads/2025/09/Final-Report-2024_as-of-20250912.pdf",
+      "asOf": "2025-09"
     }
   },
   {

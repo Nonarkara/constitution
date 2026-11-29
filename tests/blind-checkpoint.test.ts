@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { readCheckpoint, writeCheckpoint } from "../lib/blind-checkpoint.ts";
 import { startSitting, submitBlind, submitRetry, type Sitting } from "../lib/blind.ts";
 type Stored = { sitting: Sitting; phase: string; earnedId: string | null };
@@ -27,6 +28,15 @@ test("checkpoint restores partial sitting, rejects malformed and changed content
     mutate(corrupt);
     assert.equal(readCheckpoint(JSON.stringify(corrupt), bank), null);
   }
+});
+test("the previously shipped district sitting survives source corrections with the same grading", () => {
+  const published = JSON.parse(readFileSync(new URL("../data/exam-topics.json", import.meta.url), "utf8")) as typeof bank;
+  const sitting = startSitting(published.map((question) => question.id));
+  const first = published[0];
+  const answered = submitBlind(sitting, first.id, first.answer, true);
+  const legacy = JSON.stringify({ version: 1, revision: "vdvbv6", phase: "sit", earnedId: null, sitting: answered });
+  assert.deepEqual(readCheckpoint(legacy, published)?.sitting, answered);
+  assert.equal(readCheckpoint(legacy, [{ ...first, answer: (first.answer + 1) % 4 }, ...published.slice(1)]), null);
 });
 test("review checkpoint keeps misses and earned interstitial independently of first score", () => {
   let s = submitBlind(startSitting(["a", "b"]), "a", 1, false);

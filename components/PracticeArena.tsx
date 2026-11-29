@@ -8,7 +8,8 @@ import { chapters } from "@/lib/outline";
 import { recordAnswer } from "@/lib/learning";
 import { useStudy } from "./Provider";
 import { choiceLetter, fisherYates } from "@/lib/shuffle";
-import { encodeMixedRound, MIXED_CHECKPOINT, parseMixedRound, preparePracticeQuestion, practiceSessionScore } from "@/lib/practice-session";
+import { encodeMixedRound, MIXED_CHECKPOINT, MIXED_RESUME_LABEL, parseMixedRound, preparePracticeQuestion, practiceSessionScore, withMixedRoundLock } from "@/lib/practice-session";
+import { parseProgress } from "@/lib/progress";
 import { tr, sectionLabel, chapterPickerLabel, chapterLabel } from "@/lib/i18n";
 import { buildPracticeQueue } from "@/lib/adaptive";
 import { buildMixedSession, buildSectionSession, MIXED_DRILLS } from "@/lib/mixed";
@@ -35,15 +36,15 @@ export function PracticeArena({ guessFirst = false }: { guessFirst?: boolean } =
 
 function ConstitutionArena() {
   const { lang, progress, save, annotations, ready } = useStudy();
-  const autostarted = useRef(false);
+  const checkpoint = useRef<string | null>(null);
 
   const [mode, setMode] = useState<
     "competition" | "weak" | "sprint" | "real-life" | "endless" | "chapter"
   >("competition");
   const [selectedChapter, setSelectedChapter] = useState<number>(11);
   const [mixed, setMixed] = useState(false);
-  const [checkpointReady, setCheckpointReady] = useState(false);
   const [checkpointError, setCheckpointError] = useState(false);
+  const [roundChanged, setRoundChanged] = useState(false);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLSpanElement>(null);
 
@@ -89,7 +90,7 @@ function ConstitutionArena() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const begin = (items: Question[], isMixed = false) => {
+  const begin = (items: Question[]) => {
     if (!items.length) {
       setSessionNotice(tr(lang, "ยังไม่มีข้อในชุดนี้", "This set has no questions yet.", "这组还没有题目。"));
       setIsActive(false);
@@ -97,7 +98,7 @@ function ConstitutionArena() {
     }
     setSessionNotice("");
     setMode("weak");
-    setMixed(isMixed);
+    setMixed(false);
     setQueue(items.map((question) => preparePracticeQuestion(question)));
     setCurrentIndex(0);
     setSelectedChoice(null);
@@ -107,59 +108,82 @@ function ConstitutionArena() {
     setIsActive(true);
   };
 
-  const startMixed = () => begin(buildMixedSession(questions, progress, Date.now()), true);
-
-  const startSectionDrill = (section: number) => {
-    begin(buildSectionSession(questions, section));
+  const showMixed = (items: Question[], index: number, answers: Record<string, number>, selected: number | null) => {
+    setMode("weak");
+    setMixed(true);
+    setQueue(items);
+    setCurrentIndex(index);
+    setSessionAnswers(answers);
+    setSelectedChoice(selected);
+    setShowExplanation(Object.hasOwn(answers, items[index].id));
+    setSessionCompleted(false);
+    setSessionNotice("");
+    setIsActive(true);
   };
 
+  const readCheckpoint = () => {
+    try { return localStorage.getItem(MIXED_CHECKPOINT); }
+    catch { setCheckpointError(true); return checkpoint.current; }
+  };
+
+  const writeCheckpoint = (raw: string | null) => {
+    try {
+      if (raw === null) localStorage.removeItem(MIXED_CHECKPOINT);
+      else localStorage.setItem(MIXED_CHECKPOINT, raw);
+      checkpoint.current = raw;
+      setCheckpointError(false);
+    } catch { setCheckpointError(true); }
+  };
+
+  const restoreMixed = (raw: string | null) => {
+    checkpoint.current = raw;
+    const saved = raw === null ? null : parseMixedRound(raw, mixedBank);
+    if (!saved) return false;
+    showMixed(saved.queue, saved.index, saved.answers, saved.selected);
+    return true;
+  };
+
+  const startOrResumeMixed = (start: boolean) => {
+    void withMixedRoundLock(() => {
+      setRoundChanged(false);
+      if (restoreMixed(readCheckpoint()) || !start) return;
+      const items = buildMixedSession(questions, progress, Date.now()).map((q) => preparePracticeQuestion(q));
+      if (!items.length) return;
+      writeCheckpoint(encodeMixedRound(mixedBank, items, 0, {}, null));
+      showMixed(items, 0, {}, null);
+    })?.catch(() => setCheckpointError(true));
+  };
+  const startMixed = () => startOrResumeMixed(true);
+
   const openFromQuery = (session: string | null, check: number, section: number) => {
-    if (autostarted.current) return;
-    setCheckpointReady(true);
-    if (!check && (!session || session === "mixed")) {
-      try {
-        const raw = localStorage.getItem(MIXED_CHECKPOINT);
-        const saved = raw && parseMixedRound(raw, mixedBank);
-        if (saved) {
-          autostarted.current = true;
-          setMode("weak");
-          setMixed(true);
-          setQueue(saved.queue);
-          setCurrentIndex(saved.index);
-          setSessionAnswers(saved.answers);
-          setSelectedChoice(saved.selected);
-          setShowExplanation(Object.hasOwn(saved.answers, saved.queue[saved.index].id));
-          setIsActive(true);
-          return;
-        }
-      } catch { setCheckpointError(true); }
-    }
-    if (session === "mixed") {
-      autostarted.current = true;
-      startMixed();
-    } else if (session === "drill" && section) {
-      autostarted.current = true;
-      startSectionDrill(section);
-    } else if (check) {
-      autostarted.current = true;
-      startSession("chapter", check, 5);
-    }
+    if (session === "mixed") startMixed();
+    else if (session === "drill" && section) begin(buildSectionSession(questions, section));
+    else if (check) startSession("chapter", check, 5);
+    else startOrResumeMixed(false);
   };
 
   const currentQ = queue[currentIndex];
   const { correct: score, percentage } = practiceSessionScore(queue, sessionAnswers);
 
-  useEffect(() => {
-    if (!checkpointReady || !mixed) return;
-    try {
-      if (isActive && !sessionCompleted) {
-        localStorage.setItem(MIXED_CHECKPOINT, encodeMixedRound(mixedBank, queue, currentIndex, sessionAnswers, selectedChoice));
-      } else {
-        localStorage.removeItem(MIXED_CHECKPOINT);
+  const updateRound = (index: number, answers: Record<string, number>, selected: number | null, accept: () => void) => {
+    if (!mixed) { accept(); return; }
+    const expected = checkpoint.current;
+    void withMixedRoundLock(() => {
+      if (expected !== checkpoint.current) return;
+      const latest = readCheckpoint();
+      if (latest !== expected) {
+        if (!restoreMixed(latest)) {
+          setMixed(false);
+          setIsActive(false);
+        }
+        setRoundChanged(true);
+        return;
       }
-      setCheckpointError(false);
-    } catch { setCheckpointError(true); }
-  }, [checkpointReady, mixed, isActive, sessionCompleted, queue, currentIndex, sessionAnswers, selectedChoice]);
+      writeCheckpoint(index < queue.length ? encodeMixedRound(mixedBank, queue, index, answers, selected) : null);
+      setRoundChanged(false);
+      accept();
+    })?.catch(() => setCheckpointError(true));
+  };
 
   useEffect(() => {
     if (isActive && !sessionCompleted) questionHeading.current?.focus();
@@ -171,21 +195,33 @@ function ConstitutionArena() {
 
   const submitChoice = () => {
     if (selectedChoice === null || showExplanation || Object.hasOwn(sessionAnswers, currentQ.id)) return;
-    const updated = recordAnswer(progress, currentQ, selectedChoice === currentQ.answer, Date.now());
-    save(updated);
-    setSessionAnswers((prev) => ({ ...prev, [currentQ.id]: selectedChoice }));
-    setShowExplanation(true);
+    const answers = { ...sessionAnswers, [currentQ.id]: selectedChoice };
+    updateRound(currentIndex, answers, selectedChoice, () => {
+      let latestProgress = progress;
+      if (mixed) {
+        try {
+          const raw = localStorage.getItem("constitution-progress");
+          if (raw) latestProgress = parseProgress(JSON.parse(raw)) ?? progress;
+        } catch { /* Keep the current in-memory progress if storage is unavailable. */ }
+      }
+      save(recordAnswer(latestProgress, currentQ, selectedChoice === currentQ.answer, Date.now()));
+      setSessionAnswers(answers);
+      setShowExplanation(true);
+    });
   };
 
   const handleNext = () => {
-    if (currentIndex < queue.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-      setSelectedChoice(null);
-      setShowExplanation(false);
-    } else {
-      setSessionCompleted(true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    const next = currentIndex + 1;
+    updateRound(next, sessionAnswers, null, () => {
+      if (next < queue.length) {
+        setCurrentIndex(next);
+        setSelectedChoice(null);
+        setShowExplanation(false);
+      } else {
+        setSessionCompleted(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
   };
 
   return (
@@ -195,6 +231,7 @@ function ConstitutionArena() {
       </Suspense>
 
       {checkpointError && <p role="status">{tr(lang, "บันทึกรอบฝึกบนเครื่องนี้ไม่ได้", "This device could not save your practice round.", "此设备无法保存本轮练习。")}</p>}
+      {roundChanged && <p className="micro" role="status">{tr(lang, "รอบฝึกเปลี่ยนจากอีกแท็บ แสดงสถานะล่าสุดแล้ว", "Another tab changed this round. You’re seeing the latest state.", "此轮练习已在另一标签页更新。这里显示的是最新进度。")}</p>}
       {!isActive ? (
         <>
           <PracticeTabs />
@@ -205,7 +242,7 @@ function ConstitutionArena() {
               <h1>{tr(lang, "ฝึกตอบ", "Practise", "练习")}</h1>
               <p>{tr(lang, `ฝึกจากตัวบท ${questions.length} ข้อ ข้อที่พลาดจะกลับมาให้ทบทวน`, `Practise with ${questions.length} questions written from the constitution. Review the ones you miss.`, `用依据宪法条文编写的 ${questions.length} 道题练习，答错的题会进入复习。`)}</p>
               <button className="primary practice-start-btn" disabled={!ready} onClick={startMixed}>
-                <span>{tr(lang, "เริ่มรอบฝึกผสม", "Start mixed practice", "开始混合练习")}</span>
+                <span>{mixed && !sessionCompleted ? MIXED_RESUME_LABEL[lang] : tr(lang, "เริ่มรอบฝึกผสม", "Start mixed practice", "开始混合练习")}</span>
                 <span aria-hidden="true">→</span>
               </button>
               <p className="micro">{tr(lang, "รวมข้อที่ถึงกำหนด ข้อที่เคยพลาด แบบฝึกตัวเลข และบัตรคำ", "Mixes due reviews, missed questions, number drills and flashcards.", "混合到期复习、错题、数字练习与闪卡。")}</p>
@@ -387,7 +424,7 @@ function ConstitutionArena() {
               className="btn-exit micro"
               onClick={() => setIsActive(false)}
             >
-              ← {tr(lang, "ออกจากการฝึก", "Exit Practice", "退出练习")}
+              ← {mixed ? tr(lang, "พักรอบฝึก", "Pause round", "暂停本轮") : tr(lang, "ออกจากการฝึก", "Exit Practice", "退出练习")}
             </button>
             <div className="quiz-progress-stats micro mono">
               {mixed && <span>{tr(lang, "รอบฝึกผสม", "Mixed practice", "混合练习")}</span>}
@@ -437,7 +474,7 @@ function ConstitutionArena() {
 
                 return (
                   <label key={idx} className={`choice-card ${choiceStateClass}`}>
-                    <input type="radio" name={`practice-${currentQ.id}`} checked={isSelected} onChange={() => setSelectedChoice(idx)} />
+                    <input type="radio" name={`practice-${currentQ.id}`} checked={isSelected} onChange={() => updateRound(currentIndex, sessionAnswers, idx, () => setSelectedChoice(idx))} />
                     <span className="mono choice-letter">
                       {choiceLetter(lang, idx)}
                     </span>

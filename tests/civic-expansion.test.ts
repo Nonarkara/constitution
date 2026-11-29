@@ -9,7 +9,9 @@ import {
   parseReflection,
 } from "../lib/amendment.ts";
 import {
+  eligibleHeadlines,
   feeds,
+  headlineTopics,
   parseFeed,
   headlineTrends,
   harvestNews,
@@ -186,6 +188,31 @@ test("trends count distinct dated headlines in the actual seven-day window", () 
     { ...base, title: "รัฐธรรมนูญอนาคต", publishedAt: "2026-10-13T00:00:00Z" },
   ];
   assert.equal(headlineTrends(rows, now)[0].count, 1);
+});
+
+test("the legal news edition keeps Thai constitutional shorthand and excludes job titles alone", async () => {
+  const amendment = "กลุ่มผู้หญิงนักปกป้องสิทธิ เรียกร้องให้แก้รธน.";
+  const campaign = "ผู้สมัครลงพื้นที่ขอคะแนน หวังได้เป็นส.ส.อีก";
+  const military = "นายกฯ ไม่ให้ความเห็นกรณีทหารเมียนมาข่มขู่";
+  assert.deepEqual(headlineTopics(amendment), ["constitution", "rights"]);
+  assert.deepEqual(headlineTopics(campaign), []);
+  assert.deepEqual(headlineTopics(military), []);
+  assert.deepEqual(headlineTopics("รัฐสภาลงมติร่าง พ.ร.บ. งบประมาณ"), ["legislation", "parliament", "budget"]);
+  const base = parseFeed(xml(item("รัฐธรรมนูญ")), feeds[0], now)[0];
+  const earlierEdition = [
+    { ...base, title: campaign, topics: ["parliament"] },
+    { ...base, url: base.url + "2", title: amendment, topics: ["rights"] },
+  ];
+  assert.deepEqual(eligibleHeadlines(earlierEdition).map((row) => row.topics), [["constitution", "rights"]]);
+  const { db, sqlite } = database();
+  try {
+    await storeSnapshot(db, { generatedAt: now.toISOString(), headlines: earlierEdition, sources: [] });
+    const current = await readSnapshot(db);
+    assert.deepEqual(current.headlines.map((row) => row.title), [amendment]);
+    assert.deepEqual(current.headlines[0].topics, ["constitution", "rights"]);
+  } finally {
+    sqlite.close();
+  }
 });
 test("one source failure does not erase other news or prior successful harvest timestamps", async () => {
   const fake: typeof fetch = async (input) => {

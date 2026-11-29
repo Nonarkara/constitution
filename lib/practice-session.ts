@@ -20,6 +20,13 @@ export function practiceSessionScore(
 }
 
 export const MIXED_CHECKPOINT = "constitution-mixed-round-v1";
+export const MIXED_RESUME_LABEL = { th: "ฝึกผสมต่อ", en: "Resume mixed practice", zh: "继续混合练习" } as const;
+
+// Older browsers still compare the saved value before writing.
+export function withMixedRoundLock(update: () => void) {
+  if (navigator.locks) return navigator.locks.request(MIXED_CHECKPOINT, update);
+  update();
+}
 
 type MixedQuestion = { id: string; choices: readonly unknown[]; answer: number };
 

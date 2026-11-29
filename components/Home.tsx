@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { questionIndex } from "@/lib/outline";
 import { dueQuestions } from "@/lib/learning";
@@ -10,6 +10,7 @@ import { tr } from "@/lib/i18n";
 import { knowSummary, sectionSignals } from "@/lib/knowledge";
 import { RIGHT_GROUPS } from "@/lib/rights";
 import { StudyArt } from "./StudyArt";
+import { MIXED_CHECKPOINT, MIXED_RESUME_LABEL, parseMixedRound } from "@/lib/practice-session";
 
 // Counted from the data, never typed in. These were both wrong as literals
 // once: the homepage said 10 guide chapters (there are 13) and 22 civic
@@ -18,7 +19,40 @@ const GUIDE_CHAPTERS = GUIDE.length;
 const RIGHTS_COUNT = RIGHT_GROUPS.reduce((n, g) => n + g.ids.length, 0);
 
 export function Home() {
-  const { lang, progress, read, annotations, marks } = useStudy();
+  const { lang, progress, read, annotations, marks, ready } = useStudy();
+  const [resumable, setResumable] = useState<{ question: number; total: number } | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    let generation = 0;
+    const refresh = async () => {
+      const current = ++generation;
+      try {
+        const raw = localStorage.getItem(MIXED_CHECKPOINT);
+        if (raw === null) {
+          setResumable(null);
+          return;
+        }
+        const [{ default: bank }, { MIXED_DRILLS }] = await Promise.all([
+          import("@/data/questions.json"),
+          import("@/lib/mixed"),
+        ]);
+        const saved = parseMixedRound(raw, [...bank, ...MIXED_DRILLS]);
+        if (current === generation)
+          setResumable(saved ? { question: saved.index + 1, total: saved.queue.length } : null);
+      } catch {
+        if (current === generation) setResumable(null);
+      }
+    };
+    const sync = (event: StorageEvent) => {
+      if (event.key === MIXED_CHECKPOINT || event.key === null) void refresh();
+    };
+    void refresh();
+    window.addEventListener("storage", sync);
+    return () => {
+      generation++;
+      window.removeEventListener("storage", sync);
+    };
+  }, [ready]);
   const plan = useMemo(() => {
     const last = Object.entries(read).sort((a, b) => b[1] - a[1])[0];
     const due = dueQuestions(questionIndex, progress, Date.now()).length;
@@ -45,13 +79,15 @@ export function Home() {
   const guide = GUIDE.find((item) => target.href.endsWith(`/${item.slug}/`));
   const guideIndex = guide ? GUIDE.indexOf(guide) + 1 : 1;
   const label =
-    target.kind === "review"
+    resumable ? MIXED_RESUME_LABEL[lang]
+    : target.kind === "review"
       ? tr(lang, `ทบทวน ${plan.due} ข้อ`, `Review ${plan.due} ${plan.due === 1 ? "question" : "questions"}`, `复习 ${plan.due} 道题`)
       : target.kind === "drill"
         ? tr(lang, `ฝึกมาตรา ${target.section}`, `Practise section ${target.section}`, `练习第 ${target.section} 条`)
         : tr(lang, `อ่านบทที่ ${guideIndex}`, `Read chapter ${guideIndex}`, `阅读第 ${guideIndex} 章`);
   const topic =
-    target.kind === "drill"
+    resumable ? tr(lang, `ข้อ ${resumable.question} จาก ${resumable.total}`, `Question ${resumable.question} of ${resumable.total}`, `第 ${resumable.question} 题，共 ${resumable.total} 题`)
+    : target.kind === "drill"
       ? tr(lang, `เคยตอบผิด ${plan.misses} ข้อ`, `${plan.misses} missed ${plan.misses === 1 ? "question" : "questions"}`, `答错过 ${plan.misses} 道题`)
       : guide?.title[lang];
 
@@ -66,7 +102,7 @@ export function Home() {
             {tr(lang, "สมุดเรียนรัฐธรรมนูญ", "Constitutional Notebook", "宪法学习笔记")}
           </span>
           <h1>{tr(lang, "ค่อย ๆ อ่าน\nค่อย ๆ เข้าใจ", "One section.\nOne small step.", "一条一条读，\n一点一点懂。")}</h1>
-          <Link className="primary hero-cta" href={target.href} aria-describedby={topic ? "cover-topic" : undefined}>
+          <Link className="primary hero-cta" href={resumable ? "/practice/" : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
             {label}
             <span aria-hidden="true">→</span>
           </Link>

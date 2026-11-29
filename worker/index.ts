@@ -1,5 +1,6 @@
 import {
   harvestNews,
+  eligibleHeadlines,
   type NewsSnapshot,
   type Headline,
   type FeedHealth,
@@ -68,9 +69,9 @@ export async function readSnapshot(db: DB): Promise<NewsSnapshot> {
   const [headlines, sources] = await Promise.all([
     db
       .prepare(
-        "SELECT url,title,source,source_id AS sourceId,published_at AS publishedAt,retrieved_at AS retrievedAt,topics FROM headlines ORDER BY published_at DESC, retrieved_at DESC LIMIT 200",
+        "SELECT url,title,source,source_id AS sourceId,published_at AS publishedAt,retrieved_at AS retrievedAt FROM headlines ORDER BY published_at DESC, retrieved_at DESC LIMIT 400",
       )
-      .all<Omit<Headline, "topics"> & { topics: string }>(),
+      .all<Omit<Headline, "topics">>(),
     db
       .prepare(
         "SELECT id,name,url,checked_at AS checkedAt,last_success AS lastSuccess,status,count FROM feed_health ORDER BY id",
@@ -79,10 +80,7 @@ export async function readSnapshot(db: DB): Promise<NewsSnapshot> {
   ]);
   return {
     generatedAt: new Date().toISOString(),
-    headlines: headlines.results.map((h) => ({
-      ...h,
-      topics: JSON.parse(h.topics),
-    })),
+    headlines: eligibleHeadlines(headlines.results).slice(0, 200),
     sources: sources.results,
   };
 }
@@ -111,7 +109,7 @@ export default {
       // Serve from the edge cache for five minutes so traffic cannot turn into unbounded D1 reads.
       // The edge cache exists on Cloudflare; tests and local runs go straight to D1.
       const cache = (globalThis as unknown as { caches?: { default?: Cache } }).caches?.default;
-      const key = new Request(`https://${url.host}/api/news`);
+      const key = new Request(`https://${url.host}/api/news?edition=legal-cues`);
       // The cache is an optimization. A regional cache failure must not hide
       // a healthy authoritative database response.
       let hit: Response | undefined;

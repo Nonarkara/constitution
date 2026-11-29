@@ -6,19 +6,30 @@ type Phase = "brief" | "sit" | "answers" | "handoff";
 export type Checkpoint = { sitting: Sitting | null; phase: Phase; earnedId: string | null };
 const KEY = "constitution-blind-v1";
 
-// Content changes invalidate answer indices saved against the old question bank.
-function revision(bank: CheckpointQuestion[]): string {
+function revision(value: unknown): string {
   let hash = 2166136261;
-  for (const char of JSON.stringify(bank)) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  for (const char of JSON.stringify(value)) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
   return (hash >>> 0).toString(36);
 }
+
+function gradingRevision(bank: CheckpointQuestion[]): string {
+  return revision(bank.map(({ id, choices, answer }) => [id, choices, answer]));
+}
+
+// The November source corrections changed prompts and explanations while
+// preserving every choice and key in the last shipped whole-bank edition.
+const LEGACY_EDITION = { wholeBank: "vdvbv6", grading: "i4q1nm" };
 
 /** Restore only internally consistent checkpoints; browser storage is untrusted. */
 export function readCheckpoint(raw: string | null, bank: CheckpointQuestion[]): Checkpoint | null {
   if (!raw || raw.length > 100_000) return null;
   try {
     const saved = JSON.parse(raw);
-    if (saved.version !== 1 || saved.revision !== revision(bank)) return null;
+    const grading = gradingRevision(bank);
+    const matches = saved.version === 2 && saved.revision === grading;
+    const legacy = saved.version === 1 && (saved.revision === revision(bank) ||
+      (saved.revision === LEGACY_EDITION.wholeBank && grading === LEGACY_EDITION.grading));
+    if (!matches && !legacy) return null;
     const s = saved.sitting as Sitting;
     const questions = new Map(bank.map(q => [q.id, q]));
     if (!s || !Array.isArray(s.order) || s.order.length !== bank.length || new Set(s.order).size !== bank.length || s.order.some(id => !questions.has(id))) return null;
@@ -56,5 +67,5 @@ export function readCheckpoint(raw: string | null, bank: CheckpointQuestion[]): 
 
 export function writeCheckpoint(storage: Pick<Storage, "setItem" | "removeItem">, checkpoint: Checkpoint, bank: CheckpointQuestion[]): void {
   if (!checkpoint.sitting) storage.removeItem(KEY);
-  else storage.setItem(KEY, JSON.stringify({ version: 1, revision: revision(bank), ...checkpoint }));
+  else storage.setItem(KEY, JSON.stringify({ version: 2, revision: gradingRevision(bank), ...checkpoint }));
 }
