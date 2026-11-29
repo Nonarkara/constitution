@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { preparePracticeQuestion, practiceSessionScore } from "../lib/practice-session.ts";
+import { createBackup, parseBackup } from "../lib/backup.ts";
+import { persistImport } from "../lib/import-storage.ts";
+import { emptyMarks } from "../lib/marks.ts";
 import vm from "node:vm";
 import ts from "typescript";
 const adaptiveModule = { exports: {} as { buildPracticeQueue: (bank: any[], progress: ReturnType<typeof defaultProgress>, mode: "weak") => any[] } };
@@ -68,4 +71,37 @@ test("mixed practice restores question order, option order, score and an unsubmi
   const corrupted = JSON.parse(raw);
   corrupted.order[0][1] = [0, 0, 0, 0];
   assert.equal(parseMixedRound(JSON.stringify(corrupted), originals), null);
+});
+
+test("backup transfers an unfinished mixed round, and older files preserve an existing round", async () => {
+  const { encodeMixedRound, MIXED_CHECKPOINT, parseMixedRound } = await import("../lib/practice-session.ts");
+  const { MIXED_DRILLS } = await import("../lib/mixed.ts");
+  const originals = [bank[0], MIXED_DRILLS[0]];
+  const queue = originals.map((q) => preparePracticeQuestion(q, () => 0));
+  const answers = { [queue[0].id]: queue[0].answer };
+  const mixed = encodeMixedRound(originals, queue, 1, answers, 2);
+  const backup = createBackup(defaultProgress(), emptyMarks(), {}, null, {}, { mixed });
+  const allowed = new Set<string>(originals.map(q => q.id));
+  const data = new Map<string, string>();
+  const storage = {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => { data.set(key, value); },
+    removeItem: (key: string) => { data.delete(key); },
+  };
+  const imported = parseBackup(JSON.parse(JSON.stringify(backup)), allowed);
+  assert.ok(imported);
+  persistImport(storage, imported);
+  assert.deepEqual(parseMixedRound(storage.getItem(MIXED_CHECKPOINT)!, originals), { queue, index: 1, answers, selected: 2 });
+
+  const oldBackup = parseBackup({ ...backup, version: 5, mixed: undefined }, allowed);
+  assert.ok(oldBackup);
+  persistImport(storage, oldBackup);
+  assert.equal(storage.getItem(MIXED_CHECKPOINT), mixed);
+
+  const empty = parseBackup({ ...backup, mixed: null }, allowed);
+  assert.ok(empty);
+  persistImport(storage, empty);
+  assert.equal(storage.getItem(MIXED_CHECKPOINT), null);
+  assert.equal(parseBackup({ ...backup, mixed: {} }, allowed), null);
+  assert.equal(parseBackup({ ...backup, mixed: "x".repeat(100_001) }, allowed), null);
 });

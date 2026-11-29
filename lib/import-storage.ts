@@ -1,4 +1,5 @@
 import type { ImportedBackup } from "./backup";
+import { MIXED_CHECKPOINT } from "./practice-session.ts";
 export const RECOVERY_KEY = "constitution-import-recovery-v1";
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export class ImportStorageError extends Error {
@@ -25,6 +26,7 @@ export function persistImport(storage: Store, backup: ImportedBackup) {
   if (backup.pokklong !== undefined)
     values["pokklong-progress"] = JSON.stringify(backup.pokklong);
   if (backup.blind !== undefined) values["constitution-blind-v1"] = backup.blind;
+  if (backup.mixed !== undefined) values[MIXED_CHECKPOINT] = backup.mixed;
   const previous: Record<string, string | null> = {};
   try {
     for (const key of Object.keys(values)) previous[key] = storage.getItem(key);

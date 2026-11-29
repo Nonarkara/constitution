@@ -7,6 +7,7 @@ import { useStudy } from "./Provider";
 import { tr } from "@/lib/i18n";
 import { questionIndex as questions } from "@/lib/outline";
 import { createBackup, parseBackup } from "@/lib/backup";
+import { MIXED_CHECKPOINT } from "@/lib/practice-session";
 import { eraseLearnerData } from "@/lib/local-data";
 import { loadPokklongProgress } from "@/lib/pokklong";
 import { REFLECTION_KEY } from "@/lib/amendment";
@@ -40,7 +41,11 @@ export function Settings() {
         annotations,
         localStorage.getItem(REFLECTION_KEY),
         read,
-        { pokklong: loadPokklongProgress(), blind: localStorage.getItem("constitution-blind-v1") },
+        {
+          pokklong: loadPokklongProgress(),
+          blind: localStorage.getItem("constitution-blind-v1"),
+          mixed: localStorage.getItem(MIXED_CHECKPOINT),
+        },
       );
       const url = URL.createObjectURL(
         new Blob([JSON.stringify(backup, null, 2)], {

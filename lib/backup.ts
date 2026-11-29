@@ -13,6 +13,7 @@ export type ImportedBackup = {
   read: ReadLog | undefined; // undefined: older file, keep what this device has read
   pokklong?: PokklongProgress; // v5+
   blind?: string | null; // v5+: the unfinished blind exam, re-validated when it is opened
+  mixed?: string | null; // v6+: the unfinished mixed round, re-validated against the question bank on opening
 };
 /** Validate the whole envelope before anything on the device is replaced. */
 export function parseBackup(
@@ -21,7 +22,7 @@ export function parseBackup(
 ): ImportedBackup | null {
   if (!input || typeof input !== "object" || Array.isArray(input)) return null;
   const value = input as Record<string, unknown>;
-  if (![1, 2, 3, 4, 5].includes(value.version as number)) return null;
+  if (![1, 2, 3, 4, 5, 6].includes(value.version as number)) return null;
   const progress = parseProgress(value.progress, allowedIds);
   if (!progress) return null;
   const marks = value.version !== 1 ? parseMarks(value.marks, { strict: true }) : null;
@@ -65,7 +66,7 @@ export function parseBackup(
   }
   let pokklong: PokklongProgress | undefined = undefined;
   let blind: string | null | undefined = undefined;
-  if (value.version === 5) {
+  if ((value.version as number) >= 5) {
     const p = value.pokklong as { answers?: unknown } | undefined;
     if (!p || typeof p !== "object" || !p.answers || typeof p.answers !== "object") return null;
     pokklong = parsePokklong(p);
@@ -73,7 +74,12 @@ export function parseBackup(
     if (value.blind !== null && (typeof value.blind !== "string" || value.blind.length > 100_000)) return null;
     blind = value.blind as string | null;
   }
-  return { progress, marks, annotations, reflection, read, pokklong, blind };
+  let mixed: string | null | undefined;
+  if (value.version === 6) {
+    if (value.mixed !== null && (typeof value.mixed !== "string" || value.mixed.length > 100_000)) return null;
+    mixed = value.mixed;
+  }
+  return { progress, marks, annotations, reflection, read, pokklong, blind, mixed };
 }
 export function createBackup(
   progress: Progress,
@@ -81,14 +87,14 @@ export function createBackup(
   annotations: UserAnnotations,
   rawReflection: string | null,
   read: ReadLog,
-  extra: { pokklong?: PokklongProgress; blind?: string | null } = {},
+  extra: { pokklong?: PokklongProgress; blind?: string | null; mixed?: string | null } = {},
 ) {
   const reflection =
     rawReflection === null ? null : parseReflection(JSON.parse(rawReflection));
   if (rawReflection !== null && !reflection)
     throw new Error("Unreadable reflection; preserve the saved value");
   return {
-    version: 5 as const,
+    version: 6 as const,
     progress,
     marks,
     annotations,
@@ -96,5 +102,6 @@ export function createBackup(
     read,
     pokklong: extra.pokklong ?? { answers: {} },
     blind: extra.blind ?? null,
+    mixed: extra.mixed ?? null,
   };
 }
