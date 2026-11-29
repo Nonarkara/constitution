@@ -19,6 +19,7 @@ export function Settings() {
     applyBackup,
     lang,
     progress,
+    ready,
     save,
     large,
     setLarge,
@@ -98,7 +99,7 @@ export function Settings() {
         <span className="mono action-panel-kicker">
           {tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
         </span>
-        <button className="primary action-panel-cta" onClick={download}>
+        <button className="primary action-panel-cta" onClick={download} disabled={!ready}>
           {tr(
             lang,
             "ส่งออกความก้าวหน้าและบันทึก",
@@ -232,6 +233,7 @@ export function Settings() {
               className="sr-only"
               type="file"
               accept="application/json"
+              disabled={!ready}
               onChange={async (e) => {
                 const f = e.target.files?.[0];
                 if (!f) return;
