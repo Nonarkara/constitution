@@ -4882,6 +4882,12 @@ footer {
   flex-direction: column;
   gap: 4px 20px;
 }
+/* Five one-word choices are a dense group (CLAUDE.md §11.12): label plus
+   padding at 32px, 4px apart — not five 44px slabs with 20px gaps each. */
+.theme-choices .setting-label {
+  min-height: 32px;
+  margin-bottom: 0;
+}
 @container settings-card (min-width: 640px) {
   .theme-choices {
     flex-direction: row;
