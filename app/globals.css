@@ -4888,6 +4888,9 @@ footer {
   min-height: 32px;
   margin-bottom: 0;
 }
+.theme-choices > p {
+  margin-top: 12px;
+}
 @container settings-card (min-width: 640px) {
   .theme-choices {
     flex-direction: row;
