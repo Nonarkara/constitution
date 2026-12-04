@@ -7,85 +7,99 @@
       "key": "index-key@components/AmendmentJourney.tsx",
       "rule": "index-key",
       "file": "components/AmendmentJourney.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/BibleChapter.tsx",
       "rule": "index-key",
       "file": "components/BibleChapter.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/BlindExam.tsx",
       "rule": "index-key",
       "file": "components/BlindExam.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/CheatSheet.tsx",
       "rule": "index-key",
       "file": "components/CheatSheet.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/DotsMap.tsx",
       "rule": "index-key",
       "file": "components/DotsMap.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/Exam.tsx",
       "rule": "index-key",
       "file": "components/Exam.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/GuessFirstCard.tsx",
       "rule": "index-key",
       "file": "components/GuessFirstCard.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/PollNotebook.tsx",
       "rule": "index-key",
       "file": "components/PollNotebook.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/PracticeArena.tsx",
       "rule": "index-key",
       "file": "components/PracticeArena.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/QuestionVisual.tsx",
       "rule": "index-key",
       "file": "components/QuestionVisual.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/Quiz.tsx",
       "rule": "index-key",
       "file": "components/Quiz.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/RuleDiagram.tsx",
       "rule": "index-key",
       "file": "components/RuleDiagram.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "index-key@components/TeachingSteps.tsx",
       "rule": "index-key",
       "file": "components/TeachingSteps.tsx",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     },
     {
       "key": "z-index-guess@scripts/spatial/spatial-falsify.mjs",
       "rule": "z-index-guess",
       "file": "scripts/spatial/spatial-falsify.mjs",
-      "severity": "P1"
+      "severity": "P1",
+      "scope": "file"
     }
   ]
 }
