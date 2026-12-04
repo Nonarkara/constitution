@@ -1,0 +1,91 @@
+{
+  "note": "These findings existed when the design law was adopted in this repository. They are a WORK QUEUE, not a clearance and not a naming. A naming has an owner, a reason, an anchor and an expiry; this file has none of those. Every entry stays here until it is fixed, or until STYLE.md names the choice on purpose (owner, reason, anchor, expiry). The gate does not fail on these, and it does fail on anything new. The key is the rule and the file, not the line: a line moves when the file is edited, and a queue that empties itself when the code shifts is not a queue.",
+  "created": "2026-12-04",
+  "tool": "non-slop",
+  "entries": [
+    {
+      "key": "index-key@components/AmendmentJourney.tsx",
+      "rule": "index-key",
+      "file": "components/AmendmentJourney.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/BibleChapter.tsx",
+      "rule": "index-key",
+      "file": "components/BibleChapter.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/BlindExam.tsx",
+      "rule": "index-key",
+      "file": "components/BlindExam.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/CheatSheet.tsx",
+      "rule": "index-key",
+      "file": "components/CheatSheet.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/DotsMap.tsx",
+      "rule": "index-key",
+      "file": "components/DotsMap.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/Exam.tsx",
+      "rule": "index-key",
+      "file": "components/Exam.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/GuessFirstCard.tsx",
+      "rule": "index-key",
+      "file": "components/GuessFirstCard.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/PollNotebook.tsx",
+      "rule": "index-key",
+      "file": "components/PollNotebook.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/PracticeArena.tsx",
+      "rule": "index-key",
+      "file": "components/PracticeArena.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/QuestionVisual.tsx",
+      "rule": "index-key",
+      "file": "components/QuestionVisual.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/Quiz.tsx",
+      "rule": "index-key",
+      "file": "components/Quiz.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/RuleDiagram.tsx",
+      "rule": "index-key",
+      "file": "components/RuleDiagram.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "index-key@components/TeachingSteps.tsx",
+      "rule": "index-key",
+      "file": "components/TeachingSteps.tsx",
+      "severity": "P1"
+    },
+    {
+      "key": "z-index-guess@scripts/spatial/spatial-falsify.mjs",
+      "rule": "z-index-guess",
+      "file": "scripts/spatial/spatial-falsify.mjs",
+      "severity": "P1"
+    }
+  ]
+}

@@ -13,7 +13,7 @@
     "release": "npm run verify && npm run build && node scripts/check-generated.mjs && npm run check:release && npm run check:slop && npm run check:layout && npm run check:hierarchy && npm run check:sentences && npm run check:data && npm run check:rules && npm run check:thai-phrases && npm run check:illustrations && npm run check:streets && npm run check:spatial-sync && npm run check:spatial",
     "news:harvest": "node --experimental-strip-types scripts/harvest-news.mjs",
     "check:layout": "node scripts/check-layout.mjs",
-    "check:slop": "node .non-slop/bin/non-slop.mjs scan .",
+    "check:slop": "node .non-slop/bin/non-slop.mjs scan . --baseline non-slop-baseline.json --fail-on=P1",
     "check:hierarchy": "node scripts/check-hierarchy.mjs",
     "falsify:hierarchy": "node scripts/falsify-hierarchy.mjs",
     "check:sentences": "node scripts/check-sentence-length.mjs",
@@ -27,7 +27,8 @@
     "build:streets": "node scripts/run-streets.mjs",
     "check:rules": "node scripts/authoring/build-rules.mjs --check",
     "space:thai": "node scripts/authoring/space-thai.mjs",
-    "check:thai-phrases": "node scripts/check-thai-phrases.mjs"
+    "check:thai-phrases": "node scripts/check-thai-phrases.mjs",
+    "check": "npm run check:slop"
   },
   "dependencies": {
     "fast-xml-parser": "^5.12.0",
