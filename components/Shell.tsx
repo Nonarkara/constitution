@@ -69,8 +69,8 @@ function PageNext() {
   const { lang } = useStudy();
   const { path, section, check, drill } = useNavContext();
   const next = nextFor(path, { section, check, drill });
-  // These two directories already present their next destination as an action.
-  if (!next || path === "/library/" || path === "/practice/") return null;
+  // These routes already present the next action within the task.
+  if (!next || path === "/library/" || path === "/practice/" || path === "/case-practice/") return null;
   return (
     <p className="page-next">
       <Link href={next.href}>{next.label[lang]}</Link>

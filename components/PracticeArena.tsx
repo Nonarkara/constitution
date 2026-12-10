@@ -16,6 +16,7 @@ import { buildMixedSession, buildSectionSession, MIXED_DRILLS } from "@/lib/mixe
 import dynamic from "next/dynamic";
 import { TeachingSteps } from "./TeachingSteps";
 import { ExplainBack } from "./LearningCoach";
+import { caseForSections, caseHref } from "@/lib/case-study";
 import { StudyArt } from "./StudyArt";
 import { useHidePageNext } from "./Shell";
 import { PracticeTabs } from "./PracticeTabs";
@@ -163,6 +164,7 @@ function ConstitutionArena() {
   };
 
   const currentQ = queue[currentIndex];
+  const relatedCase = currentQ && mixed && selectedChoice !== currentQ.answer ? caseForSections(currentQ.sections) : undefined;
   const { correct: score, percentage } = practiceSessionScore(queue, sessionAnswers);
 
   const updateRound = (index: number, answers: Record<string, number>, selected: number | null, accept: () => void) => {
@@ -251,6 +253,7 @@ function ConstitutionArena() {
 
           <div className="practice-hub">
             {/* Track 1: Real Exam Simulation & Timed Papers (Top Priority for Passing) */}
+            <Link className="case-entry" href="/case-practice/">{tr(lang, "ลองโจทย์ติ๊กกี้ เปลี่ยนข้อเท็จจริงหนึ่งอย่าง", "Try Tikki’s case. One fact changes", "试做蒂基的案例，只改一个事实")} →</Link>
             <div className="practice-section">
               <div className="practice-section-header">
                 <h2>{tr(lang, "ชุดจับเวลาและแนวข้อสอบ", "Timed papers and exam topics", "计时练习与考试题型")}</h2>
@@ -519,6 +522,7 @@ function ConstitutionArena() {
                       : tr(lang, "ดูสรุปผลคะแนน →", "View Final Score →", "查看考试成绩 →")}
                   </button>
                 </div>
+                {relatedCase && <Link className="case-entry" href={caseHref(relatedCase.id)}>{relatedCase.action[lang]} →</Link>}
                 <QuestionVisual question={currentQ} position={currentIndex} selected={selectedChoice ?? undefined} lang={lang} />
                 <TeachingSteps question={currentQ} selected={selectedChoice ?? undefined}/>
                 <ExplainBack section={currentQ.sections[0]}/>

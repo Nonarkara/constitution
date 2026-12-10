@@ -111,118 +111,62 @@
     }
   ],
   "provenance": {
-    "measuredAt": "2026-11-25T07:55:15.091Z",
-    "measurements": 2562,
-    "routes": 42,
-    "carriedMeasurements": 0,
+    "measuredAt": "2026-12-10T09:43:25.761Z",
+    "measurements": 183,
+    "routes": 3,
+    "carriedMeasurements": 2440,
     "widths": 61,
     "measuredTogether": false,
-    "carriedOver": [],
+    "carriedOver": [
+      "/amend/",
+      "/bible/",
+      "/bible/cabinet/",
+      "/bible/courts/",
+      "/bible/duties-state-policy/",
+      "/bible/exam-method/",
+      "/bible/general-and-king/",
+      "/bible/history/",
+      "/bible/how-to-read/",
+      "/bible/independent-organs/",
+      "/bible/local-and-amendment/",
+      "/bible/organic-laws/",
+      "/bible/parliament/",
+      "/bible/rights/",
+      "/bible/transitory/",
+      "/cheatsheet/",
+      "/cram/",
+      "/exam/",
+      "/flashcards/",
+      "/games/",
+      "/glossary/",
+      "/library/",
+      "/memory/",
+      "/news/",
+      "/notebook/",
+      "/notes/",
+      "/polls/",
+      "/practice/pokklong/",
+      "/read/",
+      "/research/",
+      "/review/",
+      "/rights/",
+      "/section/",
+      "/settings/",
+      "/sources/",
+      "/tikki/",
+      "/topics/",
+      "/along/",
+      "/civic/",
+      "/drills/"
+    ],
+    "skipped": [
+      "/learn/"
+    ],
     "build": {
-      "files": 2047,
-      "exportSha256": "a65406de9c8f4647e1ce09761aebdb7957556a814090daf3a91ef126ff27f932",
-      "recordedAt": "2026-11-25T07:52:30.329Z"
-    },
-    "sweeps": [
-      {
-        "routes": [
-          "/",
-          "/bible/general-and-king/",
-          "/bible/rights/",
-          "/glossary/",
-          "/practice/",
-          "/settings/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:52:16.673Z",
-        "rawSha256": "1a72e57f4ead1e0877503d8fd64a3521f795ba7e74508544b8e860164a125b9d",
-        "raw": "raw-0.json"
-      },
-      {
-        "routes": [
-          "/amend/",
-          "/bible/history/",
-          "/bible/transitory/",
-          "/library/",
-          "/practice/pokklong/",
-          "/sources/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:52:15.309Z",
-        "rawSha256": "27115138414008ee59b622ee861b28a70e81b67ea13d00c4967c0c5f41505460",
-        "raw": "raw-1.json"
-      },
-      {
-        "routes": [
-          "/bible/",
-          "/bible/how-to-read/",
-          "/cheatsheet/",
-          "/memory/",
-          "/read/",
-          "/tikki/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:53:50.313Z",
-        "rawSha256": "aa06dcd77e518a256659761a7322d17b690320dc1ba2c7c18c10b3eb4c5c1629",
-        "raw": "raw-2.json"
-      },
-      {
-        "routes": [
-          "/bible/cabinet/",
-          "/bible/independent-organs/",
-          "/cram/",
-          "/news/",
-          "/research/",
-          "/topics/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:52:17.748Z",
-        "rawSha256": "8484d6414b139715f515810936892ec7e13ce92c16358e2594b7ebda7916c9e2",
-        "raw": "raw-3.json"
-      },
-      {
-        "routes": [
-          "/bible/courts/",
-          "/bible/local-and-amendment/",
-          "/exam/",
-          "/notebook/",
-          "/review/",
-          "/along/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:55:15.091Z",
-        "rawSha256": "95e62c89c698c9798993e376bbf91ef2e35e354c60359e82af7e2d48f4f4541c",
-        "raw": "raw-4.json"
-      },
-      {
-        "routes": [
-          "/bible/duties-state-policy/",
-          "/bible/organic-laws/",
-          "/flashcards/",
-          "/notes/",
-          "/rights/",
-          "/civic/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:55:14.917Z",
-        "rawSha256": "a03a9cc0a34d8e6141c27fba2662bcb2c9b6783e73797e00be2493fc2d48734a",
-        "raw": "raw-5.json"
-      },
-      {
-        "routes": [
-          "/bible/exam-method/",
-          "/bible/parliament/",
-          "/games/",
-          "/polls/",
-          "/section/",
-          "/drills/"
-        ],
-        "measurements": 366,
-        "measuredAt": "2026-11-25T07:55:13.871Z",
-        "rawSha256": "1353af4e88ac6ae585147e16c31804926ffec63c9cd0ca160ec45940541489f6",
-        "raw": "raw-6.json"
-      }
-    ]
+      "files": 2055,
+      "exportSha256": "a1805287925923db2ab465435a178b149f357c5d501f9b7ee62ec16596257c65",
+      "recordedAt": "2026-12-10T09:42:04.973Z"
+    }
   },
   "routes": {
     "/": {
@@ -42231,7 +42175,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "360": {
@@ -42255,7 +42199,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "361": {
@@ -42279,7 +42223,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "390": {
@@ -42303,7 +42247,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "399": {
@@ -42327,7 +42271,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "400": {
@@ -42351,7 +42295,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "401": {
@@ -42375,7 +42319,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "436": {
@@ -42399,7 +42343,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "479": {
@@ -42423,7 +42367,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "480": {
@@ -42447,7 +42391,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "481": {
@@ -42471,7 +42415,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "499": {
@@ -42495,7 +42439,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "500": {
@@ -42519,7 +42463,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "501": {
@@ -42543,7 +42487,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "519": {
@@ -42567,7 +42511,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "520": {
@@ -42591,7 +42535,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "521": {
@@ -42615,7 +42559,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "536": {
@@ -42639,7 +42583,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "559": {
@@ -42663,7 +42607,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "560": {
@@ -42687,7 +42631,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "561": {
@@ -42711,7 +42655,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "599": {
@@ -42735,7 +42679,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "600": {
@@ -42759,7 +42703,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "601": {
@@ -42783,7 +42727,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "639": {
@@ -42807,7 +42751,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "640": {
@@ -42831,7 +42775,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "641": {
@@ -42855,7 +42799,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "642": {
@@ -42879,7 +42823,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "676": {
@@ -42903,7 +42847,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "714": {
@@ -42927,7 +42871,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "719": {
@@ -42951,7 +42895,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "720": {
@@ -42975,7 +42919,7 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "721": {
@@ -42999,7 +42943,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "722": {
@@ -43023,7 +42967,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "768": {
@@ -43047,7 +42991,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "849": {
@@ -43071,7 +43015,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "850": {
@@ -43095,7 +43039,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "851": {
@@ -43119,7 +43063,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "854": {
@@ -43143,7 +43087,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "859": {
@@ -43167,7 +43111,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "860": {
@@ -43191,7 +43135,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "861": {
@@ -43215,7 +43159,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "899": {
@@ -43239,7 +43183,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "900": {
@@ -43263,7 +43207,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "901": {
@@ -43287,7 +43231,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "999": {
@@ -43311,7 +43255,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1000": {
@@ -43335,7 +43279,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1001": {
@@ -43359,7 +43303,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1023": {
@@ -43383,7 +43327,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1024": {
@@ -43407,7 +43351,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1025": {
@@ -43431,7 +43375,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1099": {
@@ -43455,7 +43399,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1100": {
@@ -43479,7 +43423,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1101": {
@@ -43503,7 +43447,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1130": {
@@ -43527,7 +43471,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1138": {
@@ -43551,7 +43495,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1199": {
@@ -43575,7 +43519,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1200": {
@@ -43599,7 +43543,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1201": {
@@ -43623,7 +43567,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1440": {
@@ -43647,7 +43591,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       },
       "1920": {
@@ -43671,7 +43615,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 9,
-          "share": 0.23
+          "share": 0.22
         }
       }
     },
@@ -63484,6 +63428,1472 @@
           "ratio": 2.44,
           "peers": 11,
           "share": 0.18
+        }
+      }
+    },
+    "/case-practice/": {
+      "359": {
+        "findings": [],
+        "firstAction": {
+          "y": 478,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "360": {
+        "findings": [],
+        "firstAction": {
+          "y": 478,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "361": {
+        "findings": [],
+        "firstAction": {
+          "y": 478,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "390": {
+        "findings": [],
+        "firstAction": {
+          "y": 459,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "399": {
+        "findings": [],
+        "firstAction": {
+          "y": 462,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "400": {
+        "findings": [],
+        "firstAction": {
+          "y": 462,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "401": {
+        "findings": [],
+        "firstAction": {
+          "y": 462,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "436": {
+        "findings": [],
+        "firstAction": {
+          "y": 470,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "479": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "480": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 844,
+          "top": 53,
+          "topPct": 6.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "481": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "499": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "500": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "501": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "519": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "520": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "521": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "536": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "559": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "560": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "561": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "599": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "600": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "601": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "639": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "640": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "641": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "642": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "676": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "714": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "719": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "720": {
+        "findings": [],
+        "firstAction": {
+          "y": 441,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 32,
+          "largest": 18,
+          "ratio": 1.78,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "721": {
+        "findings": [],
+        "firstAction": {
+          "y": 400,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "722": {
+        "findings": [],
+        "firstAction": {
+          "y": 400,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "768": {
+        "findings": [],
+        "firstAction": {
+          "y": 400,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "849": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "850": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "851": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "854": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "859": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "860": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "861": {
+        "findings": [],
+        "firstAction": {
+          "y": 371,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "899": {
+        "findings": [],
+        "firstAction": {
+          "y": 308,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "900": {
+        "findings": [],
+        "firstAction": {
+          "y": 308,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "901": {
+        "findings": [],
+        "firstAction": {
+          "y": 308,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "999": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1000": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1001": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1023": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1024": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1025": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1099": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1100": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1101": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1130": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1138": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1199": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 1000,
+          "top": 53,
+          "topPct": 5.3,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1200": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 900,
+          "top": 53,
+          "topPct": 5.9,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1201": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 900,
+          "top": 53,
+          "topPct": 5.9,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1440": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 900,
+          "top": 53,
+          "topPct": 5.9,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
+        }
+      },
+      "1920": {
+        "findings": [],
+        "firstAction": {
+          "y": 278,
+          "sel": "input"
+        },
+        "chrome": {
+          "vh": 900,
+          "top": 53,
+          "topPct": 5.9,
+          "bottom": 0,
+          "bottomPct": 0,
+          "stacked": 1,
+          "topSel": "header.header",
+          "bottomSel": null
+        },
+        "hierarchy": {
+          "h1": 44,
+          "largest": 18,
+          "ratio": 2.44,
+          "peers": 2,
+          "share": 0.27
         }
       }
     }

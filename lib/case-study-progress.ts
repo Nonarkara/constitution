@@ -1,0 +1,84 @@
+import { caseStudies, type CaseId } from "./case-study.ts";
+
+export const CASE_PROGRESS_PREFIX = "constitution-case-study-v1-";
+export const CASE_PROGRESS_EVENT = "constitution-case-study-change";
+const DAY = 86_400_000;
+
+export type Stage = "first" | "changed" | "day2" | "day7";
+export type Response = {
+  choice: number;
+  reason: number | null;
+  answeredAt: number;
+  elapsedMs: number;
+};
+export type CaseProgress = {
+  comparisonAt?: number;
+} & Partial<Record<Stage, Response>>;
+
+const isTime = (value: unknown): value is number =>
+  typeof value === "number" && Number.isSafeInteger(value) && value >= 0 && value <= 8e14;
+const isChoice = (value: unknown): value is number => value === 0 || value === 1;
+
+export function parseCaseProgress(raw: string | null): CaseProgress {
+  try {
+    if (!raw) return {};
+    const source = JSON.parse(raw);
+    const record: CaseProgress = {};
+    if (isTime(source.comparisonAt)) record.comparisonAt = source.comparisonAt;
+    for (const stage of ["first", "changed", "day2", "day7"] as const) {
+      const answer = source[stage];
+      if (!answer || !isChoice(answer.choice) || !isTime(answer.answeredAt) || !isTime(answer.elapsedMs)) continue;
+      const delayed = stage === "day2" || stage === "day7";
+      if (delayed ? !isChoice(answer.reason) : answer.reason !== null) continue;
+      if (record[stage] || nextStage(record, answer.answeredAt) !== stage) continue;
+      record[stage] = {
+        choice: answer.choice,
+        reason: answer.reason,
+        answeredAt: answer.answeredAt,
+        elapsedMs: answer.elapsedMs,
+      };
+    }
+    return record;
+  } catch {
+    return {};
+  }
+}
+
+export function reviewStart(record: CaseProgress) {
+  return record.comparisonAt ?? record.changed?.answeredAt;
+}
+
+export function nextStage(record: CaseProgress, now: number): Stage | "waiting" | "done" {
+  const start = reviewStart(record);
+  if (start === undefined) return record.first ? "changed" : "first";
+  if (record.day7) return "done";
+  if (now >= start + 7 * DAY) return "day7";
+  if (now >= start + 2 * DAY && !record.day2) return "day2";
+  return "waiting";
+}
+
+export function nextReviewAt(record: CaseProgress) {
+  const start = reviewStart(record);
+  return start === undefined ? undefined : start + (record.day2 ? 7 : 2) * DAY;
+}
+
+export function readCaseProgress(id: CaseId): CaseProgress {
+  return parseCaseProgress(localStorage.getItem(CASE_PROGRESS_PREFIX + id));
+}
+
+export function caseToResume(now: number) {
+  const records = caseStudies.map(item => ({ item, stage: nextStage(readCaseProgress(item.id), now) }));
+  return records.find(({ stage }) => stage === "day7" || stage === "day2")?.item
+    ?? records.find(({ stage }) => stage === "changed")?.item;
+}
+
+export async function updateCaseProgress(id: CaseId, update: (current: CaseProgress) => CaseProgress) {
+  const key = CASE_PROGRESS_PREFIX + id;
+  const write = () => {
+    const record = update(readCaseProgress(id));
+    localStorage.setItem(key, JSON.stringify(record));
+    window.dispatchEvent(new Event(CASE_PROGRESS_EVENT));
+    return record;
+  };
+  return navigator.locks ? navigator.locks.request(key, write) : write();
+}

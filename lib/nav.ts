@@ -48,6 +48,7 @@ export const APP_ROUTES = [
   "/glossary/",
   "/topics/",
   "/practice/",
+  "/case-practice/",
   "/practice/pokklong/",
   "/review/",
   "/exam/",
@@ -71,7 +72,7 @@ export const APP_ROUTES = [
 ];
 
 const LEARN = new Set(["/bible/", "/read/", "/section/", "/notebook/", "/cram/", "/glossary/", "/topics/"]);
-const PRACTISE = new Set(["/practice/", "/practice/pokklong/", "/along/", "/review/", "/exam/", "/drills/", "/flashcards/", "/games/", "/cheatsheet/"]);
+const PRACTISE = new Set(["/practice/", "/case-practice/", "/practice/pokklong/", "/along/", "/review/", "/exam/", "/drills/", "/flashcards/", "/games/", "/cheatsheet/"]);
 const EXPLORE = new Set(["/library/", "/rights/", "/polls/", "/civic/", "/amend/", "/news/", "/memory/", "/tikki/", "/sources/", "/research/"]);
 
 const PAGE: Record<string, Text> = {
@@ -80,6 +81,7 @@ const PAGE: Record<string, Text> = {
   "/cram/": text("สรุปก่อนสอบ", "Night-before sheet", "考前一页"),
   "/glossary/": text("อภิธาน", "Glossary", "术语"),
   "/topics/": text("ดัชนีเรื่อง", "Subject index", "主题索引"),
+  "/case-practice/": text("ติ๊กกี้เปลี่ยนโจทย์", "One fact changes", "只改一处"),
   "/practice/pokklong/": text("ปกครอง", "Pokklong", "治理"),
   "/review/": text("ทบทวน", "Review", "复习"),
   "/exam/": text("ข้อสอบจำลองจับเวลา", "Timed mock exams", "计时模拟考试"),
@@ -211,6 +213,7 @@ export function crumbsFor(path: string, ctx: NavContext = {}): NavLink[] {
 export function backFor(path: string, ctx: NavContext = {}): NavLink | null {
   const p = normalizePath(path);
   if (p === "/") return null;
+  if (p === "/case-practice/") return { href: "/practice/", label: backLabel(DOORS[1].label) };
   if (p === "/practice/" && ctx.drill) {
     const n = ctx.drill;
     return { href: `/section/?n=${n}`, label: backLabel(text(`ม.${n}`, `s.${n}`, `第${n}条`)) };

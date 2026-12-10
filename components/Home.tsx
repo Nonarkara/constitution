@@ -9,6 +9,9 @@ import { useStudy } from "./Provider";
 import { tr } from "@/lib/i18n";
 import { knowSummary, sectionSignals } from "@/lib/knowledge";
 import { RIGHT_GROUPS } from "@/lib/rights";
+import { caseHref } from "@/lib/case-study";
+import { caseToResume } from "@/lib/case-study-progress";
+import { useCaseClock } from "./useCaseProgress";
 import { StudyArt } from "./StudyArt";
 import { MIXED_CHECKPOINT, MIXED_RESUME_LABEL, parseMixedRound } from "@/lib/practice-session";
 
@@ -20,6 +23,11 @@ const RIGHTS_COUNT = RIGHT_GROUPS.reduce((n, g) => n + g.ids.length, 0);
 
 export function Home() {
   const { lang, progress, read, annotations, marks, ready } = useStudy();
+  const caseClock = useCaseClock(ready);
+  const dueCase = useMemo(() => {
+    try { return caseClock ? caseToResume(caseClock) : undefined; }
+    catch { return undefined; }
+  }, [caseClock]);
   const [resumable, setResumable] = useState<{ question: number; total: number } | null>(null);
   useEffect(() => {
     if (!ready) return;
@@ -80,6 +88,7 @@ export function Home() {
   const guideIndex = guide ? GUIDE.indexOf(guide) + 1 : 1;
   const label =
     resumable ? MIXED_RESUME_LABEL[lang]
+    : dueCase ? dueCase.action[lang]
     : target.kind === "review"
       ? tr(lang, `ทบทวน ${plan.due} ข้อ`, `Review ${plan.due} ${plan.due === 1 ? "question" : "questions"}`, `复习 ${plan.due} 道题`)
       : target.kind === "drill"
@@ -87,6 +96,7 @@ export function Home() {
         : tr(lang, `อ่านบทที่ ${guideIndex}`, `Read chapter ${guideIndex}`, `阅读第 ${guideIndex} 章`);
   const topic =
     resumable ? tr(lang, `ข้อ ${resumable.question} จาก ${resumable.total}`, `Question ${resumable.question} of ${resumable.total}`, `第 ${resumable.question} 题，共 ${resumable.total} 题`)
+    : dueCase ? dueCase.title[lang]
     : target.kind === "drill"
       ? tr(lang, `เคยตอบผิด ${plan.misses} ข้อ`, `${plan.misses} missed ${plan.misses === 1 ? "question" : "questions"}`, `答错过 ${plan.misses} 道题`)
       : guide?.title[lang];
@@ -102,7 +112,7 @@ export function Home() {
             {tr(lang, "สมุดเรียนรัฐธรรมนูญ", "Constitutional Notebook", "宪法学习笔记")}
           </span>
           <h1>{tr(lang, "ค่อย ๆ อ่าน\nค่อย ๆ เข้าใจ", "One section.\nOne small step.", "一条一条读，\n一点一点懂。")}</h1>
-          <Link className="primary hero-cta" href={resumable ? "/practice/" : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
+          <Link className="primary hero-cta" href={resumable ? "/practice/" : dueCase ? caseHref(dueCase.id) : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
             {label}
             <span aria-hidden="true">→</span>
           </Link>

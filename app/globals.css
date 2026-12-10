@@ -5201,3 +5201,62 @@ main > .crumbs, main > .page-back { margin-bottom: 8px; }
 @media (min-width: 721px) {
   .intro-copy--map > .study-art { width: 100px; }
 }
+
+/* The scene and its one moving fact share a column with the figure caption.
+   The adjacent decision column never inherits the figure's height. */
+.case-practice { max-inline-size: 54rem; }
+.case-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 0 24px;
+}
+.case-task { grid-column: 2; min-inline-size: 0; }
+.case-task:only-child { grid-column: 1 / -1; max-inline-size: 66ch; }
+.case-task h1 { margin: 0 0 8px; }
+.case-task > p,
+.case-question p { margin-block: 0 12px; }
+.case-figure { margin: 0; max-inline-size: 16rem; }
+.case-figure img { display: block; inline-size: 100%; height: auto; }
+.case-figure figcaption { padding-block: 4px; }
+.case-figure figcaption span { display: block; color: var(--muted); }
+.case-sheet {
+  display: inline-block;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  margin-block-start: 4px;
+}
+.case-question fieldset { border: 0; padding: 0; margin: 0 0 12px; min-inline-size: 0; }
+.case-question legend { font-weight: 650; padding: 0; margin-block-end: 4px; }
+.case-question label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-block-end: 1px solid var(--line);
+  padding-block: 6px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+.case-question input { margin: 0; flex: none; accent-color: var(--accent-deep); }
+.case-question label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.case-rule { margin-block: 12px; }
+.case-rule blockquote { margin: 8px 0 0; padding-inline-start: 12px; border-inline-start: 1px solid var(--line); }
+.case-rule details > div { margin-block: 8px; }
+.case-rule details summary { cursor: pointer; }
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  border-block-start: 1px solid var(--line);
+  margin-block: 16px;
+}
+.case-links a,
+.case-entry { display: inline-flex; align-items: center; min-block-size: 44px; }
+@media (max-width: 720px) {
+  .case-opening { grid-template-columns: minmax(0, 1fr); }
+  .case-task { grid-column: 1; }
+  .case-figure { display: flex; align-items: center; gap: 12px; max-inline-size: none; margin-block-end: 8px; }
+  .case-figure img { inline-size: min(33%, 8rem); }
+  .case-figure figcaption { min-inline-size: 0; }
+}
