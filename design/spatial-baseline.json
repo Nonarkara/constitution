@@ -100,8 +100,8 @@
   },
   "reasons": {
     "orphan|figure.study-art": "On /research/ at 359–436 px (eight measured widths), the 90px-wide identity drawing is top-aligned beside the two-line title and named-author credit. Its roughly 84px height fills 49% of the 173px heading/credit group. The instrument records 88px below the drawing, which sits beside continuing text; it is not an empty full-width spacer. Keep the compact cue and legible title/credit: enlarging the drawing to fill that height would create decorative demand.",
-    "dead|figcaption": "On /memory/, the default first-room drawing is 120×160px (3:4) at the 29 measured widths from 849 to 1920px. Its number/joke caption is about 69px tall and top-aligned beside the drawing, leaving 91px alongside its lower part. The compact scene remains legible as the recall cue; this is space beside that meaningful image, not an empty full-width spacer. The picture, its meaning and the recall action fit together in the first screen. Do not enlarge the drawing or stretch the caption to manufacture equal heights.",
-    "dead|div.route-number.mono": "On /bible/, each compact number marks reading order beside a chapter heading and its variable-length summary. The number stays aligned with the heading; the remaining gutter sits beside the continuing summary. There is no connector line on this guide. On /rights/, the top-aligned numbers are joined by a hairline timeline: the space below each marker carries the connector to the next rights topic. Neither surface stretches its number to fill the text column."
+    "dead|div.route-number.mono": "On /bible/, each compact number marks reading order beside a chapter heading and its variable-length summary. The number stays aligned with the heading; the remaining gutter sits beside the continuing summary. There is no connector line on this guide. On /rights/, the top-aligned numbers are joined by a hairline timeline: the space below each marker carries the connector to the next rights topic. Neither surface stretches its number to fill the text column.",
+    "dead|div.palace-actions": "On /memory/ above 600px, the recall question ends 8px above the action group. The instrument records 72–97px beside the lower part of the drawing, where the whole connected puzzle and the rug remain visible. At widths 899px and 1440px the drawing continues 80px and 97px below the buttons. The answer appears there after reveal, and the legal source row begins below the picture. This area belongs to the illustrated recall cue and response."
   },
   "exempt": [
     {
@@ -111,10 +111,10 @@
     }
   ],
   "provenance": {
-    "measuredAt": "2026-12-11T11:09:51.449Z",
-    "measurements": 122,
-    "routes": 2,
-    "carriedMeasurements": 2501,
+    "measuredAt": "2026-12-11T16:18:32.190Z",
+    "measurements": 61,
+    "routes": 1,
+    "carriedMeasurements": 2562,
     "widths": 61,
     "measuredTogether": false,
     "carriedOver": [
@@ -141,7 +141,6 @@
       "/games/",
       "/glossary/",
       "/library/",
-      "/memory/",
       "/news/",
       "/notebook/",
       "/notes/",
@@ -150,8 +149,10 @@
       "/practice/pokklong/",
       "/read/",
       "/research/",
+      "/review/",
       "/rights/",
       "/section/",
+      "/settings/",
       "/sources/",
       "/tikki/",
       "/topics/",
@@ -165,8 +166,8 @@
     ],
     "build": {
       "files": 2053,
-      "exportSha256": "637233e396c1aee5aa2f75d723ec112e85cf21cfa1f87a83ac22afd80ba30265",
-      "recordedAt": "2026-12-11T11:09:19.481Z"
+      "exportSha256": "00dbb123a32c1dcc50665b85d73418b2fbabd4a82114a03d4e6c76aee1fe3467",
+      "recordedAt": "2026-12-11T16:18:02.287Z"
     }
   },
   "routes": {
@@ -34604,8 +34605,8 @@
       "359": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34621,15 +34622,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "360": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34645,15 +34646,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "361": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34669,15 +34670,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "390": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34693,15 +34694,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "399": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34717,15 +34718,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "400": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34741,15 +34742,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "401": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 489,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34765,15 +34766,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "436": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 480,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34789,15 +34790,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "479": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 496,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34813,15 +34814,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "480": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 496,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -34837,15 +34838,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "481": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 497,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34861,15 +34862,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "499": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 503,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34885,15 +34886,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "500": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 504,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34909,15 +34910,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "501": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 504,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34933,15 +34934,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "519": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 510,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34957,15 +34958,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "520": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 511,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -34981,15 +34982,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "521": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 511,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35005,15 +35006,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "536": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 517,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35029,15 +35030,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "559": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 525,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35053,15 +35054,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "560": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 525,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35077,15 +35078,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "561": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 526,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35101,15 +35102,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "599": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 539,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35125,15 +35126,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "600": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 540,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35149,15 +35150,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "601": {
         "findings": [],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35173,15 +35174,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "639": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 72,
+            "detail": "div.palace-actions leaves 72px empty beneath it in a 217px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35197,15 +35205,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "640": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 73,
+            "detail": "div.palace-actions leaves 73px empty beneath it in a 218px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35221,15 +35236,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "641": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 73,
+            "detail": "div.palace-actions leaves 73px empty beneath it in a 218px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35245,15 +35267,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "642": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 74,
+            "detail": "div.palace-actions leaves 74px empty beneath it in a 218px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35269,15 +35298,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "676": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 86,
+            "detail": "div.palace-actions leaves 86px empty beneath it in a 231px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35293,15 +35329,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "714": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35317,15 +35360,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "719": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35341,15 +35391,22 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "720": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
+          }
+        ],
         "firstAction": {
-          "y": 513,
-          "sel": "button.primary.action-panel-cta"
+          "y": 429,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35365,15 +35422,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "721": {
         "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 439,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35389,15 +35446,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "722": {
         "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 439,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35413,15 +35470,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "768": {
         "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 439,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35437,22 +35494,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "849": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35468,22 +35518,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "850": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35499,22 +35542,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "851": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35530,22 +35566,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "854": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35561,22 +35590,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "859": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35592,22 +35614,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "860": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35623,22 +35638,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "861": {
-        "findings": [
-          {
-            "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35654,22 +35662,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "899": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 80,
+            "detail": "div.palace-actions leaves 80px empty beneath it in a 225px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35685,22 +35693,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "900": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 80,
+            "detail": "div.palace-actions leaves 80px empty beneath it in a 225px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35716,22 +35724,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "901": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 80,
+            "detail": "div.palace-actions leaves 80px empty beneath it in a 225px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35747,22 +35755,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "999": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35778,22 +35786,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1000": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35809,22 +35817,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1001": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35840,22 +35848,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1023": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35871,22 +35879,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1024": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35902,22 +35910,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1025": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35933,22 +35941,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1099": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35964,22 +35972,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1100": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -35995,22 +36003,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1101": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -36026,22 +36034,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1130": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -36057,22 +36065,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1138": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -36088,22 +36096,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1199": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -36119,22 +36127,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1200": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -36150,22 +36158,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1201": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -36181,22 +36189,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1440": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -36212,22 +36220,22 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       },
       "1920": {
         "findings": [
           {
             "kind": "dead",
-            "sel": "figcaption",
-            "metric": 91,
-            "detail": "figcaption leaves 91px empty beneath it in a 160px row"
+            "sel": "div.palace-actions",
+            "metric": 97,
+            "detail": "div.palace-actions leaves 97px empty beneath it in a 242px row"
           }
         ],
         "firstAction": {
-          "y": 519,
-          "sel": "button.primary.action-panel-cta"
+          "y": 409,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -36243,8 +36251,8 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 13,
-          "share": 0.13
+          "peers": 12,
+          "share": 0.14
         }
       }
     },

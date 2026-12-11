@@ -57,15 +57,16 @@ test("the memory house shows the room before it shows the plan of the house", ()
   // The image is evidence for the recall task, so it precedes the action.
   // The rendered task receipt checks that both fit the first screen; a
   // source-order assertion must not protect an oversized illustration.
-  const picture = src.indexOf("<PalacePicture chapter={selected} />");
-  const action = src.indexOf('className="primary action-panel-cta"');
+  const picture = src.indexOf("<PalacePicture chapter={selected} decorative />");
+  const prompt = src.indexOf('className="palace-prompt"');
+  const action = src.indexOf('className="primary"');
   const end = src.indexOf("</article>");
   assert.ok(
     picture > 0 && action > 0,
     "the room has neither a picture nor an action",
   );
   assert.ok(
-    room < picture && picture < action && action < end,
-    "the room's picture and action must stay together before the room index",
+    room < picture && picture < prompt && prompt < action && action < end,
+    "the room's picture, prompt and action must stay together before the room index",
   );
 });

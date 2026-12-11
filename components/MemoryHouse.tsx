@@ -60,29 +60,49 @@ function RuleShelf({ chapter }: { chapter: number }) {
 export function MemoryHouse() {
   const { lang, marks, saveMarks, progress, ready } = useStudy();
   const [selected, setSelected] = useState(1),
-    [show, setShow] = useState(true),
+    [show, setShow] = useState(false),
     [exercise, setExercise] = useState<string[] | null>(null);
   useEffect(() => {
     const sync = () => {
       const n = Number(location.hash.replace("#room-", ""));
-      if (palace.some((p) => p.chapter === n)) setSelected(n);
+      if (palace.some((p) => p.chapter === n)) {
+        setSelected(n);
+        setShow(false);
+        setExercise(null);
+      }
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   const detail = useRef<HTMLElement>(null);
+  const roomPicker = useRef<HTMLElement>(null);
+  const recallAction = useRef<HTMLButtonElement>(null);
+  const returnFromExercise = useRef(false);
+  const showRoom = () => {
+    detail.current?.scrollIntoView({ block: "start" });
+    detail.current?.querySelector("h2")?.focus({ preventScroll: true });
+  };
   useEffect(() => {
-    if (location.hash === `#room-${selected}`) {
-      detail.current?.scrollIntoView({ block: "start", behavior: "auto" });
-      detail.current
-        ?.querySelector<HTMLHeadingElement>("h2")
-        ?.focus({ preventScroll: true });
+    if (exercise) return;
+    if (returnFromExercise.current) {
+      returnFromExercise.current = false;
+      recallAction.current?.focus();
+    } else if (location.hash === `#room-${selected}`) {
+      showRoom();
     }
   }, [selected, exercise]);
+  const startExercise = () => {
+    const queue = lessonQueue(questionIndex, progress, selected, Date.now(), 5);
+    const questions = queue.length ? queue : questionIndex.filter(q => q.chapter === selected).slice(0, 5);
+    setExercise(questions.map(q => q.id));
+  };
   const p = palace.find((p) => p.chapter === selected)!;
   const chapter = chapters.find((c) => c.number === selected);
-  if (exercise) return <Quiz ids={exercise} onExit={() => setExercise(null)} />;
+  if (exercise) return <Quiz ids={exercise} onExit={() => {
+    returnFromExercise.current = true;
+    setExercise(null);
+  }} />;
   return (
     <section className="memory-house">
       <h1>
@@ -93,84 +113,48 @@ export function MemoryHouse() {
           "记忆屋",
         )}
       </h1>
-      <details className="memory-method"><summary>{tr(lang,"วิธีใช้บ้าน 16 ห้อง","How to use the sixteen rooms","十六个房间怎么用")}</summary>      <p>
-        {tr(
-          lang,
-          "16 ห้องสำหรับ 16 หมวด มองภาพ นึกกฎ แล้วลองเรียกคำตอบกลับมา แต่ละห้องยังมีตัวเลขที่ต้องจำอยู่ในนั้น เรื่องและมุกเป็นเครื่องช่วยจำ ตัวบทเป็นแหล่งตัดสิน",
-          "Sixteen rooms for the sixteen numbered chapters. See the picture, recall the rule, then try a question — and each room holds the numbers you must remember in it. Stories and jokes are cues; the text decides the law.",
-          "十六个房间，对应宪法的十六个编号章节。看图、回想规则，再试着作答——每个房间还放着你必须记住的数字。故事与笑话是线索，条文才是法律依据。",
-        )}
-      </p>
-</details>
+      <details className="memory-method">
+        <summary>{tr(lang, "วิธีใช้บ้านความจำ", "How to use the memory house", "记忆屋怎么用")}</summary>
+        <p>{tr(lang,
+          "16 ห้องตามหมวดรัฐธรรมนูญ มองภาพ ลองตอบจากความจำ แล้วค่อยเปิดคำตอบ เลข § คือเลขมาตรา ตัวเลขบนชั้นคือจำนวนจริง ภาพอาจวาดของไม่ครบตามจำนวน ให้ดูคำอธิบายและตัวบทประกอบ",
+          "Each of the 16 rooms follows a constitutional chapter. Look at the scene, answer from memory, then reveal the rule. § points to a section. The numbers on the shelf are actual counts. Use the caption and legal text when the drawing uses fewer objects.",
+          "16个房间对应宪法的16章。先看图，凭记忆回答，再查看规则。§ 表示条号。数字表列的是实际数量。图中未必画足，请参照说明和条文。")}</p>
+        <p>{tr(lang, "ยังไม่ได้ทดสอบผลของภาพช่วยจำกับผู้เรียน", "Learner testing of these memory cues is pending.", "这些记忆线索仍待学习者验证。")}</p>
+      </details>
       <article ref={detail} className="palace-room" id={`room-detail-${selected}`}>
         <div className="room-heading">
-          <h2 tabIndex={-1}>{chapters.find((c) => c.number === selected)?.title[lang]}</h2>
-          <a href="#memory-rooms">{tr(lang,"เลือกห้องอื่น","Choose another room","选择其他房间")} ↑</a>
+          <div>
+            <h2 tabIndex={-1}>{chapter?.title[lang]}</h2>
+            {chapter && <p className="micro palace-extent">{chapter.start === chapter.end
+              ? sectionLabel(lang, chapter.start)
+              : tr(lang, `มาตรา ${chapter.start}–${chapter.end}`, `Sections ${chapter.start}–${chapter.end}`, `第${chapter.start}–${chapter.end}条`)}</p>}
+          </div>
+          <a href="#memory-rooms" onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (location.hash !== "#memory-rooms") history.pushState(null, "", "#memory-rooms");
+            roomPicker.current?.scrollIntoView({ block: "start" });
+            roomPicker.current?.querySelector("button")?.focus({ preventScroll: true });
+          }}>{tr(lang, "เลือกห้องอื่น", "Choose another room", "选择其他房间")} ↓</a>
         </div>
-        {/* The room's extent, in sections. The news desk points at this room
-            with the section numbers of a subject that lie inside this
-            chapter, and a reader who follows the link can only check that
-            claim if the room says how far it reaches. */}
-        <p className="micro palace-extent">
-          {chapter
-            ? tr(
-                lang,
-                chapter.start === chapter.end
-                  ? `บทนี้คือมาตรา ${chapter.start}`
-                  : `บทนี้คือมาตรา ${chapter.start}–${chapter.end}`,
-                chapter.start === chapter.end
-                  ? `This chapter is section ${chapter.start}`
-                  : `This chapter is sections ${chapter.start}–${chapter.end}`,
-                chapter.start === chapter.end
-                  ? `本章为第${chapter.start}条`
-                  : `本章为第${chapter.start}–${chapter.end}条`,
-              )
-            : null}
-        </p>
-        <figure>
-          <PalacePicture chapter={selected} />
-          <figcaption>
-            <strong className="palace-number">{p.number}</strong>
-            <p>{p.joke[lang]}</p>
-          </figcaption>
-        </figure>
-          <button
-            className="primary action-panel-cta"
-            disabled={!ready}
-            onClick={() =>
-              setExercise(
-                (lessonQueue(questionIndex, progress, selected, Date.now(), 5)
-                  .length
-                  ? lessonQueue(questionIndex, progress, selected, Date.now(), 5)
-                  : questionIndex
-                      .filter((q) => q.chapter === selected)
-                      .slice(0, 5)
-                ).map((q) => q.id),
-              )
-            }
-          >
-            {tr(
-              lang,
-              "ลองตอบไม่เกิน 5 ข้อ",
-              "Try up to five recall questions",
-              "尝试最多五道回忆题",
-            )}
-            <span aria-hidden="true">→</span>
-          </button>
-        <p>
-          <strong>{p.check[lang]}</strong>
-        </p>
-        <button aria-expanded={show} onClick={() => setShow((v) => !v)}>
-          {show
-            ? tr(
-                lang,
-                "ซ่อนความหมายแล้วลองจำ",
-                "Hide the meaning and recall",
-                "隐藏含义，试着回忆",
-              )
-            : tr(lang, "เปิดความหมาย", "Reveal the meaning", "显示含义")}
-        </button>
-        {show && <p className="notice">{p.meaning[lang]}</p>}
+        <div className="palace-recall">
+          <PalacePicture chapter={selected} decorative />
+          <div className="palace-caption">
+            <span className="palace-number">{p.number}</span>
+            <p className="palace-story">{p.joke[lang]}</p>
+            <p className="palace-prompt"><strong>{p.check[lang]}</strong></p>
+          </div>
+          <div className="palace-actions">
+            <button aria-expanded={show} aria-controls="palace-answer" onClick={() => setShow(v => !v)}>
+              {show ? tr(lang, "ซ่อนคำตอบ", "Hide answer", "隐藏答案") : tr(lang, "ดูคำตอบ", "Reveal answer", "查看答案")}
+            </button>
+            <button ref={recallAction} className="primary" disabled={!ready} onClick={startExercise}>
+              {tr(lang, "ฝึกไม่เกิน 5 ข้อ", "Practice up to 5", "练习最多5题")}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <p id="palace-answer" className="palace-answer" hidden={!show}>{p.meaning[lang]}</p>
+        </div>
         <RuleShelf chapter={selected} />
         <div className="civic-law-list">
           {p.sections.map((n) => (
@@ -188,18 +172,12 @@ export function MemoryHouse() {
             </div>
           ))}
         </div>
-        <p className="micro">
-          {tr(
-            lang,
-            "เลข § บนภาพคือเลขมาตรา ส่วนตัวเลขในชั้นข้างล่างคือจำนวนจริง ภาพอาจไม่วาดวัตถุครบตามตัวเลข ใช้คำอธิบายกำกับเสมอ วิธีช่วยจำนี้ยังไม่ได้พิสูจน์ผลกับผู้ใช้แอป",
-            "The § on the picture is a section number; the numbers on the shelf below are real counts. Artwork need not contain every counted object; use the caption. This app’s memory cues have not yet been evaluated with learners.",
-            "图上的§是条号，下方架子上的数字才是真实计数。图画未必画出所有计数对象，请以说明为准。这些记忆线索尚未对本应用学习者进行效果评估。",
-          )}
-        </p>
       </article>
 
       <nav
         id="memory-rooms"
+        ref={roomPicker}
+        tabIndex={-1}
         className="palace-index"
         aria-label={tr(lang, "เลือกห้อง", "Choose a room", "选择房间")}
       >
@@ -216,20 +194,14 @@ export function MemoryHouse() {
             aria-pressed={selected === room.chapter}
             onClick={() => {
               setSelected(room.chapter);
-              setShow(true);
+              setShow(false);
               history.replaceState(null, "", `#room-${room.chapter}`);
-              detail.current?.scrollIntoView({
-                block: "start",
-                behavior: "auto",
-              });
-              detail.current
-                ?.querySelector<HTMLHeadingElement>("h2")
-                ?.focus({ preventScroll: true });
+              if (room.chapter === selected) showRoom();
             }}
           >
             <PalacePicture chapter={room.chapter} small />
-            <span>
-              {room.chapter}.{" "}
+            <span className="palace-room-name">
+              <span className="mono">{room.chapter}.</span>{" "}
               {chapters.find((c) => c.number === room.chapter)?.title[lang]}
             </span>
           </button>

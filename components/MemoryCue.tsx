@@ -4,25 +4,38 @@ import { palaceFor } from "@/lib/palace";
 import { memoryCueFor, type MemoryItem } from "@/lib/cues";
 import { tr } from "@/lib/i18n";
 import { useStudy } from "./Provider";
+// Scene edges in the source strips. The hand-drawn panels vary in width.
+const sceneEdges = [
+  [0, 502, 982, 1634, 2172],
+  [0, 483, 1061, 1627, 2172],
+  [0, 523, 1085, 1620, 2172],
+  [0, 542, 1085, 1620, 2172],
+];
+
 export function PalacePicture({
   chapter,
   small = false,
+  decorative = false,
 }: {
   chapter: number;
   small?: boolean;
+  decorative?: boolean;
 }) {
   const { lang } = useStudy();
   const p = palaceFor(chapter);
   if (!p) return null;
+  const edges = sceneEdges[p.atlas - 1];
+  const left = edges[p.panel];
+  const sceneWidth = edges[p.panel + 1] - left;
   return (
-    <span className={"palace-picture" + (small ? " palace-picture-small" : "")}>
+    <span className={"palace-picture" + (small ? " palace-picture-small" : "")}
+      style={{ aspectRatio: `${sceneWidth} / 724` }}>
       <Image
         src={`/illustrations/palace-${p.atlas}.webp`}
-        alt={small ? "" : p.joke[lang]}
+        alt={small || decorative ? "" : p.joke[lang]}
         width={2172}
         height={724}
-        sizes={small ? "90px" : "(max-width:720px) 1200px, 1600px"}
-        style={{ left: `-${p.panel * 100}%` }}
+        style={{ width: `${217200 / sceneWidth}%`, left: `${-left * 100 / sceneWidth}%` }}
       />
     </span>
   );
