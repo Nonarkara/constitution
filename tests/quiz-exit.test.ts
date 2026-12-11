@@ -9,6 +9,7 @@ import * as i18n from '../lib/i18n.ts';
 import * as session from '../lib/session.ts';
 import * as coach from '../lib/coach.ts';
 import * as shuffle from '../lib/shuffle.ts';
+import * as drills from '../lib/drills.ts';
 import type { ComponentType } from 'react';
 
 const require=createRequire(import.meta.url);
@@ -22,7 +23,7 @@ const registry:Record<string,unknown>={
  'next/link':{__esModule:true,default:({children,...props}:Record<string,unknown>)=>React.createElement('a',props,children)},
  '@/data/questions.json':{__esModule:true,default:bank}, '@/data/cases.json':{__esModule:true,default:[]},
  '@/lib/corpus':{sections:[{number:1}],chapters:[{number:1,title:{th:'บททั่วไป',en:'General',zh:'总则'}}],sectionBody:()=> 'Source text'},
- '@/lib/learning':learning, '@/lib/i18n':i18n, '@/lib/session':session, '@/lib/coach':coach, '@/lib/shuffle':shuffle,
+ '@/lib/learning':learning, '@/lib/i18n':i18n, '@/lib/session':session, '@/lib/coach':coach, '@/lib/shuffle':shuffle, '@/lib/drills':drills,
  '@/lib/puzzles':{chapterPuzzles:()=>prelude?[{id:'story',sections:[1]}]:[]},
  '@/lib/cues':{matchingWhys:()=>[]}, '@/lib/side':{pickSide:()=>side?{id:'side'}:null},
  './Provider':{useStudy:()=>({lang:'en',progress,save:(p:learning.Progress)=>{saves++;progress=p;},annotations:{}})},
