@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { caseHref, caseStudies, type CaseStudy } from "@/lib/case-study";
-import { nextReviewAt, nextStage, readCaseProgress, reviewStart, updateCaseProgress, type CaseProgress, type Stage } from "@/lib/case-study-progress";
+import { CASE_PROGRESS_EVENT, caseOptionOrder, nextReviewAt, nextStage, readCaseProgress, reviewStart, updateCaseProgress, type CaseProgress, type Stage } from "@/lib/case-study-progress";
 import { sectionLabel, tr, type Lang, type Text } from "@/lib/i18n";
 import { plateSize } from "@/lib/plate";
 import { useStudy } from "./Provider";
@@ -24,8 +24,9 @@ export function CasePractice({ clauses }: { clauses: Clause[][] }) {
   useEffect(() => {
     if (destination) article.current?.querySelector("h1")?.focus();
   }, [destination]);
-  const comparison = destination.startsWith("compare-");
-  const item = caseStudies.find(study => study.id === destination.replace(/^compare-/, "")) ?? caseStudies[0];
+  const selectedCase = caseStudies.find(study => study.id === destination.replace(/^compare-/, ""));
+  const comparison = Boolean(selectedCase && destination.startsWith("compare-"));
+  const item = selectedCase ?? caseStudies[0];
   let record: CaseProgress = {};
   try {
     if (now) record = readCaseProgress(item.id);
@@ -58,8 +59,16 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
   const title = useRef<HTMLHeadingElement>(null);
   const moveFocus = useRef(false);
   const [storageError, setStorageError] = useState(false);
+  const [stageChanged, setStageChanged] = useState(false);
   const delayed = stage === "day2" || stage === "day7";
   const followup = stage === "waiting" || stage === "done";
+  useEffect(() => {
+    if (!ready || !delayed || record.orderBits !== undefined) return;
+    const orderBits = crypto.getRandomValues(new Uint8Array(1))[0] & 15;
+    void updateCaseProgress(item.id, current => current.orderBits === undefined
+      ? { ...current, orderBits }
+      : current).catch(() => setStorageError(true));
+  }, [ready, delayed, item.id, record.orderBits]);
   const comparing = comparison && stage === "first";
   const before = stage === "first";
   const after = stage === "changed";
@@ -73,7 +82,15 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
     moveFocus.current = true;
     try {
       setStorageError(false);
-      await updateCaseProgress(item.id, update);
+      setStageChanged(false);
+      await updateCaseProgress(item.id, current => {
+        const result = update(current);
+        if (result === current) {
+          setStageChanged(true);
+          window.dispatchEvent(new Event(CASE_PROGRESS_EVENT));
+        }
+        return result;
+      });
     } catch {
       setStorageError(true);
     }
@@ -102,11 +119,12 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
         <div className="case-task">
           <h1 ref={title} tabIndex={-1}>{progressCaption || item.title[lang]}</h1>
           {storageError && <p role="alert">{tr(lang, "บันทึกคำตอบไม่ได้ ตรวจการตั้งค่าพื้นที่จัดเก็บในเบราว์เซอร์ แล้วลองอีกครั้ง", "Your answer couldn’t be saved. Check your browser’s storage settings and try again.", "无法保存答案。请检查浏览器的存储设置后重试。")}</p>}
+          {stageChanged && <p role="status">{tr(lang, "โจทย์เปลี่ยนแล้ว โปรดดูโจทย์ที่เปิดอยู่", "This step changed. Continue with the case now shown.", "当前步骤已变化，请继续页面上的案例。")}</p>}
           {comparing ? (
             <div className="case-question">
               <p>{tr(lang, "สำหรับกลุ่มเปรียบเทียบ เมื่อฝึกเรื่องนี้ตามที่ผู้จัดการทดลองกำหนดแล้ว ให้กดบันทึกเพื่อเริ่มนับวัน", "For the comparison group. Once you finish the assigned practice, mark it complete to start the review schedule.", "供对照组使用。完成指定练习后，请点击记录完成，开始计算复测日期。")}</p>
               <button className="primary" disabled={!ready} onClick={() => void save(current =>
-                nextStage(current, Date.now()) === "first" ? { comparisonAt: Date.now() } : current
+                nextStage(current, Date.now()) === "first" ? { ...current, comparisonAt: Date.now() } : current
               )}>{tr(lang, "บันทึกว่าฝึกเสร็จแล้ว", "Mark practice complete", "记录完成练习")}</button>
             </div>
           ) : followup ? (
@@ -123,7 +141,12 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
                 {tr(lang, "คำตอบตามตัวบท", "Answers under the law", "依据条文的答案")}{" "}
                 <strong>{item.choices[item.lesson[0].correct][lang]} → {item.choices[item.lesson[1].correct][lang]}</strong>
               </p>}
+              {!scored && record.comparisonAt === undefined && <p>
+                {tr(lang, "สิ่งที่เปลี่ยน", "What changed", "变了什么")}{" "}
+                <strong>{item.cards[0][lang]} → {item.cards[1][lang]}</strong>
+              </p>}
               {(record.comparisonAt === undefined || scored) && <CaseSources {...{ item, clauses, lang }} />}
+              {stage === "done" && !record.day2 && <p className="micro">{tr(lang, "ไม่ได้ทำโจทย์วันที่ 2", "Day 2 was missed.", "第2天案例未完成。")}</p>}
               <p>
                 {stage === "done"
                   ? tr(lang, "จบโจทย์วันที่ 7 แล้ว", "Day 7 complete.", "第7天案例已完成。")
@@ -136,7 +159,7 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
             <>
               {before && <p>{item.setup[lang]}</p>}
               {after && <p>{tr(lang, "เปลี่ยนอย่างเดียว ลองตอบอีกครั้ง", "One fact changed. Decide again.", "只改了一处。再判断一次。")}</p>}
-              <CaseQuestion key={stage} question={question.text[lang]} {...{ item, lang, stage, ready }} submit={(choice, reason, elapsedMs) => save(current => {
+              <CaseQuestion key={stage} question={question.text[lang]} {...{ item, lang, stage, ready: ready && (!delayed || record.orderBits !== undefined), orderBits: record.orderBits ?? 0 }} submit={(choice, reason, elapsedMs) => save(current => {
                 const answeredAt = Date.now();
                 return nextStage(current, answeredAt) === stage
                   ? { ...current, [stage]: { choice, reason, answeredAt, elapsedMs } }
@@ -150,12 +173,13 @@ function CaseRound({ item, lang, record, stage, ready, comparison, clauses }: {
   );
 }
 
-function CaseQuestion({ question, item, lang, stage, ready, submit }: {
+function CaseQuestion({ question, item, lang, stage, ready, orderBits, submit }: {
   question: string;
   item: CaseStudy;
   lang: Lang;
   stage: Stage;
   ready: boolean;
+  orderBits: number;
   submit: (choice: number, reason: number | null, elapsedMs: number) => Promise<void>;
 }) {
   const [choice, setChoice] = useState<number | null>(null);
@@ -177,10 +201,10 @@ function CaseQuestion({ question, item, lang, stage, ready, submit }: {
     }
   };
 
-  const options = (items: readonly Text[], value: number | null, choose: (n: number) => void, name: string, legend: string, reverse = false) => (
+  const options = (items: readonly Text[], value: number | null, choose: (n: number) => void, name: string, legend: string, order = [0, 1]) => (
     <fieldset disabled={!ready || saving}>
       <legend>{legend}</legend>
-      {(reverse ? [1, 0] : [0, 1]).map(index =>
+      {order.map(index =>
         <label key={items[index].en}>
           <input name={name} type="radio" checked={value === index} onChange={() => choose(index)} />
           {items[index][lang]}
@@ -191,8 +215,8 @@ function CaseQuestion({ question, item, lang, stage, ready, submit }: {
 
   return (
     <form className="case-question" onSubmit={check}>
-      {options(item.choices, choice, setChoice, "decision", question, stage === "day7")}
-      {needsReason && options(item.reasons, reason, setReason, "reason", tr(lang, "ข้อเท็จจริงไหนชี้ขาด", "Which fact decides it?", "哪个事实决定结果？"), stage === "day7")}
+      {options(item.choices, choice, setChoice, "decision", question, needsReason ? caseOptionOrder(orderBits, stage, "decision") : undefined)}
+      {needsReason && options(item.reasons, reason, setReason, "reason", tr(lang, "ข้อเท็จจริงไหนชี้ขาด", "Which fact decides it?", "哪个事实决定结果？"), caseOptionOrder(orderBits, stage, "reason"))}
       <button className="primary" disabled={!ready || saving || choice === null || (needsReason && reason === null)}>
         {stage === "first"
           ? tr(lang, "ตอบแล้วเปลี่ยนโจทย์", "Answer and change one fact", "提交并改变一个事实")
@@ -226,6 +250,7 @@ function downloadResults(item: CaseStudy, record: CaseProgress, start: number) {
     return {
       day,
       returned: Boolean(answer),
+      status: answer ? "answered" : (day === 2 && Date.now() >= start + 7 * 86_400_000) ? "missed" : "pending",
       due: Date.now() >= start + day * 86_400_000,
       decisionCorrect: answer ? answer.choice === item.probes[index].correct : null,
       reasonCorrect: answer ? answer.reason === item.reason : null,

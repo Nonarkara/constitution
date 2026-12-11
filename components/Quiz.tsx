@@ -20,6 +20,7 @@ import { useHidePageNext } from "./Shell";
 import { Puzzle } from "./Puzzle";
 import { SideQuestionCard, seenSide } from "./SideQuestion";
 import { pickSide } from "@/lib/side";
+import { drillIndex, makeDrill } from "@/lib/drills";
 import type { Question } from "@/lib/learning";
 
 export function Quiz({
@@ -39,10 +40,14 @@ export function Quiz({
   // One exam topic met along the way, after the second answer; chapter lessons only.
   const [side] = useState(() => (chapter ? pickSide(chapter, seenSide()) : null));
   const [sideDone, setSideDone] = useState(false);
-  const bank = supplied ?? questions;
-  const opening = supplied ?? (ids
-    ? ids.flatMap((id) => questions.filter((q) => q.id === id))
-    : lessonQueue(questions, progress, chapter ?? 0, Date.now(), 5));
+  const [opening] = useState(() => supplied ?? (ids
+    ? ids.flatMap(id => {
+        const question = questions.find(q => q.id === id);
+        const drill = drillIndex(id);
+        return question ? [question] : drill === undefined ? [] : [makeDrill(drill)];
+      })
+    : lessonQueue(questions, progress, chapter ?? 0, Date.now(), 5)));
+  const bank = supplied ?? (ids ? opening : questions);
   const [list, setList] = useState<Question[]>(opening);
   const [firstTotal] = useState(opening.length);
   const [index, setIndex] = useState(0),

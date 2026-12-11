@@ -111,13 +111,14 @@
     }
   ],
   "provenance": {
-    "measuredAt": "2026-12-10T09:43:25.761Z",
-    "measurements": 183,
-    "routes": 3,
-    "carriedMeasurements": 2440,
+    "measuredAt": "2026-12-11T11:09:51.449Z",
+    "measurements": 122,
+    "routes": 2,
+    "carriedMeasurements": 2501,
     "widths": 61,
     "measuredTogether": false,
     "carriedOver": [
+      "/",
       "/amend/",
       "/bible/",
       "/bible/cabinet/",
@@ -145,27 +146,27 @@
       "/notebook/",
       "/notes/",
       "/polls/",
+      "/practice/",
       "/practice/pokklong/",
       "/read/",
       "/research/",
-      "/review/",
       "/rights/",
       "/section/",
-      "/settings/",
       "/sources/",
       "/tikki/",
       "/topics/",
       "/along/",
       "/civic/",
-      "/drills/"
+      "/drills/",
+      "/case-practice/"
     ],
     "skipped": [
       "/learn/"
     ],
     "build": {
-      "files": 2055,
-      "exportSha256": "a1805287925923db2ab465435a178b149f357c5d501f9b7ee62ec16596257c65",
-      "recordedAt": "2026-12-10T09:42:04.973Z"
+      "files": 2053,
+      "exportSha256": "637233e396c1aee5aa2f75d723ec112e85cf21cfa1f87a83ac22afd80ba30265",
+      "recordedAt": "2026-12-11T11:09:19.481Z"
     }
   },
   "routes": {
@@ -48077,8 +48078,8 @@
       "359": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 335,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48095,14 +48096,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "360": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 335,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48119,14 +48120,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "361": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 335,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48143,14 +48144,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "390": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48167,14 +48168,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "399": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48191,14 +48192,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "400": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48215,14 +48216,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "401": {
         "findings": [],
         "firstAction": {
-          "y": 499,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48239,14 +48240,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "436": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48263,14 +48264,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "479": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48287,14 +48288,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "480": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -48311,14 +48312,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "481": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48335,14 +48336,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "499": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48359,14 +48360,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "500": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48383,14 +48384,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "501": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48407,14 +48408,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "519": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48431,14 +48432,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "520": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48455,14 +48456,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "521": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48479,14 +48480,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "536": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48503,14 +48504,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "559": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48527,14 +48528,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "560": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48551,14 +48552,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "561": {
         "findings": [],
         "firstAction": {
-          "y": 469,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48575,14 +48576,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "599": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48599,14 +48600,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "600": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48623,14 +48624,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "601": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48647,14 +48648,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "639": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48671,14 +48672,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "640": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48695,14 +48696,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "641": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48719,14 +48720,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "642": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48743,14 +48744,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "676": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48767,14 +48768,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "714": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48791,14 +48792,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "719": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48815,14 +48816,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "720": {
         "findings": [],
         "firstAction": {
-          "y": 440,
-          "sel": "button.primary"
+          "y": 270,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48839,21 +48840,14 @@
           "largest": 18,
           "ratio": 1.78,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "721": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 232,
-            "detail": "figure.study-art fills 32% of a row 338px tall, leaving 232px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 559,
-          "sel": "button.primary"
+          "y": 329,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48870,21 +48864,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "722": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 232,
-            "detail": "figure.study-art fills 32% of a row 338px tall, leaving 232px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 559,
-          "sel": "button.primary"
+          "y": 329,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48901,21 +48888,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "768": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48932,21 +48912,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "849": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48963,21 +48936,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "850": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -48994,21 +48960,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "851": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49025,21 +48984,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "854": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49056,21 +49008,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "859": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49087,21 +49032,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "860": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49118,21 +49056,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "861": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49149,21 +49080,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "899": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49180,21 +49104,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "900": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49211,21 +49128,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "901": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 139,
-            "detail": "figure.study-art fills 43% of a row 246px tall, leaving 139px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 466,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49242,21 +49152,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "999": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49273,21 +49176,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1000": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49304,21 +49200,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1001": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49335,21 +49224,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1023": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49366,21 +49248,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1024": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49397,21 +49272,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1025": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49428,21 +49296,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1099": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49459,21 +49320,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1100": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49490,21 +49344,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1101": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49521,21 +49368,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1130": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49552,21 +49392,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1138": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49583,21 +49416,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1199": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -49614,21 +49440,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1200": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -49645,21 +49464,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1201": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -49676,21 +49488,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1440": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -49707,21 +49512,14 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       },
       "1920": {
-        "findings": [
-          {
-            "kind": "orphan",
-            "sel": "figure.study-art",
-            "metric": 110,
-            "detail": "figure.study-art fills 49% of a row 216px tall, leaving 110px empty"
-          }
-        ],
+        "findings": [],
         "firstAction": {
-          "y": 437,
-          "sel": "button.primary"
+          "y": 267,
+          "sel": "a.button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -49738,7 +49536,7 @@
           "largest": 18,
           "ratio": 2.44,
           "peers": 1,
-          "share": 0.05
+          "share": 0.08
         }
       }
     },
@@ -53117,8 +52915,8 @@
       "359": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53134,15 +52932,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "360": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53158,15 +52956,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "361": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53182,15 +52980,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "390": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53206,15 +53004,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "399": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53230,15 +53028,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "400": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53254,15 +53052,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "401": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53278,15 +53076,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "436": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53302,15 +53100,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "479": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53326,15 +53124,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "480": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 844,
@@ -53350,15 +53148,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "481": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53374,15 +53172,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "499": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53398,15 +53196,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "500": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53422,15 +53220,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "501": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53446,15 +53244,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "519": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53470,15 +53268,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "520": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53494,15 +53292,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "521": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53518,15 +53316,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "536": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53542,15 +53340,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "559": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53566,15 +53364,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "560": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53590,15 +53388,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "561": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53614,15 +53412,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "599": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53638,15 +53436,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "600": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53662,15 +53460,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "601": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53686,15 +53484,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "639": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53710,15 +53508,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "640": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53734,15 +53532,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "641": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53758,15 +53556,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "642": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53782,15 +53580,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "676": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53806,15 +53604,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "714": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53830,15 +53628,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "719": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53854,15 +53652,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "720": {
         "findings": [],
         "firstAction": {
-          "y": 294,
-          "sel": "button.primary.action-panel-cta"
+          "y": 306,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53878,15 +53676,15 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "721": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53902,15 +53700,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "722": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53926,15 +53724,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "768": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53950,15 +53748,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "849": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53974,15 +53772,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "850": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -53998,15 +53796,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "851": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54022,15 +53820,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "854": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54046,15 +53844,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "859": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54070,15 +53868,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "860": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54094,15 +53892,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "861": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54118,15 +53916,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "899": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54142,15 +53940,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "900": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54166,15 +53964,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "901": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54190,15 +53988,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "999": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54214,15 +54012,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1000": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54238,15 +54036,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1001": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54262,15 +54060,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1023": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54286,15 +54084,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1024": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54310,15 +54108,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1025": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54334,15 +54132,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1099": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54358,15 +54156,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1100": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54382,15 +54180,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1101": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54406,15 +54204,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1130": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54430,15 +54228,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1138": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54454,15 +54252,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1199": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 1000,
@@ -54478,15 +54276,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1200": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -54502,15 +54300,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1201": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -54526,15 +54324,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1440": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -54550,15 +54348,15 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       },
       "1920": {
         "findings": [],
         "firstAction": {
-          "y": 291,
-          "sel": "button.primary.action-panel-cta"
+          "y": 304,
+          "sel": "button.primary"
         },
         "chrome": {
           "vh": 900,
@@ -54574,8 +54372,8 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 6,
-          "share": 0.09
+          "peers": 5,
+          "share": 0.07
         }
       }
     },

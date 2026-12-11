@@ -13,6 +13,7 @@ import * as marks from '../lib/marks.ts';
 import * as offline from '../lib/offline.ts';
 import * as localData from '../lib/local-data.ts';
 import * as knowledge from '../lib/knowledge.ts';
+import * as importStorage from '../lib/import-storage.ts';
 
 const require = createRequire(import.meta.url);
 const dom = new JSDOM('<div id="root"></div>', { url: 'https://study.test/' });
@@ -23,6 +24,7 @@ const { createRoot } = require('react-dom/client');
 const registry: Record<string,unknown> = {
   '@/lib/learning':learning, '@/lib/progress':progress, '@/lib/annotations':annotations,
   '@/lib/marks':marks, '@/lib/offline':offline, '@/lib/local-data':localData, '@/lib/knowledge':knowledge,
+  '@/lib/import-storage':importStorage,
 };
 const mod = { exports:{} as {Provider: ComponentType<{children:ReactNode}>; useStudy: typeof useStudy} };
 const source = ts.transpileModule(readFileSync('components/Provider.tsx','utf8'), {compilerOptions:{jsx:ts.JsxEmit.ReactJSX,module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;

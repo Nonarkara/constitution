@@ -16,7 +16,8 @@ import { buildMixedSession, buildSectionSession, MIXED_DRILLS } from "@/lib/mixe
 import dynamic from "next/dynamic";
 import { TeachingSteps } from "./TeachingSteps";
 import { ExplainBack } from "./LearningCoach";
-import { caseForSections, caseHref } from "@/lib/case-study";
+import { caseForQuestion, caseHref, casePracticeIds, type CaseId } from "@/lib/case-study";
+import { comparisonQuestions } from "@/lib/case-comparison";
 import { StudyArt } from "./StudyArt";
 import { useHidePageNext } from "./Shell";
 import { PracticeTabs } from "./PracticeTabs";
@@ -25,7 +26,7 @@ const PokklongPractice = dynamic(() =>
   import("./PokklongPractice").then((mod) => mod.PokklongPractice),
 );
 
-type Question = (typeof questions)[number];
+type Question = import("@/lib/learning").Question;
 const mixedBank = [...questions, ...MIXED_DRILLS];
 
 
@@ -43,6 +44,7 @@ function ConstitutionArena() {
     "competition" | "weak" | "sprint" | "real-life" | "endless" | "chapter"
   >("competition");
   const [selectedChapter, setSelectedChapter] = useState<number>(11);
+  const [comparison, setComparison] = useState<CaseId | null>(null);
   const [mixed, setMixed] = useState(false);
   const [checkpointError, setCheckpointError] = useState(false);
   const [roundChanged, setRoundChanged] = useState(false);
@@ -78,6 +80,7 @@ function ConstitutionArena() {
       return;
     }
     setSessionNotice("");
+    setComparison(null);
     setMode(chosenMode);
     if (chNum) setSelectedChapter(chNum);
     setMixed(false);
@@ -110,6 +113,7 @@ function ConstitutionArena() {
   };
 
   const showMixed = (items: Question[], index: number, answers: Record<string, number>, selected: number | null) => {
+    setComparison(null);
     setMode("weak");
     setMixed(true);
     setQueue(items);
@@ -156,15 +160,19 @@ function ConstitutionArena() {
   };
   const startMixed = () => startOrResumeMixed(true);
 
-  const openFromQuery = (session: string | null, check: number, section: number) => {
-    if (session === "mixed") startMixed();
+  const openFromQuery = (session: string | null, check: number, section: number, caseId: string | null) => {
+    if (session === "case-comparison" && caseId && Object.hasOwn(casePracticeIds, caseId)) {
+      const comparison = caseId as CaseId;
+      begin(comparisonQuestions(comparison, questions));
+      setComparison(comparison);
+    } else if (session === "mixed") startMixed();
     else if (session === "drill" && section) begin(buildSectionSession(questions, section));
     else if (check) startSession("chapter", check, 5);
     else startOrResumeMixed(false);
   };
 
   const currentQ = queue[currentIndex];
-  const relatedCase = currentQ && mixed && selectedChoice !== currentQ.answer ? caseForSections(currentQ.sections) : undefined;
+  const relatedCase = currentQ && mixed && selectedChoice !== currentQ.answer ? caseForQuestion(currentQ.id) : undefined;
   const { correct: score, percentage } = practiceSessionScore(queue, sessionAnswers);
 
   const updateRound = (index: number, answers: Record<string, number>, selected: number | null, accept: () => void) => {
@@ -206,7 +214,7 @@ function ConstitutionArena() {
           if (raw) latestProgress = parseProgress(JSON.parse(raw)) ?? progress;
         } catch { /* Keep the current in-memory progress if storage is unavailable. */ }
       }
-      save(recordAnswer(latestProgress, currentQ, selectedChoice === currentQ.answer, Date.now()));
+      if (!comparison) save(recordAnswer(latestProgress, currentQ, selectedChoice === currentQ.answer, Date.now()));
       setSessionAnswers(answers);
       setShowExplanation(true);
     });
@@ -410,10 +418,12 @@ function ConstitutionArena() {
             </p>
 
             <div className="result-actions-row">
-              <button className="primary" onClick={startMixed}>
+              {comparison ? <Link className="primary" href={`/case-practice/?case=compare-${comparison}`}>
+                {tr(lang, "ไปบันทึกว่าฝึกเสร็จ", "Mark this practice complete", "记录完成本次练习")} →
+              </Link> : <button className="primary" onClick={startMixed}>
                 {tr(lang, "อีกรอบ", "Again", "再来一轮")} →
-              </button>
-              <button onClick={() => setIsActive(false)}>
+              </button>}
+              <button onClick={() => { setComparison(null); setIsActive(false); }}>
                 {tr(lang, "← กลับไปฝึก", "← Back to Practise", "← 返回练习")}
               </button>
             </div>
@@ -574,7 +584,7 @@ function SessionFromQuery({
   onOpen,
 }: {
   ready: boolean;
-  onOpen: (session: string | null, check: number, section: number) => void;
+  onOpen: (session: string | null, check: number, section: number, caseId: string | null) => void;
 }) {
   const params = useSearchParams();
   const started = useRef(false);
@@ -583,7 +593,7 @@ function SessionFromQuery({
   useEffect(() => {
     if (!ready || started.current) return;
     started.current = true;
-    openRef.current(params.get("session"), Number(params.get("check")) || 0, Number(params.get("section")) || 0);
+    openRef.current(params.get("session"), Number(params.get("check")) || 0, Number(params.get("section")) || 0, params.get("case"));
   }, [params, ready]);
   return null;
 }

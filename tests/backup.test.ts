@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createBackup, parseBackup } from "../lib/backup.ts";
+import { persistImport, parseRecovery, recoverInterruptedImport, RECOVERY_KEY, restoreRecovery } from "../lib/import-storage.ts";
+import { CASE_PROGRESS_PREFIX } from "../lib/case-study-progress.ts";
+import { EXAM_CHECKPOINT } from "../lib/exam-checkpoint.ts";
 import { defaultProgress } from "../lib/learning.ts";
 import { addMark, emptyMarks, parseMarks } from "../lib/marks.ts";
 const ids = new Set<string>();
@@ -142,4 +145,59 @@ test('complete legal-section highlights and merged notes round-trip without trun
   assert.equal(restored?.marks?.marks[0].quote, text);
   assert.equal(loaded?.marks[0].note, marks.marks[0].note);
   assert.equal(restored?.marks?.marks[0].note, marks.marks[0].note);
+});
+
+test("v7 restores case order, original review dates and the timed paper; v6 preserves these keys", () => {
+  const start = 1_800_000_000_000;
+  const cases = {
+    signatures: { orderBits: 13, comparisonAt: start },
+    court: null,
+    sponsors: { first: { answeredAt: start, elapsedMs: 30, choice: 1, reason: null } },
+  };
+  const timed = JSON.stringify({ paperNumber: 1, ends: start + 60_000 });
+  const exported = createBackup(defaultProgress(), emptyMarks(), {}, null, {}, { cases, timed });
+  const parsed = parseBackup(exported, ids)!;
+  assert.deepEqual(parsed.cases, cases);
+  assert.equal(parsed.timed, timed);
+  const invalid = { ...exported, cases: {
+    ...cases, sponsors: { changed: cases.sponsors.first },
+  } };
+  assert.equal(parseBackup(invalid, ids), null);
+
+  const data = new Map([[CASE_PROGRESS_PREFIX + "court", "{}"]]);
+  const storage = {
+    getItem: (key: string) => data.get(key) ?? null,
+    setItem: (key: string, value: string) => { data.set(key, value); },
+    removeItem: (key: string) => { data.delete(key); },
+  };
+  persistImport(storage, parsed);
+  assert.equal(data.get(EXAM_CHECKPOINT), timed);
+  assert.equal(data.get(CASE_PROGRESS_PREFIX + "signatures"), JSON.stringify(cases.signatures));
+  assert.equal(data.has(CASE_PROGRESS_PREFIX + "court"), false);
+  const previous = parseRecovery(JSON.parse(data.get(RECOVERY_KEY)!))!;
+  restoreRecovery(storage, previous);
+  assert.equal(data.get(CASE_PROGRESS_PREFIX + "court"), "{}");
+  assert.equal(data.has(EXAM_CHECKPOINT), false);
+
+  persistImport(storage, parsed);
+  persistImport(storage, parseBackup({ ...exported, version: 6 }, ids)!);
+  assert.equal(data.get(EXAM_CHECKPOINT), timed);
+  assert.equal(data.get(CASE_PROGRESS_PREFIX + "signatures"), JSON.stringify(cases.signatures));
+  assert.equal(parseRecovery({ "constitution-lang": "en" }), null);
+});
+
+test("opening the notebook rolls back a write interrupted by browser shutdown", () => {
+  const data = new Map([
+    ["constitution-import-pending-v1", "1"],
+    ["constitution-progress", "incomplete import"],
+    [RECOVERY_KEY, JSON.stringify({ "constitution-progress": "previous", [EXAM_CHECKPOINT]: "paper" })],
+  ]);
+  recoverInterruptedImport({
+    getItem: key => data.get(key) ?? null,
+    setItem: (key, value) => { data.set(key, value); },
+    removeItem: key => { data.delete(key); },
+  });
+  assert.equal(data.get("constitution-progress"), "previous");
+  assert.equal(data.get(EXAM_CHECKPOINT), "paper");
+  assert.equal(data.has("constitution-import-pending-v1"), false);
 });

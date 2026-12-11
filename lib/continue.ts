@@ -10,7 +10,7 @@ export function continueTarget(input: {
   weak: number | null;
   lastSection: number | null;
 }): ContinueTarget {
-  if (input.due > 0) return { href: "/practice/?session=mixed", kind: "review", section: null };
+  if (input.due > 0) return { href: "/review/?start=due", kind: "review", section: null };
   if (input.weak) {
     return {
       href: `/practice/?session=drill&section=${input.weak}`,

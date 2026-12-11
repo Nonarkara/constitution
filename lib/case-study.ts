@@ -92,9 +92,13 @@ export type CaseStudy = (typeof caseStudies)[number];
 export type CaseId = CaseStudy["id"];
 export const caseHref = (id: CaseId) => `/case-practice/?case=${id}`;
 
-export function caseForSections(sections: readonly number[]) {
-  if (sections.includes(212)) return caseStudies[2];
-  if (sections.includes(131)) return caseStudies[1];
-  if (sections.some(n => n === 133 || n === 256)) return caseStudies[0];
-  return undefined;
+// Each item teaches the distinction in that case. A shared section number is insufficient.
+export const casePracticeIds = {
+  signatures: ["s133-a", "civic-11"],
+  sponsors: ["s131-a"],
+  court: ["c11-05", "comp-04"],
+} as const satisfies Record<CaseId, readonly string[]>;
+
+export function caseForQuestion(id: string) {
+  return caseStudies.find(item => casePracticeIds[item.id].some(question => question === id));
 }

@@ -54,6 +54,11 @@ export function ministerialRemoval(seed: number) {
 export const drillId = (i: number) => `drill-${String(i).padStart(4, "0")}`;
 export const drillIds = () =>
   Array.from({ length: DRILL_COUNT }, (_, i) => drillId(i));
+export function drillIndex(id: string): number | undefined {
+  if (!/^drill-\d{4}$/.test(id)) return undefined;
+  const index = Number(id.slice(6));
+  return index < DRILL_COUNT ? index : undefined;
+}
 export function makeDrill(i: number): Question {
   if (!Number.isInteger(i) || i < 0 || i >= DRILL_COUNT)
     throw new RangeError("Invalid drill");

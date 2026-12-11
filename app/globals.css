@@ -5260,3 +5260,25 @@ main > .crumbs, main > .page-back { margin-bottom: 8px; }
   .case-figure img { inline-size: min(33%, 8rem); }
   .case-figure figcaption { min-inline-size: 0; }
 }
+
+.due-case-list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0 12px;
+}
+.due-case-list li + li { margin-block-start: 4px; }
+.due-case-list a { display: inline-flex; align-items: center; min-block-size: 44px; }
+.review-primary-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.notebook-transfer { margin-block-end: 24px; }
+.notebook-transfer > p { margin-block: 0 8px; }
+.import-file:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.backup-filename { overflow-wrap: anywhere; }
+.home-review-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  width: fit-content;
+}
+@media (max-width: 860px) {
+  .home-review-link { background: var(--wash); }
+}

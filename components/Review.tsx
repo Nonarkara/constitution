@@ -1,30 +1,37 @@
 "use client";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { questionIndex as questions } from "@/lib/outline";
-import { dueQuestions } from "@/lib/learning";
 import { mixedPracticeQueue } from "@/lib/shuffle";
-import { prioritizedReview, attemptedCount } from "@/lib/review-queue";
+import { prioritizedReview, attemptedCount, dueStudyItems, REVIEW_BATCH } from "@/lib/review-queue";
 import { useStudy } from "./Provider";
 import { tr } from "@/lib/i18n";
 import dynamic from "next/dynamic";
 const Quiz = dynamic(() => import("./Quiz").then((m) => m.Quiz));
 import { analyzeUserLearning } from "@/lib/adaptive";
+import { caseHref } from "@/lib/case-study";
+import { scheduledCases } from "@/lib/case-study-progress";
+import { useCaseClock } from "./useCaseProgress";
 import { StudyArt } from "./StudyArt";
 
 export function Review() {
-  const { lang, progress, annotations } = useStudy();
-  const [now, setNow] = useState(0),
-    [active, setActive] = useState(false),
-    [mode, setMode] = useState<"due" | "mix" | "annotated" | "weak">("due");
+  const { lang, progress, annotations, ready } = useStudy();
+  const now = useCaseClock(ready);
+  const [active, setActive] = useState<string[] | null>(null);
+  const checkedQuery = useRef(false);
+  const due = useMemo(() => dueStudyItems(questions, progress, now), [progress, now]);
+  const cases = useMemo(() => {
+    try { return now ? scheduledCases(now).due : []; }
+    catch { return []; }
+  }, [now]);
 
   useEffect(() => {
-    setNow(Date.now());
-    const t = setInterval(() => setNow(Date.now()), 30000);
-    return () => clearInterval(t);
-  }, []);
-
-  const due = dueQuestions(questions, progress, now);
+    if (!now || checkedQuery.current) return;
+    checkedQuery.current = true;
+    if (new URLSearchParams(window.location.search).get("start") === "due" && due.length) {
+      setActive(due.slice(0, REVIEW_BATCH).map(q => q.id));
+    }
+  }, [due, now]);
 
   const profile = useMemo(() => {
     return analyzeUserLearning(questions, progress, annotations);
@@ -40,23 +47,8 @@ export function Review() {
     return questions.filter((q) => weakChs.has(q.chapter));
   }, [profile.weakestChapters]);
 
-  const activeQueue = useMemo(() => {
-    if (mode === "annotated") return prioritizedReview(annotatedQuestions, progress, now, 8);
-    if (mode === "weak") return prioritizedReview(weakQuestions, progress, now, 8);
-    if (mode === "mix") return mixedPracticeQueue(questions, 8);
-    return due.slice(0, 8);
-  }, [mode, due, annotatedQuestions, weakQuestions, progress, now]);
-
-  if (active)
-    return (
-      <Quiz
-        ids={activeQueue.map((q) => q.id)}
-        onExit={() => {
-          setActive(false);
-          setNow(Date.now());
-        }}
-      />
-    );
+  if (active) return <Quiz ids={active} onExit={() => setActive(null)} />;
+  const batch = Math.min(due.length, REVIEW_BATCH);
   const studied = attemptedCount(questions, progress);
   return (
     <>
@@ -68,57 +60,37 @@ export function Review() {
               lang,
               "จำได้ดีขึ้น\nเมื่อกลับมาอีกครั้ง",
               "Return to what\nyou’ve learned.",
-              "再回顾一次，\n记得更牢。",
+              "复习巩固",
           )}
           </h1>
-          <p>
-            {tr(
-              lang,
-              "คำถามที่เคยตอบจะกลับมาตามช่วงเวลา ข้อที่พลาดกลับมาเร็ว ข้อที่เข้าใจแล้วเว้นให้นานขึ้น พร้อมโหมดปรับแต่งเฉพาะสำหรับมาตราที่คุณจดโน้ตไว้",
-              "Questions return over time. Missed ones return sooner; correct ones get more breathing room. Includes tailored sessions for your annotated sections.",
-              "学过的题目会按间隔再次出现。错题早点复习，答对的题目间隔更长。亦可针对您做过边注的法条进行专项自适应温习。",
-          )}
-          </p>
         </div>
       </div>
 
-      {/* A big "0" is the loudest thing on a page that has nothing to review, and
-          a zero states nothing a reader can act on. The count only appears when
-          there is something due; otherwise the line says what will happen. */}
-      {due.length > 0 ? (
-        <div className="review-count">
-          <strong className="mono">{due.length}</strong>
-          <span>
-            {tr(lang, "ข้อถึงเวลาทบทวน", "questions due", "题到期复习")}
-          </span>
-        </div>
-      ) : (
-        <p className="review-count-none">
-          {tr(
-            lang,
-            "ยังไม่มีข้อถึงเวลาทบทวน คำถามที่ตอบผิดจะกลับมาหลังผ่านไป 1, 3, 7 และ 14 วัน",
-            "Nothing is due for review yet. Questions you miss come back after 1, 3, 7 and 14 days.",
-            "目前没有到期复习的题目。答错的题目会在 1、3、7、14 天后回来。",
-          )}
-        </p>
-      )}
-
+      {cases.length > 0 && <ul className="due-case-list">
+        {cases.map(({ item, stage }, index) => (
+          <li key={item.id}>
+            <Link href={caseHref(item.id)} className={index === 0 ? "primary" : undefined}>
+              {tr(lang, `วันที่ ${stage === "day2" ? 2 : 7}`, `Day ${stage === "day2" ? 2 : 7}`, `第${stage === "day2" ? 2 : 7}天`)} · {item.title[lang]} →
+            </Link>
+          </li>
+        ))}
+      </ul>}
       <div className="review-primary-actions">
-        <button
-          className="primary"
-          disabled={!due.length}
-          onClick={() => {
-            setMode("due");
-            setActive(true);
-          }}
-        >
-          {tr(lang, "ทบทวนที่ถึงเวลา", "Review due questions", "复习到期题目")} →
-        </button>
-
-        <Link href="/flashcards/" className="button">
-          {tr(lang, "เปิดการ์ดความจำ", "Open the flashcards", "打开记忆闪卡")} →
-        </Link>
+        {batch > 0 && <>
+          <button className={cases.length ? undefined : "primary"} onClick={() => setActive(due.slice(0, batch).map(q => q.id))}>
+            {tr(lang, `ทบทวน ${batch} ข้อ`, `Review ${batch} ${batch === 1 ? "question" : "questions"}`, `复习 ${batch} 道题`)} →
+          </button>
+          {due.length > batch && <span className="micro">{tr(lang, `ถึงเวลาทั้งหมด ${due.length} ข้อ`, `${due.length} due in total`, `共有 ${due.length} 道到期题`)}</span>}
+        </>}
+        {!batch && !cases.length && now > 0 && <p className="review-count-none">
+          {tr(lang, "ยังไม่มีข้อถึงเวลาทบทวน", "Nothing is due yet.", "目前没有到期的复习题。")}
+        </p>}
+        <Link href="/flashcards/" className={batch || cases.length ? "button" : "button primary"}>{tr(lang, "เปิดการ์ดความจำ", "Open flashcards", "打开记忆闪卡")} →</Link>
       </div>
+      <p className="micro">{tr(lang,
+        "ข้อที่ตอบผิดถึงเวลาทบทวนอีกครั้งใน 10 นาที",
+        "Missed questions are due again in 10 minutes.",
+        "答错的题会在10分钟后到期。")}</p>
 
       {/* Adaptive Personalized Study Session */}
       <div className="note" style={{ marginTop: "24px" }}>
@@ -136,8 +108,7 @@ export function Review() {
           {annotatedQuestions.length > 0 && (
             <button
               onClick={() => {
-                setMode("annotated");
-                setActive(true);
+                setActive(prioritizedReview(annotatedQuestions, progress, now, REVIEW_BATCH).map(q => q.id));
               }}
             >
               <span className="mono">{annotatedQuestions.length}</span>
@@ -148,8 +119,7 @@ export function Review() {
           {weakQuestions.length > 0 && (
             <button
               onClick={() => {
-                setMode("weak");
-                setActive(true);
+                setActive(prioritizedReview(weakQuestions, progress, now, REVIEW_BATCH).map(q => q.id));
               }}
             >
               <span className="mono">{profile.weakestChapters.join(", ")}</span>
@@ -159,8 +129,7 @@ export function Review() {
 
           <button
             onClick={() => {
-              setMode("mix");
-              setActive(true);
+              setActive(mixedPracticeQueue(questions, REVIEW_BATCH).map(q => q.id));
             }}
           >
             <span className="mono">8</span>

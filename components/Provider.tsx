@@ -19,6 +19,7 @@ import { workerMessage, type OfflineStatus } from "@/lib/offline";
 import type { Lang } from "@/lib/i18n";
 import { keepBackup } from "@/lib/local-data";
 import { READ_KEY, markRead, parseRead, type ReadLog } from "@/lib/knowledge";
+import { recoverInterruptedImport } from "@/lib/import-storage";
 import type { ImportedBackup } from "@/lib/backup";
 type State = {
   applyBackup: (backup: ImportedBackup) => void;
@@ -54,6 +55,7 @@ export function Provider({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(true);
   useEffect(() => {
     try {
+      recoverInterruptedImport(localStorage);
       const l = localStorage.getItem("constitution-lang");
       if (l === "th" || l === "en" || l === "zh") setL(l);
       const p = localStorage.getItem("constitution-progress");

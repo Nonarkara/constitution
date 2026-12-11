@@ -13,6 +13,7 @@ export type Response = {
 };
 export type CaseProgress = {
   comparisonAt?: number;
+  orderBits?: number;
 } & Partial<Record<Stage, Response>>;
 
 const isTime = (value: unknown): value is number =>
@@ -24,13 +25,14 @@ export function parseCaseProgress(raw: string | null): CaseProgress {
     if (!raw) return {};
     const source = JSON.parse(raw);
     const record: CaseProgress = {};
+    if (Number.isInteger(source.orderBits) && source.orderBits >= 0 && source.orderBits < 16) record.orderBits = source.orderBits;
     if (isTime(source.comparisonAt)) record.comparisonAt = source.comparisonAt;
     for (const stage of ["first", "changed", "day2", "day7"] as const) {
       const answer = source[stage];
       if (!answer || !isChoice(answer.choice) || !isTime(answer.answeredAt) || !isTime(answer.elapsedMs)) continue;
       const delayed = stage === "day2" || stage === "day7";
       if (delayed ? !isChoice(answer.reason) : answer.reason !== null) continue;
-      if (record[stage] || nextStage(record, answer.answeredAt) !== stage) continue;
+      if ((stage === "changed" && record.first && answer.answeredAt < record.first.answeredAt) || nextStage(record, answer.answeredAt) !== stage) continue;
       record[stage] = {
         choice: answer.choice,
         reason: answer.reason,
@@ -59,23 +61,42 @@ export function nextStage(record: CaseProgress, now: number): Stage | "waiting" 
 
 export function nextReviewAt(record: CaseProgress) {
   const start = reviewStart(record);
-  return start === undefined ? undefined : start + (record.day2 ? 7 : 2) * DAY;
+  return start === undefined || record.day7 ? undefined : start + (record.day2 ? 7 : 2) * DAY;
 }
 
 export function readCaseProgress(id: CaseId): CaseProgress {
   return parseCaseProgress(localStorage.getItem(CASE_PROGRESS_PREFIX + id));
 }
 
-export function caseToResume(now: number) {
-  const records = caseStudies.map(item => ({ item, stage: nextStage(readCaseProgress(item.id), now) }));
-  return records.find(({ stage }) => stage === "day7" || stage === "day2")?.item
-    ?? records.find(({ stage }) => stage === "changed")?.item;
+/** Due day-two probes expire when day seven opens. List those first. */
+export function scheduledCases(now: number, read = readCaseProgress) {
+  const due = [];
+  const unfinished = [];
+  for (const item of caseStudies) {
+    const record = read(item.id);
+    const stage = nextStage(record, now);
+    if (stage === "day2" || stage === "day7") {
+      const start = reviewStart(record)!;
+      due.push({ item, stage, opens: start + (stage === "day2" ? 2 : 7) * DAY });
+    } else if (stage === "changed") {
+      unfinished.push(item);
+    }
+  }
+  due.sort((a, b) => Number(a.stage === "day7") - Number(b.stage === "day7") || a.opens - b.opens);
+  return { due, unfinished };
+}
+
+export function caseOptionOrder(bits: number, stage: "day2" | "day7", field: "decision" | "reason") {
+  const bit = (stage === "day7" ? 2 : 0) + (field === "reason" ? 1 : 0);
+  return bits & (1 << bit) ? [1, 0] : [0, 1];
 }
 
 export async function updateCaseProgress(id: CaseId, update: (current: CaseProgress) => CaseProgress) {
   const key = CASE_PROGRESS_PREFIX + id;
   const write = () => {
-    const record = update(readCaseProgress(id));
+    const current = readCaseProgress(id);
+    const record = update(current);
+    if (record === current) return current;
     localStorage.setItem(key, JSON.stringify(record));
     window.dispatchEvent(new Event(CASE_PROGRESS_EVENT));
     return record;

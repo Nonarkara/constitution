@@ -1,4 +1,12 @@
-import type { Progress } from "./learning";
+import { dueQuestions, type Progress } from "./learning.ts";
+import { drillIndex } from "./drills.ts";
+export const REVIEW_BATCH = 8;
+
+export function dueStudyItems(questions: readonly { id: string }[], progress: Progress, now: number) {
+  const drills = Object.keys(progress.questions).filter(id => drillIndex(id) !== undefined);
+  return dueQuestions([...questions, ...drills.map(id => ({ id }))], progress, now);
+}
+
 export function prioritizedReview<T extends { id: string }>(
   items: T[],
   progress: Progress,

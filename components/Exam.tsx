@@ -14,6 +14,7 @@ import { recordAnswer } from "@/lib/learning";
 import { useStudy } from "./Provider";
 import { tr, labels, sectionLabel } from "@/lib/i18n";
 import { enNoun } from "@/lib/grammar";
+import { caseForQuestion, caseHref } from "@/lib/case-study";
 import { useHidePageNext } from "./Shell";
 import { StudyArt } from "./StudyArt";
 
@@ -227,7 +228,9 @@ export function Exam() {
         <button onClick={()=>setRepair(paper.list.filter(q=>answers[q.id]!==q.answer).map(q=>q.id))}>{tr(lang,"ฝึกข้อที่ผิดและข้อที่ยังไม่ตอบ","Practise wrong and unanswered questions","练习错题与未答题")} →</button>
         {paper.list
           .filter((q) => answers[q.id] !== q.answer)
-          .map((q, visualIndex) => (
+          .map((q, visualIndex) => {
+            const relatedCase = caseForQuestion(q.id);
+            return (
             <article className="reading-excerpt" key={q.id}>
               <h3>{q.prompt[lang]}</h3>
               <p className="micro">
@@ -240,6 +243,10 @@ export function Exam() {
               <QuestionVisual question={q} position={visualIndex} selected={answers[q.id]} lang={lang} />
               <TeachingSteps question={q} selected={answers[q.id]}/>
               <ExplainBack section={q.sections[0]}/>
+              {relatedCase ? <Link className="case-entry" href={caseHref(relatedCase.id)}>{relatedCase.action[lang]} →</Link>
+                : <Link className="case-entry" href={`/practice/?session=drill&section=${q.sections[0]}`}>
+                    {tr(lang, "ฝึก", "Practise", "练习")} {sectionLabel(lang, q.sections[0])} →
+                  </Link>}
               <div>
                 {q.sections.map((n) => (
                   <Link className="citation" key={n} href={`/read/?c=${chapters.find((c) => n >= c.start && n <= c.end)?.number}#s-${n}`}>
@@ -248,7 +255,8 @@ export function Exam() {
                 ))}
               </div>
             </article>
-          ))}
+            );
+          })}
         <button className="primary" onClick={() => setPaper(null)}>
           {tr(lang, "ทำชุดใหม่", "Take another", "再考一次")} →
         </button>

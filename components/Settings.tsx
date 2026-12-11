@@ -1,19 +1,58 @@
 "use client";
-import { persistImport, ImportStorageError, RECOVERY_KEY } from "@/lib/import-storage";
+import { persistImport, ImportStorageError, parseRecovery, RECOVERY_KEY, restoreRecovery } from "@/lib/import-storage";
 import { drillIds } from "@/lib/drills";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStudy } from "./Provider";
 import { tr } from "@/lib/i18n";
 import { questionIndex as questions } from "@/lib/outline";
-import { createBackup, parseBackup } from "@/lib/backup";
-import { MIXED_CHECKPOINT } from "@/lib/practice-session";
+import { createBackup, parseBackup, type ImportedBackup } from "@/lib/backup";
+import { EXAM_CHECKPOINT, parseTimedCheckpoint } from "@/lib/exam-checkpoint";
+import { caseStudies } from "@/lib/case-study";
+import { CASE_PROGRESS_EVENT, CASE_PROGRESS_PREFIX } from "@/lib/case-study-progress";
+import { MIXED_CHECKPOINT, parseMixedRound } from "@/lib/practice-session";
 import { eraseLearnerData } from "@/lib/local-data";
 import { loadPokklongProgress } from "@/lib/pokklong";
 import { REFLECTION_KEY } from "@/lib/amendment";
 import { THEMES, THEME_NAME, type ThemeChoice } from "@/lib/theme";
 import { useTheme } from "@/lib/use-theme";
 import { StudyArt } from "./StudyArt";
+type ImportPreview =
+  | { name: string; kind: "backup"; data: ImportedBackup }
+  | { name: string; kind: "recovery"; data: NonNullable<ReturnType<typeof parseRecovery>> };
+
+function downloadFile(name: string, content: string) {
+  const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function validateCheckpoints(data: ImportedBackup) {
+  if (data.timed || data.mixed) {
+    const { default: bank } = await import("@/data/questions.json");
+    if (data.timed) {
+      const { makePaper, papers } = await import("@/lib/papers");
+      const { paperNumber } = JSON.parse(data.timed);
+      const format = papers.find(paper => paper.number === paperNumber);
+      if (!format || !parseTimedCheckpoint(data.timed, makePaper(bank, format), paperNumber, Date.now())) return false;
+    }
+    if (data.mixed) {
+      const { MIXED_DRILLS } = await import("@/lib/mixed");
+      if (!parseMixedRound(data.mixed, [...bank, ...MIXED_DRILLS])) return false;
+    }
+  }
+  if (data.blind) {
+    const [{ default: bank }, { readCheckpoint }] = await Promise.all([
+      import("@/data/exam-topics.json"), import("@/lib/blind-checkpoint"),
+    ]);
+    if (!readCheckpoint(data.blind, bank)) return false;
+  }
+  return true;
+}
+
 export function Settings() {
   const {
     applyBackup,
@@ -34,6 +73,61 @@ export function Settings() {
   const theme = useTheme();
   const [confirm, setConfirm] = useState(false),
     [message, setMessage] = useState("");
+  const [preview, setPreview] = useState<ImportPreview | null>(null);
+  const [loadingFile, setLoadingFile] = useState(false);
+  const previewHeading = useRef<HTMLParagraphElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (preview) previewHeading.current?.focus(); }, [preview]);
+  const readFile = async (file: File) => {
+    setPreview(null);
+    setMessage("");
+    setLoadingFile(true);
+    try {
+      if (file.size > 8_000_000) throw new Error("File too large");
+      const input = JSON.parse(await file.text());
+      const data = parseBackup(input, new Set([...questions.map(q => q.id), ...drillIds()]));
+      if (data && (input.version !== 7 || await validateCheckpoints(data))) {
+        setPreview({ name: file.name, kind: "backup", data });
+        return;
+      }
+      const recovery = parseRecovery(input);
+      if (!recovery) throw new Error("Invalid backup");
+      setPreview({ name: file.name, kind: "recovery", data: recovery });
+    } catch {
+      setMessage(tr(lang, "เปิดไฟล์นี้ไม่ได้ ตรวจว่าเป็นไฟล์ของสมุดและใช้กับแบบฝึกฉบับนี้ได้", "This file could not be opened. Check that it came from this notebook and matches this edition.", "无法打开此文件。请确认文件来自本笔记，并与当前练习版本相符。"));
+    } finally {
+      setLoadingFile(false);
+    }
+  };
+  const restore = () => {
+    if (!preview) return;
+    try {
+      if (preview.kind === "recovery") {
+        restoreRecovery(localStorage, preview.data);
+        location.reload();
+        return;
+      }
+      persistImport(localStorage, preview.data);
+      applyBackup(preview.data);
+      window.dispatchEvent(new Event(CASE_PROGRESS_EVENT));
+      setPreview(null);
+      setMessage(tr(lang, "นำเข้าความก้าวหน้าแล้ว", "Progress imported.", "学习进度已导入。"));
+    } catch (error) {
+      setMessage(error instanceof ImportStorageError && !error.recovered
+        ? tr(lang, "คืนค่าได้ไม่ครบ ดาวน์โหลดสำเนาก่อนนำเข้าไว้", "Some previous values could not be restored. Download the recovery copy.", "部分旧数据未能恢复。请下载恢复副本。")
+        : tr(lang, "บันทึกไฟล์นี้ไม่ได้ ข้อมูลเดิมยังอยู่", "Could not apply this file. Your previous data is intact.", "无法应用此文件，原有数据仍保留。"));
+    }
+  };
+  const [recoveryMessage, setRecoveryMessage] = useState("");
+  const downloadRecovery = () => {
+    try {
+      const raw = localStorage.getItem(RECOVERY_KEY);
+      if (raw) downloadFile("constitution-import-recovery.json", raw);
+      else setRecoveryMessage(tr(lang, "ยังไม่มีสำเนากู้คืน", "No recovery copy yet.", "暂无恢复副本。"));
+    } catch {
+      setRecoveryMessage(tr(lang, "อ่านสำเนากู้คืนไม่ได้", "The recovery copy could not be read.", "无法读取恢复副本。"));
+    }
+  };
   const download = () => {
     try {
       const backup = createBackup(
@@ -46,24 +140,24 @@ export function Settings() {
           pokklong: loadPokklongProgress(),
           blind: localStorage.getItem("constitution-blind-v1"),
           mixed: localStorage.getItem(MIXED_CHECKPOINT),
+          timed: localStorage.getItem(EXAM_CHECKPOINT),
+          cases: {
+            signatures: null,
+            sponsors: null,
+            court: null,
+            ...Object.fromEntries(caseStudies.map(({ id }) => [
+              id, JSON.parse(localStorage.getItem(CASE_PROGRESS_PREFIX + id) ?? "null"),
+            ])),
+          },
         },
       );
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(backup, null, 2)], {
-          type: "application/json",
-        }),
-      );
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "constitution-progress.json";
-      a.click();
-      URL.revokeObjectURL(url);
+      downloadFile("constitution-progress.json", JSON.stringify(backup, null, 2));
       setMessage(
         tr(
           lang,
-          "ส่งออกแล้ว รวมบันทึกแก้รัฐธรรมนูญ",
-          "Exported, including the amendment reflection.",
-          "已导出，包含修宪思考笔记。",
+          "ดาวน์โหลดสำเนาสมุดแล้ว",
+          "Notebook backup downloaded.",
+          "学习笔记备份已下载。",
         ),
       );
     } catch {
@@ -87,35 +181,47 @@ export function Settings() {
               lang,
               "บนเครื่อง\nของคุณ",
               "Your own\nnotebook.",
-              "你的设备，\n你的学习笔记。",
+              "学习笔记备份",
             )}
           </h1>
         </div>
       </div>
-      {/* One thing to do. Four settings cards used to sit here with equal
-          weight, and the one that actually protects the learner's work —
-          exporting it — was buried in the last card. */}
-      <div className="action-panel">
-        <span className="mono action-panel-kicker">
-          {tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
-        </span>
-        <button className="primary action-panel-cta" onClick={download} disabled={!ready}>
-          {tr(
-            lang,
-            "ส่งออกความก้าวหน้าและบันทึก",
-            "Export progress and notes",
-            "导出进度与笔记",
-          )}{" "}
-          →
-        </button>
-        <p className="micro action-panel-reason">
-          {tr(
-            lang,
-            "ไม่มีบัญชีและไม่มีเซิร์ฟเวอร์ ความก้าวหน้าอยู่ในเบราว์เซอร์นี้เท่านั้น เก็บสำเนาไว้หนึ่งไฟล์",
-            "No account and no server: your progress lives in this browser alone. Keep one copy.",
-            "没有账号也没有服务器：你的学习进度只存在这个浏览器里。请留一份副本。",
-          )}
-        </p>
+      <div className="notebook-transfer">
+        <p className="micro">{tr(lang,
+          "เก็บสำเนาคำตอบ โน้ต โจทย์ติ๊กกี้ และข้อสอบที่ทำค้างไว้ เพื่อนำไปเปิดบนอีกเครื่อง",
+          "Take your answers, notes, Tikki cases and unfinished exams to another device.",
+          "备份答案、笔记、蒂基案例和未完成的试卷，即可带到另一台设备。")}</p>
+        <div className="settings-actions">
+          <button className={preview ? undefined : "primary"} onClick={download} disabled={!ready}>
+            {tr(lang, "ดาวน์โหลดสำเนาสมุด", "Download notebook backup", "下载学习笔记备份")}
+          </button>
+          <label className="button import-file">
+            {tr(lang, "เปิดไฟล์สำเนา", "Open a backup file", "打开备份文件")}
+            <input ref={fileInput} type="file" className="sr-only" accept="application/json,.json" disabled={!ready || loadingFile}
+              onChange={event => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (file) void readFile(file);
+              }} />
+          </label>
+        </div>
+        {preview && <div className="notice" role="group" aria-label={tr(lang, "ตรวจไฟล์ก่อนนำเข้า", "Review backup before restoring", "恢复前查看备份")}>
+          <p className="backup-filename" tabIndex={-1} ref={previewHeading}><strong>{preview.name}</strong></p>
+          {preview.kind === "backup" && <p className="micro">{tr(lang,
+            `ตอบแล้ว ${Object.keys(preview.data.progress.questions).length} ข้อ · โน้ต ${Object.keys(preview.data.annotations ?? {}).length} มาตรา`,
+            `${Object.keys(preview.data.progress.questions).length} answered · ${Object.keys(preview.data.annotations ?? {}).length} sections with notes`,
+            `已答 ${Object.keys(preview.data.progress.questions).length} 题 · ${Object.keys(preview.data.annotations ?? {}).length} 条有笔记`)}</p>}
+          {preview.kind === "backup" && preview.data.timed && <p className="micro">{tr(lang,
+            "มีข้อสอบค้างอยู่ ใช้เวลาสิ้นสุดเดิม",
+            "Includes a timed paper with its original deadline.",
+            "含未完成的计时试卷，沿用原截止时间。")}</p>}
+          <p>{tr(lang, "ข้อมูลในไฟล์จะแทนที่ข้อมูลส่วนเดียวกันบนเครื่องนี้ สมุดจะเก็บสำเนาก่อนนำเข้า", "The file replaces the corresponding data on this device. The notebook keeps a pre-import copy.", "文件将替换本设备上的对应数据。系统会保留导入前的副本。")}</p>
+          <div className="settings-actions">
+            <button className="primary" onClick={restore}>{tr(lang, "นำเข้าข้อมูล", "Restore notebook", "恢复学习笔记")}</button>
+            <button onClick={() => { setPreview(null); fileInput.current?.focus(); }}>{tr(lang, "ยกเลิก", "Cancel", "取消")}</button>
+          </div>
+        </div>}
+        {message && <p role="status" className="micro">{message}</p>}
       </div>
       <div className="source-card">
         <h2>{tr(lang, "ติดตั้งบน iPad", "Install on iPad", "安装到iPad")}</h2>
@@ -225,66 +331,10 @@ export function Settings() {
           )}
         </p>
         <p><Link href="/polls/">{tr(lang,"ส่งออกคำตอบโพลจากหน้าโพลแยกต่างหาก","Export private poll answers separately on the polls page","私人问卷答案须在问卷页单独导出")} →</Link></p>
+        <p role="status" className="micro">{recoveryMessage}</p>
         <div className="settings-actions">
-          <button onClick={() => {let raw: string | null; try { raw=localStorage.getItem(RECOVERY_KEY); } catch { setMessage(tr(lang,"เบราว์เซอร์อ่านข้อมูลไม่ได้","The browser could not read recovery data.","浏览器无法读取恢复数据。")); return; }if(!raw){setMessage(tr(lang,"ยังไม่มีสำเนากู้คืน","No recovery copy yet.","暂无恢复副本。"));return;}const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="constitution-import-recovery.json";a.click();URL.revokeObjectURL(url);setMessage(tr(lang,"ส่งออกข้อมูลก่อนนำเข้าแล้ว เก็บไว้เพื่อกู้คืน","Previous-state recovery data exported. Keep it for recovery.","已导出导入前的恢复数据，请留存。"));}}>{tr(lang,"ส่งออกสำเนาก่อนนำเข้า","Export pre-import recovery copy","导出导入前恢复副本")}</button>
-          <label className="button">
-            {tr(lang, "นำเข้าความก้าวหน้า", "Import progress", "导入进度")}
-            <input
-              className="sr-only"
-              type="file"
-              accept="application/json"
-              disabled={!ready}
-              onChange={async (e) => {
-                const f = e.target.files?.[0];
-                if (!f) return;
-                try {
-                  const d = JSON.parse(await f.text());
-                  const imported = parseBackup(
-                    d,
-                    new Set([...questions.map((q) => q.id), ...drillIds()]),
-                  );
-                  if (!imported) throw new Error("invalid");
-                  persistImport(localStorage, imported);
-                  applyBackup(imported);
-                  setMessage(
-                    tr(
-                      lang,
-                      "นำเข้าแล้ว",
-                      "Progress imported.",
-                      "已导入进度。",
-                    ),
-                  );
-                } catch (error) {
-                  const storageFailure =
-                    error instanceof ImportStorageError ||
-                    error instanceof DOMException &&
-                    ["QuotaExceededError", "SecurityError"].includes(
-                      error.name,
-                    );
-                  setMessage(
-                    error instanceof ImportStorageError && !error.recovered
-                      ? tr(lang,"นำเข้าไม่สำเร็จและคืนค่าบางส่วนไม่ได้ ส่งออกสำเนากู้คืนก่อนลองอีกครั้ง","Import failed and some previous values could not be restored. Export the recovery copy before trying again.","导入失败，部分原值无法恢复。再次尝试前请先导出恢复副本。")
-                      : storageFailure
-                      ? tr(
-                          lang,
-                          "นำเข้าไม่ได้ เก็บสำเนาก่อนนำเข้าไว้ในเครื่องเมื่อพื้นที่อนุญาต",
-                          "The import could not be saved. A previous-state recovery copy is kept on this device when storage allows it.",
-                          "导入无法保存；存储空间允许时，本设备保留导入前的恢复副本。",
-                        )
-                      : tr(
-                          lang,
-                          "ไฟล์นี้ใช้ไม่ได้ เลือกไฟล์ส่งออกจากแอปนี้",
-                          "Invalid file. Choose a progress export from this app.",
-                          "文件无效，请选择此应用导出的进度文件。",
-                        ),
-                  );
-                }
-                e.target.value = "";
-              }}
-            />
-          </label>
+          <button onClick={downloadRecovery}>{tr(lang, "ดาวน์โหลดสำเนาก่อนนำเข้า", "Download pre-import copy", "下载导入前的副本")}</button>
         </div>
-        <p role="status">{message}</p>
         <button onClick={() => setConfirm(true)}>
           {tr(
             lang,

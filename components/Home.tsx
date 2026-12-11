@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { questionIndex } from "@/lib/outline";
-import { dueQuestions } from "@/lib/learning";
 import { continueTarget, missCount, weakSection } from "@/lib/continue";
 import { GUIDE } from "@/lib/nav";
 import { useStudy } from "./Provider";
@@ -10,8 +9,9 @@ import { tr } from "@/lib/i18n";
 import { knowSummary, sectionSignals } from "@/lib/knowledge";
 import { RIGHT_GROUPS } from "@/lib/rights";
 import { caseHref } from "@/lib/case-study";
-import { caseToResume } from "@/lib/case-study-progress";
+import { scheduledCases } from "@/lib/case-study-progress";
 import { useCaseClock } from "./useCaseProgress";
+import { dueStudyItems, REVIEW_BATCH } from "@/lib/review-queue";
 import { StudyArt } from "./StudyArt";
 import { MIXED_CHECKPOINT, MIXED_RESUME_LABEL, parseMixedRound } from "@/lib/practice-session";
 
@@ -24,10 +24,11 @@ const RIGHTS_COUNT = RIGHT_GROUPS.reduce((n, g) => n + g.ids.length, 0);
 export function Home() {
   const { lang, progress, read, annotations, marks, ready } = useStudy();
   const caseClock = useCaseClock(ready);
-  const dueCase = useMemo(() => {
-    try { return caseClock ? caseToResume(caseClock) : undefined; }
+  const cases = useMemo(() => {
+    try { return caseClock ? scheduledCases(caseClock) : undefined; }
     catch { return undefined; }
   }, [caseClock]);
+  const dueCase = cases?.due[0];
   const [resumable, setResumable] = useState<{ question: number; total: number } | null>(null);
   useEffect(() => {
     if (!ready) return;
@@ -63,7 +64,7 @@ export function Home() {
   }, [ready]);
   const plan = useMemo(() => {
     const last = Object.entries(read).sort((a, b) => b[1] - a[1])[0];
-    const due = dueQuestions(questionIndex, progress, Date.now()).length;
+    const due = dueStudyItems(questionIndex, progress, caseClock).length;
     const weak = weakSection(questionIndex, progress);
     const target = continueTarget({
       due,
@@ -72,7 +73,7 @@ export function Home() {
     });
     const misses = target.section ? missCount(questionIndex, progress, target.section) : 0;
     return { target, due, misses };
-  }, [progress, read]);
+  }, [progress, read, caseClock]);
 
   const known = useMemo(() => {
     const now = Date.now();
@@ -86,17 +87,22 @@ export function Home() {
   const { target } = plan;
   const guide = GUIDE.find((item) => target.href.endsWith(`/${item.slug}/`));
   const guideIndex = guide ? GUIDE.indexOf(guide) + 1 : 1;
-  const label =
-    resumable ? MIXED_RESUME_LABEL[lang]
-    : dueCase ? dueCase.action[lang]
+  const inProgressCase = resumable ? undefined : cases?.unfinished[0];
+  const nextCase = dueCase?.item ?? inProgressCase;
+  const batch = Math.min(plan.due, REVIEW_BATCH);
+  const label = dueCase
+    ? tr(lang, `ทบทวนโจทย์วันที่ ${dueCase.stage === "day2" ? 2 : 7}`, `Take the day ${dueCase.stage === "day2" ? 2 : 7} case`, `做第${dueCase.stage === "day2" ? 2 : 7}天案例`)
+    : resumable ? MIXED_RESUME_LABEL[lang]
+    : inProgressCase ? tr(lang, "ทำโจทย์ติ๊กกี้ต่อ", "Resume Tikki’s case", "继续蒂基的案例")
     : target.kind === "review"
-      ? tr(lang, `ทบทวน ${plan.due} ข้อ`, `Review ${plan.due} ${plan.due === 1 ? "question" : "questions"}`, `复习 ${plan.due} 道题`)
+      ? tr(lang, `ทบทวน ${batch} ข้อ`, `Review ${batch} ${batch === 1 ? "question" : "questions"}`, `复习 ${batch} 道题`)
       : target.kind === "drill"
         ? tr(lang, `ฝึกมาตรา ${target.section}`, `Practise section ${target.section}`, `练习第 ${target.section} 条`)
         : tr(lang, `อ่านบทที่ ${guideIndex}`, `Read chapter ${guideIndex}`, `阅读第 ${guideIndex} 章`);
-  const topic =
-    resumable ? tr(lang, `ข้อ ${resumable.question} จาก ${resumable.total}`, `Question ${resumable.question} of ${resumable.total}`, `第 ${resumable.question} 题，共 ${resumable.total} 题`)
-    : dueCase ? dueCase.title[lang]
+  const topic = nextCase ? nextCase.title[lang]
+    : resumable ? tr(lang, `ข้อ ${resumable.question} จาก ${resumable.total}`, `Question ${resumable.question} of ${resumable.total}`, `第 ${resumable.question} 题，共 ${resumable.total} 题`)
+    : target.kind === "review" && plan.due > batch
+      ? tr(lang, `ถึงเวลาทบทวนทั้งหมด ${plan.due} ข้อ`, `${plan.due} due in total`, `共有 ${plan.due} 道到期题`)
     : target.kind === "drill"
       ? tr(lang, `เคยตอบผิด ${plan.misses} ข้อ`, `${plan.misses} missed ${plan.misses === 1 ? "question" : "questions"}`, `答错过 ${plan.misses} 道题`)
       : guide?.title[lang];
@@ -112,11 +118,14 @@ export function Home() {
             {tr(lang, "สมุดเรียนรัฐธรรมนูญ", "Constitutional Notebook", "宪法学习笔记")}
           </span>
           <h1>{tr(lang, "ค่อย ๆ อ่าน\nค่อย ๆ เข้าใจ", "One section.\nOne small step.", "一条一条读，\n一点一点懂。")}</h1>
-          <Link className="primary hero-cta" href={resumable ? "/practice/" : dueCase ? caseHref(dueCase.id) : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
+          <Link className="primary hero-cta" href={nextCase ? caseHref(nextCase.id) : resumable ? "/practice/" : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
             {label}
             <span aria-hidden="true">→</span>
           </Link>
           {topic && <p className="micro home-cover-topic" id="cover-topic">{topic}</p>}
+          {dueCase && <Link className="micro home-review-link" href={resumable ? "/practice/" : "/review/"}>
+            {resumable ? MIXED_RESUME_LABEL[lang] : tr(lang, "ดูรายการทบทวน", "See review list", "查看复习列表")}
+          </Link>}
         </div>
       </section>
       {showPulse && (

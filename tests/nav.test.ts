@@ -102,7 +102,7 @@ test("home continue prefers due review, then a weak-section drill, then the guid
   missed.questions.a = { correct: false, level: 0, due: 0 };
   missed.questions.b = { correct: false, level: 0, due: 0 };
   assert.equal(weakSection(questions, missed), 36);
-  assert.equal(continueTarget({ due: 2, weak: 36, lastSection: 36 }).href, "/practice/?session=mixed");
+  assert.equal(continueTarget({ due: 2, weak: 36, lastSection: 36 }).href, "/review/?start=due");
   assert.equal(continueTarget({ due: 0, weak: 36, lastSection: 10 }).href, "/practice/?session=drill&section=36");
   assert.equal(nextGuideHref(36), "/bible/duties-state-policy/");
   assert.equal(continueTarget({ due: 0, weak: null, lastSection: 36 }).href, "/bible/duties-state-policy/");
