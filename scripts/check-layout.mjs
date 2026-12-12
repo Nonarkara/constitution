@@ -234,6 +234,12 @@ function measure(route, w, d) {
       rec.openingError = 'amendment opening puts a detour before the scenario';
     }
   }
+  if (route === '/cheatsheet/' && (w === 721 || w === 860)) {
+    var diagramTopics = d.querySelector('.cheatsheet-tabs');
+    if (!diagramTopics || diagramTopics.getBoundingClientRect().height > 128) {
+      rec.openingError = 'diagram topics wrap into tall, narrow buttons';
+    }
+  }
   if (route === '/section/?n=256') {
     var law = d.querySelector('.legal-reader .law-text');
     var lookup = d.querySelector('#section-search');

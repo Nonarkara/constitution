@@ -1449,9 +1449,13 @@ html[data-large="true"] {
   margin-bottom: 0;
 }
 .cheatsheet-tabs {
-  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 14px 0;
 }
+.cheatsheet-tabs button { padding:6px 8px; }
+.drill-method { margin-block:8px; }
+.drill-method summary { width:fit-content; min-height:44px; padding-block:10px; cursor:pointer; }
 .sheet-section {
   margin: 20px 0;
   border-top: 3px solid var(--ink);
@@ -1669,7 +1673,7 @@ html[data-large="true"] {
 }
 @media (max-width: 600px) {
   .cheatsheet-tabs {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

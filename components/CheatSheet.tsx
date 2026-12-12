@@ -20,32 +20,26 @@ export function CheatSheet() {
     {
       id: "hierarchy" as const,
       title: tr(lang, "ลำดับศักดิ์กฎหมาย", "Legal Hierarchy", "法律位阶"),
-      icon: "△",
     },
     {
       id: "amendment" as const,
       title: tr(lang, "สูตรแก้รัฐธรรมนูญ", "Amendment Flow", "修宪流程"),
-      icon: "03",
     },
     {
       id: "emergency" as const,
       title: tr(lang, "แผนผัง พ.ร.ก. ฉุกเฉิน", "Emergency Decrees", "紧急法令"),
-      icon: "!",
     },
     {
       id: "rights" as const,
       title: tr(lang, "หลักความได้สัดส่วน", "Proportionality", "比例原则"),
-      icon: "⚖",
     },
     {
       id: "numbers" as const,
       title: tr(lang, "ตัวเลขสำคัญใน รธน.", "Vital Numbers", "关键数字"),
-      icon: "#",
     },
     {
       id: "mnemonics" as const,
       title: tr(lang, "สูตรช่วยจำ & เรื่องเล่า", "Mnemonics & Stories", "记忆口诀"),
-      icon: "ก",
     },
   ];
 
@@ -447,17 +441,17 @@ export function CheatSheet() {
             <h1>
               {tr(
                 lang,
-                "สูตรและแผนภาพ\nของรัฐธรรมนูญ",
-                "The constitution\nas diagrams and steps.",
-                "宪法的\n图解与步骤。",
+                "แผนภาพรัฐธรรมนูญ",
+                "Constitution diagrams",
+                "宪法图解",
               )}
             </h1>
             <p>
               {tr(
                 lang,
-                "ลำดับชั้นของกฎหมาย ขั้นตอนแก้รัฐธรรมนูญ ประตูของพระราชกำหนด หลักความได้สัดส่วน และตัวเลขที่ต้องจำ แต่ละแผนภาพบอกมาตราที่มาไว้ให้กดอ่านต่อ",
-                "The hierarchy of laws, the amendment steps, the gates an emergency decree must pass, proportionality and the numbers worth knowing. Each diagram names its sections so you can open them.",
-                "法律位阶、修宪步骤、紧急法令须通过的关口、比例原则，以及值得记住的数字。每张图都标明出处条文，可点开阅读。",
+                "เลือกหัวข้อ แล้วแตะเลขมาตราในแผนภาพเพื่ออ่านตัวบท",
+                "Choose a topic, then open a cited section to read the law.",
+                "选择主题，再点按图中的条文编号查看原文。",
               )}
             </p>
           </div>
@@ -475,7 +469,6 @@ export function CheatSheet() {
             aria-pressed={tab === t.id}
             onClick={() => setTab(t.id)}
           >
-            <span className="mono">{t.icon}</span>
             {t.title}
           </button>
         ))}

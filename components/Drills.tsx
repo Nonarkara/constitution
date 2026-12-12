@@ -30,17 +30,17 @@ export function Drills() {
           <h1>
             {tr(
               lang,
-              "กฎเดิม เปลี่ยนเงื่อนไข",
-              "Same rule, different conditions",
-              "规则不变，条件改变",
+              "แบบฝึกตัวเลข",
+              "Number drills",
+              "数字练习",
           )}
           </h1>
           <p>
             {tr(
               lang,
-              "รวม 4,700 แบบฝึก: โจทย์เขียนเอง 470 ข้อ และโจทย์เปลี่ยนตัวเลข 4,230 ข้อ เลือกแค่ 5 ข้อต่อรอบ โจทย์สร้างจากสูตรมีป้ายแยก ไม่ใช่ข้อสอบจริงหรือเรื่องเล่าใหม่ 4,230 เรื่อง",
-              "4,700 exercises: 470 authored questions plus 4,230 parameter-generated drills. Try five at a time. Generated numerical cases are labelled; they are not official exam questions or 4,230 newly authored stories.",
-              "共4,700道练习：470道原创题与4,230道参数生成题。每轮五题。生成的数字情境单独标明，不是官方真题，也不是4,230个新编故事。",
+              "ลองเปลี่ยนตัวเลข แล้วใช้กฎเดิมตอบทีละ 5 ข้อ",
+              "Change the numbers and apply the same rule in a five-question round.",
+              "更换数字，用同一条规则练习，每轮五题。",
           )}
           </p>
         </div>
@@ -49,9 +49,6 @@ export function Drills() {
           only review button was disabled whenever nothing was due — so on a
           fresh account the page had nothing to press at all. */}
       <div className="action-panel">
-        <span className="mono action-panel-kicker">
-          {tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
-        </span>
         {due.length ? (
           <button
             className="primary action-panel-cta"
@@ -108,6 +105,14 @@ export function Drills() {
           "成员人数是假设值，只检查题目所问门槛，不代表整个法律程序完成。这组进度不会提高原有章节掌握要求。",
         )}
       </p>
+      <details className="drill-method">
+        <summary>{tr(lang, "ที่มาของโจทย์", "Where the questions come from", "题目从哪里来")}</summary>
+        <p className="micro">{tr(lang,
+          "ในสมุดนี้มีข้อฝึกที่เขียนขึ้น 470 ข้อ และชุดเปลี่ยนตัวเลขจากสูตร 4,230 ข้อ ข้อที่สร้างจากสูตรมีป้ายกำกับ ทุกข้อใช้ฝึกเตรียมสอบ",
+          "The notebook contains 470 authored questions and 4,230 marked variations generated from legal formulas. They are written for practice.",
+          "本笔记有470道编写的练习题，以及4,230道按法律公式变换数字的练习。系统会标明生成题，供备考练习。",
+        )}</p>
+      </details>
       <h2 className="hub-others-title">
         {tr(lang, "หรือเลือกชุดอื่น", "Or pick another set", "或选择其他组")}
       </h2>
