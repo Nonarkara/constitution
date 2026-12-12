@@ -2089,6 +2089,7 @@ html[data-large="true"] {
 .flashcard-citations { display:flex; flex-wrap:wrap; gap:0 12px; margin:0; padding:0; list-style:none; }
 .flashcard-citations a,.flashcard-law summary,.flashcard-decks summary { display:flex; align-items:center; min-height:44px; }
 .flashcard-law summary,.flashcard-decks summary { cursor:pointer; width:fit-content; text-decoration:underline; }
+.flashcard-decks:not([open]) > nav { display:none; }
 .flashcard-law p { margin:0 0 8px; }
 .flashcard-focus { margin:0; }
 .user-note-callout {
@@ -3258,7 +3259,9 @@ main:has(> .home-dashboard) { padding-bottom: 16px; }
 .doorway-path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 12px; margin:12px 0; }
 .doorway-path span { display:flex; align-items:baseline; gap:6px; border-top:1px solid var(--line); padding:4px 0; font-size:var(--micro); }
 .doorway-path b { color:var(--muted); }
-.journey-recall { margin-top:32px; }
+.journey-recall { margin-top:12px; }
+.journey-recall,.poll-choices { min-width:0; border-inline-start:3px solid var(--accent); padding-inline-start:10px; }
+.poll-choices { width:100%; }
 .journey-recall label, .reflection-choice { display:flex; gap:12px; align-items:center; min-height:48px; padding:8px 0; }
 .journey-recall input, .reflection-choice input { width:20px; height:20px; flex-shrink:0; accent-color:var(--ink); }
 .journey-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:32px 0; border-top:1px solid var(--line); padding-top:20px; }

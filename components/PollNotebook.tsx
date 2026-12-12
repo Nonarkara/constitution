@@ -72,8 +72,8 @@ export function PollNotebook() {
       </div>
       <ActionPanel>
         <p className="micro poll-position">{at + 1}/{polls.length} · {Object.keys(answers).length} {tr(lang, "ข้อที่จดไว้", "recorded", "题已记录")}</p>
-        <h2>{p.question[lang]}</h2>
-        <fieldset disabled={!ready} style={{ width: "100%" }}>
+        <h2 id="poll-question">{p.question[lang]}</h2>
+        <fieldset className="poll-choices" aria-labelledby="poll-question" disabled={!ready}>
           {p.choices.map((c, i) => (
             <label className="answer" key={i}>
               <input

@@ -275,6 +275,9 @@ function measure(route, w, d) {
     return false;
   }
   var ACTIVE = { A: 1, BUTTON: 1, INPUT: 1, SELECT: 1, TEXTAREA: 1, SUMMARY: 1 };
+  function isControl(el) {
+    return ACTIVE[el.tagName] || (el.tagName === 'FIELDSET' && el.querySelector('input[type="radio"]'));
+  }
 
   // A ROW: a LEAF repeated item.
   //
@@ -441,10 +444,10 @@ function measure(route, w, d) {
     // A dominant affordance in the first screen. Nested ones are counted
     // once: an amber button inside an accent-edged panel is one thing the
     // reader can act on, not two.
-    if (ACTIVE[el.tagName] && isDominantShape(cs) && r.top < fold && r.bottom > 0) {
+    if (isControl(el) && isDominantShape(cs) && r.top < fold && r.bottom > 0) {
       var nested = false;
       for (var anc = el.parentElement; anc && anc !== main; anc = anc.parentElement) {
-        if (ACTIVE[anc.tagName] && isDominantShape(win.getComputedStyle(anc))) { nested = true; break; }
+        if (isControl(anc) && isDominantShape(win.getComputedStyle(anc))) { nested = true; break; }
       }
       if (!nested) {
         dominants++;
