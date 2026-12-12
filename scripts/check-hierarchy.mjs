@@ -34,9 +34,8 @@
 import { createServer } from "node:http";
 import { waitForHierarchy } from "./hierarchy-ready.mjs";
 import { builtRoutes } from "./built-routes.mjs";
-import { existsSync, readFileSync, rmSync } from "node:fs";
-import { execFile } from "node:child_process";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
+import { chromeReceipt } from "./chrome-receipt.mjs";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -201,17 +200,19 @@ const MIME = {
 
 const HARNESS = `<!doctype html><meta charset="utf-8"><title>hierarchy probe</title>
 <style>html,body{margin:0;padding:0;background:#000}iframe{border:0;display:block}</style>
-<iframe id="f"></iframe><pre id="out"></pre>
+<iframe id="f"></iframe>
 <script>
 var WIDTHS = __WIDTHS__;
 var f = document.getElementById('f');
-var out = document.getElementById('out');
-var TAG_OK = 'RESULT' + 'S:';
-var TAG_ERR = 'RESULT' + 'S:ERROR:';
-
+function publish(receipt) {
+  fetch('/_probe-results', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(receipt)
+  });
+}
 window.onerror = function (msg, src, line, col, err) {
-  out.textContent = TAG_ERR + (err && err.stack ? err.stack : msg) +
-    ' @' + line + ':' + col + ' src=' + String(src).slice(0, 80);
+  publish({ error: (err && err.stack ? err.stack : msg) + ' @' + line + ':' + col });
   return true;
 };
 
@@ -516,7 +517,7 @@ function run() {
   var i = 0, j = 0;
   function step() {
     if (i >= routes.length) {
-      out.textContent = TAG_OK + JSON.stringify(results);
+      publish(results);
       return;
     }
     var W = WIDTHS[j];
@@ -534,9 +535,11 @@ function run() {
 run();
 </script>`;
 
+const browserReceipt = chromeReceipt();
 const server = createServer((req, res) => {
   const raw = decodeURIComponent((req.url || "/").split("?")[0]);
   const url = path.posix.normalize(raw).replace(/\/+$/, "") || "/";
+  if (url === "/_probe-results") return browserReceipt.receive(req, res);
   if (url.includes("..")) {
     res.writeHead(400);
     return res.end("bad path");
@@ -573,81 +576,21 @@ const expected = routes.length * WIDTHS.length;
 const port = await new Promise((resolve) => {
   server.listen(0, "127.0.0.1", () => resolve(server.address().port));
 });
-const prof = `${tmpdir()}/hiergate-${process.pid}-${Date.now()}`;
-
-let cleaned = false;
-function cleanup() {
-  if (cleaned) return;
-  cleaned = true;
-  try {
-    rmSync(prof, { recursive: true, force: true });
-  } catch {
-    /* best effort */
-  }
-}
-process.on("exit", cleanup);
-for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { cleanup(); process.exit(130); });
-
-let dom = "";
-try {
-  dom = await new Promise((resolve, reject) => {
-    execFile(
-      CHROME,
-      [
-        "--headless=new",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--disable-extensions",
-        `--user-data-dir=${prof}`,
-        "--virtual-time-budget=120000",
-        "--dump-dom",
-        `http://127.0.0.1:${port}/_hierarchy-probe?r=${encodeURIComponent(JSON.stringify(routes))}`,
-      ],
-      // Recursive discovery adds the long guide chapters. The 43-route run
-      // approached the former five-minute ceiling locally; budget per cell
-      // so adding coverage cannot silently turn a healthy sweep into a timeout.
-      { maxBuffer: 128 * 1024 * 1024, timeout: Math.max(300000, expected * 2500), killSignal: "SIGKILL" },
-      (err, stdout) => {
-        // The exit code is not the verdict. A browser that was taken down by
-        // the teardown watchdog AFTER it dumped the DOM still measured the
-        // page, and throwing that measurement away would be exactly the kind
-        // of false negative this gate exists to avoid.
-        if (stdout && /RESULTS:/.test(stdout)) return resolve(stdout);
-        reject(new Error(err ? err.message : "Chrome produced no measurement"));
-      },
-    );
-  });
-} catch (e) {
-  server.close();
-  cleanup();
-  console.error(`\nFAIL — hierarchy gate could not measure: Chrome failed (${e.message}).\n`);
-  process.exit(1);
-}
-server.close();
-cleanup();
-
-const m = /RESULTS:(\[.*?\])(?:<\/pre>|$)/s.exec(dom);
-const harnessError = /RESULTS:ERROR:([\s\S]*?)(?:<\/pre>|$)/.exec(dom);
-if (harnessError) {
-  console.error(`\nFAIL — hierarchy gate harness threw. Nothing was verified.\n${harnessError[1].trim()}\n`);
-  process.exit(1);
-}
-if (!m) {
-  console.error(
-    "\nFAIL — hierarchy gate could not measure: the probe never reported results.\n" +
-      "  Nothing was verified.\n",
-  );
-  process.exit(1);
-}
 let results;
 try {
-  results = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
-} catch (e) {
-  console.error(`\nFAIL — hierarchy gate could not parse its own results: ${e.message}\n`);
-  process.exit(1);
+  results = await browserReceipt.measure({
+    chrome: CHROME,
+    url: `http://127.0.0.1:${port}/_hierarchy-probe?r=${encodeURIComponent(JSON.stringify(routes))}`,
+    timeout: Math.max(300000, expected * 2500),
+  });
+} catch (error) {
+  console.error(`\nFAIL — hierarchy gate could not measure: ${error.message}\n`);
+  process.exitCode = 1;
+} finally {
+  server.close();
 }
+if (!results) process.exit(1);
+
 if (results.length !== expected) {
   console.error(
     `\nFAIL — hierarchy gate is under-measuring.\n` +

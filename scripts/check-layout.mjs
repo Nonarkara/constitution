@@ -39,9 +39,8 @@
 import { createServer } from "node:http";
 import { builtRoutes } from "./built-routes.mjs";
 import { waitForHierarchy } from "./hierarchy-ready.mjs";
-import { existsSync, readFileSync, rmSync } from "node:fs";
-import { execFile } from "node:child_process";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync } from "node:fs";
+import { chromeReceipt } from "./chrome-receipt.mjs";
 import path from "node:path";
 
 const ROOT = process.cwd();
@@ -115,24 +114,21 @@ const MIME = {
 // run leaves no debris in the build directory.
 const HARNESS = `<!doctype html><meta charset="utf-8"><title>layout probe</title>
 <style>html,body{margin:0;padding:0;background:#000}iframe{border:0;display:block}</style>
-<iframe id="f"></iframe><pre id="out"></pre>
+<iframe id="f"></iframe>
 <script>
 var WIDTHS = __WIDTHS__;
 const f = document.getElementById('f');
-var out = document.getElementById('out');
 // Surface our own faults instead of dying silently. A harness that throws
-// looks exactly like a harness that timed out, and that ambiguity is how a
-// gate ends up reporting "clean" when it actually measured nothing.
-// Sentinels are assembled at runtime. --dump-dom serialises this <script> into
-// the DOM we later regex, so a literal 'RESULTS:' written here would match its
-// own source and be mistaken for a result. Split the string; it never appears
-// verbatim in the markup.
-var TAG_OK = 'RESULT' + 'S:';
-var TAG_ERR = 'RESULT' + 'S:ERROR:';
-
+// should report its error immediately so it is distinguishable from a timeout.
+function publish(receipt) {
+  fetch('/_probe-results', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(receipt)
+  });
+}
 window.onerror = function (msg, src, line, col, err) {
-  out.textContent = TAG_ERR + (err && err.stack ? err.stack : msg) +
-    ' @' + line + ':' + col + ' src=' + String(src).slice(0, 80);
+  publish({ error: (err && err.stack ? err.stack : msg) + ' @' + line + ':' + col });
   return true;
 };
 
@@ -404,7 +400,7 @@ function run() {
   var i = 0, j = 0;
   function step() {
     if (i >= routes.length) {
-      out.textContent = TAG_OK + JSON.stringify(results);
+      publish(results);
       return;
     }
     var W = WIDTHS[j];
@@ -423,11 +419,13 @@ function run() {
 run();
 </script>`;
 
+const browserReceipt = chromeReceipt();
 const server = createServer((req, res) => {
   // Normalise before touching the filesystem. `path.join` collapses "..", so
   // an un-normalised url let /../package.json read outside out/.
   const raw = decodeURIComponent((req.url || "/").split("?")[0]);
   const url = path.posix.normalize(raw).replace(/\/+$/, "") || "/";
+  if (url === "/_probe-results") return browserReceipt.receive(req, res);
   if (url.includes("..")) {
     res.writeHead(400);
     return res.end("bad path");
@@ -471,94 +469,21 @@ const expected = routes.length * WIDTHS.length;
 const port = await new Promise((resolve) => {
   server.listen(0, "127.0.0.1", () => resolve(server.address().port));
 });
-const prof = `${tmpdir()}/layoutgate-${process.pid}-${Date.now()}`;
-
-/**
- * Chrome is not reliably reaped by execFile: killing the direct child leaves its
- * helper processes behind, and a profile directory behind that. Repeated gate
- * runs then stack up — measured at 380 orphaned Chrome processes and a load
- * average above 100, which made later runs so slow they looked hung. Clean the
- * profile on every exit path.
- */
-let cleaned = false;
-function cleanup() {
-  if (cleaned) return;
-  cleaned = true;
-  try {
-    rmSync(prof, { recursive: true, force: true });
-  } catch {
-    /* best effort; a stray profile must never fail the gate */
-  }
-}
-process.on("exit", cleanup);
-for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { cleanup(); process.exit(130); });
-
-let dom = "";
-try {
-  dom = await new Promise((resolve, reject) => {
-    execFile(
-      CHROME,
-      [
-        "--headless=new",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--disable-extensions",
-        `--user-data-dir=${prof}`,
-        "--virtual-time-budget=120000",
-        "--dump-dom",
-        `http://127.0.0.1:${port}/_layout-probe?r=${encodeURIComponent(JSON.stringify(routes))}`,
-      ],
-      { maxBuffer: 128 * 1024 * 1024, timeout: 300000, killSignal: "SIGKILL" },
-      (err, stdout) => {
-        // The exit code is not the verdict. A browser that was taken down by
-        // the teardown watchdog AFTER it dumped the DOM still measured the
-        // page, and throwing that measurement away would be exactly the kind
-        // of false negative this gate exists to avoid. The measurement is the
-        // results in the output, not the browser's exit status.
-        if (stdout && /RESULTS:/.test(stdout)) return resolve(stdout);
-        reject(new Error(err ? err.message : "Chrome produced no measurement"));
-      },
-    );
-  });
-} catch (e) {
-  server.close();
-  cleanup();
-  console.error(`\nFAIL — layout gate could not measure: Chrome failed (${e.message}).\n`);
-  process.exit(1);
-}
-server.close();
-cleanup();
-
-const m = /RESULTS:(\[.*?\])(?:<\/pre>|$)/s.exec(dom);
-const harnessError = /RESULTS:ERROR:([\s\S]*?)(?:<\/pre>|$)/.exec(dom);
-if (harnessError) {
-  console.error(
-    `\nFAIL — layout gate harness threw. Nothing was verified.\n${harnessError[1].trim()}\n`,
-  );
-  process.exit(1);
-}
-if (!m) {
-  console.error(
-    "\nFAIL — layout gate could not measure: the probe never reported results.\n" +
-      "  The harness did not finish inside the virtual-time budget. Chrome may have\n" +
-      "  failed to start, or the page count is too high. Nothing was verified.\n",
-  );
-  process.exit(1);
-}
-
 let results;
 try {
-  results = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
-} catch (e) {
-  console.error(`\nFAIL — layout gate could not parse its own results: ${e.message}\n`);
-  process.exit(1);
+  results = await browserReceipt.measure({
+    chrome: CHROME,
+    url: `http://127.0.0.1:${port}/_layout-probe?r=${encodeURIComponent(JSON.stringify(routes))}`,
+    timeout: Math.max(300000, expected * 2500),
+  });
+} catch (error) {
+  console.error(`\nFAIL — layout gate could not measure: ${error.message}\n`);
+  process.exitCode = 1;
+} finally {
+  server.close();
 }
+if (!results) process.exit(1);
 
-// The self-check that keeps this honest: prove we measured what we intended.
 if (results.length !== expected) {
   console.error(
     `\nFAIL — layout gate is under-measuring.\n` +
