@@ -18,11 +18,10 @@ export function Hub({ title, items }: { title: Text; items: HubItem[] }) {
         <StudyArt scene="library" />
         <div className="study-opening-copy">
           <h1>{title[lang]}</h1>
-          <p>{tr(lang, "ลองใช้รัฐธรรมนูญกับเรื่องใกล้ตัว", "Try applying the constitution to everyday life.", "试着用宪法理解身边的事。")}</p>
+          <p>{first.text[lang]}</p>
           <Link href={first.href} className="button primary study-opening-link">
             {first.title[lang]} <span aria-hidden="true">→</span>
           </Link>
-          <p className="micro">{first.text[lang]}</p>
         </div>
       </header>
       <nav className="explore-groups" aria-label={title[lang]}>

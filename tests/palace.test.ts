@@ -59,14 +59,16 @@ test("the memory house shows the room before it shows the plan of the house", ()
   // source-order assertion must not protect an oversized illustration.
   const picture = src.indexOf("<PalacePicture chapter={selected} decorative />");
   const prompt = src.indexOf('className="palace-prompt"');
-  const action = src.indexOf('className="primary"');
+  const action = src.indexOf('aria-controls="palace-answer"');
+  const answer = src.indexOf('id="palace-answer"');
+  const practice = src.indexOf('ref={recallAction}');
   const end = src.indexOf("</article>");
   assert.ok(
     picture > 0 && action > 0,
     "the room has neither a picture nor an action",
   );
   assert.ok(
-    room < picture && picture < prompt && prompt < action && action < end,
-    "the room's picture, prompt and action must stay together before the room index",
+    room < picture && picture < prompt && prompt < action && action < answer && answer < practice && practice < end,
+    "the room's picture, prompt, reveal and practice must stay in learning order before the room index",
   );
 });

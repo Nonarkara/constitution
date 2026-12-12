@@ -44,7 +44,7 @@ function RuleShelf({ chapter }: { chapter: number }) {
       ))}
     </ul>
   );
-  return held.length > 8 ? (
+  return chapter <= 16 || held.length > 8 ? (
     <details className="palace-shelf">
       <summary>{title}</summary>
       {rows}
@@ -59,39 +59,39 @@ function RuleShelf({ chapter }: { chapter: number }) {
 
 export function MemoryHouse() {
   const { lang, marks, saveMarks, progress, ready } = useStudy();
-  const [selected, setSelected] = useState(1),
-    [show, setShow] = useState(false),
-    [exercise, setExercise] = useState<string[] | null>(null);
+  const [selected, setSelected] = useState(1);
+  const [show, setShow] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [exercise, setExercise] = useState<string[] | null>(null);
   useEffect(() => {
     const sync = () => {
-      const n = Number(location.hash.replace("#room-", ""));
-      if (palace.some((p) => p.chapter === n)) {
-        setSelected(n);
-        setShow(false);
-        setExercise(null);
-      }
+      const match = palace.find((room) => location.hash === `#room-${room.chapter}`);
+      setSelected(match?.chapter ?? 1);
+      setPickerOpen(location.hash === "#memory-rooms");
+      setShow(false);
+      setExercise(null);
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const header = useRef<HTMLElement>(null);
   const detail = useRef<HTMLElement>(null);
   const roomPicker = useRef<HTMLElement>(null);
   const recallAction = useRef<HTMLButtonElement>(null);
   const returnFromExercise = useRef(false);
-  const showRoom = () => {
-    detail.current?.scrollIntoView({ block: "start" });
-    detail.current?.querySelector("h2")?.focus({ preventScroll: true });
-  };
   useEffect(() => {
     if (exercise) return;
     if (returnFromExercise.current) {
       returnFromExercise.current = false;
       recallAction.current?.focus();
+    } else if (pickerOpen) {
+      roomPicker.current?.querySelector("button")?.focus();
     } else if (location.hash === `#room-${selected}`) {
-      showRoom();
+      header.current?.scrollIntoView({ block: "nearest" });
+      detail.current?.querySelector("h2")?.focus({ preventScroll: true });
     }
-  }, [selected, exercise]);
+  }, [selected, pickerOpen, exercise]);
   const startExercise = () => {
     const queue = lessonQueue(questionIndex, progress, selected, Date.now(), 5);
     const questions = queue.length ? queue : questionIndex.filter(q => q.chapter === selected).slice(0, 5);
@@ -105,84 +105,75 @@ export function MemoryHouse() {
   }} />;
   return (
     <section className="memory-house">
-      <h1>
-        {tr(
-          lang,
-          "บ้านความจำ",
-          "Memory house",
-          "记忆屋",
-        )}
-      </h1>
-      <details className="memory-method">
-        <summary>{tr(lang, "วิธีใช้บ้านความจำ", "How to use the memory house", "记忆屋怎么用")}</summary>
-        <p>{tr(lang,
-          "16 ห้องตามหมวดรัฐธรรมนูญ มองภาพ ลองตอบจากความจำ แล้วค่อยเปิดคำตอบ เลข § คือเลขมาตรา ตัวเลขบนชั้นคือจำนวนจริง ภาพอาจวาดของไม่ครบตามจำนวน ให้ดูคำอธิบายและตัวบทประกอบ",
-          "Each of the 16 rooms follows a constitutional chapter. Look at the scene, answer from memory, then reveal the rule. § points to a section. The numbers on the shelf are actual counts. Use the caption and legal text when the drawing uses fewer objects.",
-          "16个房间对应宪法的16章。先看图，凭记忆回答，再查看规则。§ 表示条号。数字表列的是实际数量。图中未必画足，请参照说明和条文。")}</p>
-        <p>{tr(lang, "ยังไม่ได้ทดสอบผลของภาพช่วยจำกับผู้เรียน", "Learner testing of these memory cues is pending.", "这些记忆线索仍待学习者验证。")}</p>
-      </details>
-      <article ref={detail} className="palace-room" id={`room-detail-${selected}`}>
-        <div className="room-heading">
-          <div>
-            <h2 tabIndex={-1}>{chapter?.title[lang]}</h2>
-            {chapter && <p className="micro palace-extent">{chapter.start === chapter.end
-              ? sectionLabel(lang, chapter.start)
-              : tr(lang, `มาตรา ${chapter.start}–${chapter.end}`, `Sections ${chapter.start}–${chapter.end}`, `第${chapter.start}–${chapter.end}条`)}</p>}
-          </div>
-          <a href="#memory-rooms" onClick={(event) => {
-            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-            event.preventDefault();
-            if (location.hash !== "#memory-rooms") history.pushState(null, "", "#memory-rooms");
-            roomPicker.current?.scrollIntoView({ block: "start" });
-            roomPicker.current?.querySelector("button")?.focus({ preventScroll: true });
-          }}>{tr(lang, "เลือกห้องอื่น", "Choose another room", "选择其他房间")} ↓</a>
-        </div>
+      <header ref={header} className="palace-header">
+        <h1>{tr(lang, "บ้านความจำ", "Memory house", "记忆屋")}</h1>
+        <button type="button" className="palace-picker-toggle" aria-expanded={pickerOpen} aria-controls="memory-rooms" onClick={() => {
+          if (pickerOpen && location.hash === "#memory-rooms") {
+            history.replaceState(null, "", `#room-${selected}`);
+          }
+          setPickerOpen(!pickerOpen);
+        }}>
+          {pickerOpen
+            ? tr(lang, "กลับไปที่ห้อง", "Back to room", "返回房间")
+            : tr(lang, "เลือกจาก 16 ห้อง", "Choose from 16 rooms", "从16个房间中选择")}
+        </button>
+      </header>
+      <article ref={detail} className="palace-room" id={`room-detail-${selected}`} hidden={pickerOpen}>
+        <h2 tabIndex={-1}>{chapter?.title[lang]}</h2>
+        {chapter && <p className="micro palace-extent">{chapter.start === chapter.end
+          ? sectionLabel(lang, chapter.start)
+          : tr(lang, `มาตรา ${chapter.start}–${chapter.end}`, `Sections ${chapter.start}–${chapter.end}`, `第${chapter.start}–${chapter.end}条`)}</p>}
         <div className="palace-recall">
           <PalacePicture chapter={selected} decorative />
           <div className="palace-caption">
-            <span className="palace-number">{p.number}</span>
-            <p className="palace-story">{p.joke[lang]}</p>
+            <div className="palace-clue">
+              <span className="palace-number">{p.number}</span>
+              <p className="palace-story">{p.joke[lang]}</p>
+            </div>
             <p className="palace-prompt"><strong>{p.check[lang]}</strong></p>
-          </div>
-          <div className="palace-actions">
-            <button aria-expanded={show} aria-controls="palace-answer" onClick={() => setShow(v => !v)}>
+            <button type="button" className={show ? "palace-reveal" : "palace-reveal primary"} aria-expanded={show} aria-controls="palace-answer" onClick={() => setShow(v => !v)}>
               {show ? tr(lang, "ซ่อนคำตอบ", "Hide answer", "隐藏答案") : tr(lang, "ดูคำตอบ", "Reveal answer", "查看答案")}
             </button>
-            <button ref={recallAction} className="primary" disabled={!ready} onClick={startExercise}>
-              {tr(lang, "ฝึกไม่เกิน 5 ข้อ", "Practice up to 5", "练习最多5题")}
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-          <p id="palace-answer" className="palace-answer" hidden={!show}>{p.meaning[lang]}</p>
-        </div>
-        <RuleShelf chapter={selected} />
-        <div className="civic-law-list">
-          {p.sections.map((n) => (
-            <div key={n}>
-              <Link href={`/section/?n=${n}`}>{sectionLabel(lang, n)} →</Link>
-              <button
-                disabled={!ready}
-                aria-pressed={marks.bookmarks.includes(n)}
-                onClick={() => saveMarks(toggleBookmark(marks, n))}
-              >
-                {marks.bookmarks.includes(n)
-                  ? tr(lang, "คั่นไว้แล้ว", "Bookmarked", "已收藏")
-                  : tr(lang, "เก็บไว้ทบทวน", "Save for review", "收藏以便复习")}
+            <div id="palace-answer" className="palace-answer" hidden={!show}>
+              <p>{p.meaning[lang]}</p>
+              <ul className="palace-sources">
+                {p.sections.map((n) => {
+                  const saved = marks.bookmarks.includes(n);
+                  const label = saved
+                    ? tr(lang, "เก็บแล้ว", "Saved", "已收藏")
+                    : tr(lang, "เก็บไว้ทบทวน", "Save for review", "收藏以便复习");
+                  return (
+                    <li key={n}>
+                      <Link href={`/section/?n=${n}`}>{sectionLabel(lang, n)} <span aria-hidden="true">→</span></Link>
+                      <button type="button" disabled={!ready} aria-pressed={saved}
+                        aria-label={`${label} · ${sectionLabel(lang, n)}`}
+                        onClick={() => saveMarks(toggleBookmark(marks, n))}>
+                        {label}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <button type="button" ref={recallAction} className="primary" disabled={!ready} onClick={startExercise}>
+                {tr(lang, "ฝึกไม่เกิน 5 ข้อ", "Practice up to 5", "练习最多5题")}
+                <span aria-hidden="true">→</span>
               </button>
             </div>
-          ))}
+          </div>
         </div>
+        <RuleShelf chapter={selected} />
       </article>
 
       <nav
         id="memory-rooms"
         ref={roomPicker}
-        tabIndex={-1}
         className="palace-index"
+        hidden={!pickerOpen}
         aria-label={tr(lang, "เลือกห้อง", "Choose a room", "选择房间")}
       >
         {palace.map((room) => (
           <button
+            type="button"
             key={room.chapter}
             /* Every room has its anchor in the served page, not only the one
                that happens to be open when the page is first painted. A link
@@ -195,8 +186,8 @@ export function MemoryHouse() {
             onClick={() => {
               setSelected(room.chapter);
               setShow(false);
+              setPickerOpen(false);
               history.replaceState(null, "", `#room-${room.chapter}`);
-              if (room.chapter === selected) showRoom();
             }}
           >
             <PalacePicture chapter={room.chapter} small />
@@ -207,6 +198,14 @@ export function MemoryHouse() {
           </button>
         ))}
       </nav>
+      <details className="memory-method">
+        <summary>{tr(lang, "วิธีใช้บ้านความจำ", "How to use the memory house", "记忆屋怎么用")}</summary>
+        <p>{tr(lang,
+          "16 ห้องตามหมวดรัฐธรรมนูญ มองภาพ ลองตอบจากความจำ แล้วค่อยเปิดคำตอบ เลข § คือเลขมาตรา ตัวเลขบนชั้นคือจำนวนจริง ภาพอาจวาดของไม่ครบตามจำนวน ให้ดูคำอธิบายและตัวบทประกอบ",
+          "Each of the 16 rooms follows a constitutional chapter. Look at the scene, answer from memory, then reveal the rule. § points to a section. The numbers on the shelf are actual counts. Use the caption and legal text when the drawing uses fewer objects.",
+          "16个房间对应宪法的16章。先看图，凭记忆回答，再查看规则。§ 表示条号。数字表列的是实际数量。图中未必画足，请参照说明和条文。")}</p>
+        <p>{tr(lang, "ยังไม่ได้ทดสอบผลของภาพช่วยจำกับผู้เรียน", "Learner testing of these memory cues is pending.", "这些记忆线索仍待学习者验证。")}</p>
+      </details>
       <p>
         <Link href="/civic/">
           {tr(lang, "ลองตรวจคำสัญญา", "Try checking a promise", "试着核查承诺")}{" "}
@@ -223,15 +222,15 @@ export function MemoryHouse() {
           →
         </Link>
       </p>
-      <aside>
-        <h2>
+      <details className="memory-method">
+        <summary>
           {tr(
             lang,
             "ห้องเก็บของ: บทเฉพาะกาล",
             "The attic: transitory provisions",
             "阁楼：过渡条款",
           )}
-        </h2>
+        </summary>
         <p>
           {tr(
             lang,
@@ -250,7 +249,7 @@ export function MemoryHouse() {
           )}{" "}
           →
         </Link>
-      </aside>
+      </details>
     </section>
   );
 }

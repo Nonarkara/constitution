@@ -5,7 +5,6 @@ import { LawRef, Peek } from "./LawRef";
 import { useStudy } from "./Provider";
 import { tr, sectionLabel } from "@/lib/i18n";
 import { StudyArt } from "./StudyArt";
-import { ActionPanel } from "./PageAction";
 
 // Terms the reader meets in the text, in plain words, each tied to where the law uses it.
 export function Glossary() {
@@ -18,47 +17,27 @@ export function Glossary() {
     .sort((a, b) => a.term[lang].localeCompare(b.term[lang], lang === "zh" ? "zh" : lang));
   return (
     <>
-      <div className="intro-copy">
-        <StudyArt scene="glossary" />
-        <div className="intro-text">
+      <header className="study-opening glossary-opening">
+        <StudyArt scene="glossary" compact />
+        <div className="study-opening-copy">
           <h1>{tr(lang, "อภิธานศัพท์", "Glossary", "术语表")}</h1>
-          <p>
-            {tr(
-              lang,
-              `${glossary.length} คำที่เจอบ่อยในตัวบท อธิบายด้วยภาษาง่าย คำเหล่านี้ขีดเส้นประไว้ในหน้าอ่านทั้งฉบับ แตะเพื่อดูความหมาย`,
-              `${glossary.length} terms from the text in plain words. They are dotted-underlined in the whole-text reader; tap one to see its meaning.`,
-              `${glossary.length}个条文常用术语的白话解释。在全文阅读页中这些词带虚线下划线，点击即可查看。`,
-          )}
+          <label className="lookup-label" htmlFor="glossary-filter">
+            {tr(lang, "ค้นคำ", "Find a term", "查找术语")}
+          </label>
+          <input
+            id="glossary-filter"
+            className="lookup-input"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          <p className="micro" role="status">
+            {q
+              ? tr(lang, `พบ ${terms.length} คำ`, `${terms.length} matching terms`, `找到${terms.length}个术语`)
+              : tr(lang, `${glossary.length} คำจากตัวบท`, `${glossary.length} terms from the Constitution`, `${glossary.length}个宪法用语`)}
           </p>
         </div>
-      </div>
-      <ActionPanel kicker={tr(lang, "ค้นหา", "Find", "查找")}>
-        <label className="lookup-label" htmlFor="glossary-filter">
-          {tr(lang, "ค้นคำ", "Find a term", "查找术语")}
-        </label>
-        <input
-          id="glossary-filter"
-          className="lookup-input"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <p className="micro action-panel-reason">
-          {q
-            ? tr(
-                lang,
-                `เหลือ ${terms.length} คำจาก ${glossary.length} คำ`,
-                `${terms.length} of ${glossary.length} terms match`,
-                `${terms.length}/${glossary.length} 个术语匹配`,
-              )
-            : tr(
-                lang,
-                `ทั้ง ${glossary.length} คำ — แตะคำในหน้าอ่านเพื่อดูความหมาย`,
-                `All ${glossary.length} terms. Terms are dotted-underlined in the reader; tap one there.`,
-                `全部 ${glossary.length} 个术语。阅读页中这些词带虚线下划线，可在那里点击查看。`,
-              )}
-        </p>
-      </ActionPanel>
+      </header>
       <dl className="glossary-list">
         {terms.map((t) => (
           <div key={t.id}>
@@ -81,6 +60,12 @@ export function Glossary() {
         ))}
       </dl>
       {!terms.length && <p>{tr(lang, "ไม่พบคำนี้", "No matching term.", "没有匹配的术语。")}</p>}
+      <p className="micro">{tr(
+        lang,
+        "ในหน้าอ่านทั้งฉบับ คำเหล่านี้มีเส้นประใต้คำ แตะเพื่อดูความหมาย",
+        "In the full-text reader, select a dotted-underlined term to see its meaning.",
+        "在全文阅读页中，点击带虚线下划线的术语即可查看释义。",
+      )}</p>
       {peek && <Peek n={peek} lang={lang} onClose={() => setPeek(null)} />}
     </>
   );

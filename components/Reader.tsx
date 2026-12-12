@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -25,50 +25,67 @@ const senateAudio =
 export function Reader() {
   const { lang, noteRead } = useStudy();
   const params = useSearchParams();
-  const [query, setQuery] = useState(""),
-    [number, setNumber] = useState<number | null>(null),
-    [compare, setCompare] = useState(true);
+  const [query, setQuery] = useState("");
+  const [compare, setCompare] = useState(true);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const number = Number(params.get("n"));
+  const title = useRef<HTMLHeadingElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const focusSection = useRef(false);
   useEffect(() => {
-    const n = Number(params.get("n"));
-    setNumber(n >= 1 && n <= 279 ? n : null);
-  }, [params]);
+    if (!focusSection.current) return;
+    focusSection.current = false;
+    title.current?.focus();
+  }, [number]);
   // Opening one section on its own page and staying a moment counts as reading it.
   useEffect(() => {
-    if (!number) return;
+    if (!Number.isInteger(number) || number < 1 || number > 279) return;
     const t = window.setTimeout(() => noteRead(number), 4000);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [number]);
   const open = (n: number) => {
-    window.history.pushState({}, "", `/section/?n=${n}`);
-    setNumber(n);
     setQuery("");
-    document.getElementById("reader-title")?.focus();
+    setSearchOpen(false);
+    if (n === number) {
+      title.current?.focus();
+      return;
+    }
+    focusSection.current = true;
+    window.history.pushState(null, "", `/section/?n=${n}`);
   };
   const results = searchSections(query);
   const section = sections.find((s) => s.number === number);
+  const searching = Boolean(query.trim());
   const cited = section
     ? cases.filter((item) => item.sections.includes(section.number))
     : [];
   return (
     <>
-      <div className="intro-copy">
-        <StudyArt scene="section" />
-        <div className="intro-text">
-          <h1 id="reader-title" tabIndex={-1}>
-            {section && !query.trim()
+      <header className="reader-heading">
+        <div>
+          <h1 id="reader-title" ref={title} tabIndex={-1}>
+            {section && !searching
               ? sectionLabel(lang, section.number)
-              : tr(
-                  lang,
-                  "เปิดมาตรา\nหาคำตอบ",
-                  "Find the section.\nRead the source.",
-                  "查找条文，\n回到原文。",
-                )}
+              : tr(lang, "ค้นมาตรา", "Find a section", "查找条文")}
           </h1>
+          {section && !searching && (
+            <p className="micro">{chapters.find((c) => c.number === section.chapter)?.title[lang]}</p>
+          )}
         </div>
-      </div>
+        {section && <button type="button" className="reader-search-toggle" aria-expanded={searchOpen}
+          aria-controls="section-search" onClick={() => {
+            if (searchOpen) setQuery("");
+            setSearchOpen(!searchOpen);
+            if (!searchOpen) requestAnimationFrame(() => searchInput.current?.focus());
+          }}>
+          {searchOpen ? tr(lang, "ปิดการค้นหา", "Close search", "关闭搜索") : tr(lang, "ค้นมาตราอื่น", "Find another section", "查找其他条文")}
+        </button>}
+      </header>
       <form
+        id="section-search"
         className="search-form"
+        hidden={Boolean(section) && !searchOpen}
         onSubmit={(e) => {
           e.preventDefault();
           if (results[0]) open(results[0].number);
@@ -85,6 +102,7 @@ export function Reader() {
         <div className="search-controls">
           <input
             id="search"
+            ref={searchInput}
             type="search"
             placeholder={tr(
               lang,
@@ -104,12 +122,7 @@ export function Reader() {
       {query.trim() ? (
         <section aria-live="polite">
           <p className="micro">
-            {tr(
-              lang,
-              `พบ ${results.length} มาตรา • เรียงตามคำตรงกัน ไม่ใช่ความถี่ข้อสอบ`,
-              `${results.length} sections · Ranked by text relevance, not exam frequency`,
-              `${results.length}条 · 按文本相关度排序，并非考试频率`,
-            )}
+            {tr(lang, `พบ ${results.length} มาตรา`, `${results.length} matching sections`, `找到${results.length}条`)}
           </p>
           <div className="results">
             {results.map((s) => (
@@ -135,16 +148,6 @@ export function Reader() {
       ) : section ? (
         <section className="legal-reader">
           <div className="section-heading">
-            <div>
-              <span className="micro">
-                {
-                  chapters.find((c) => c.number === section.chapter)?.title[
-                    lang
-                  ]
-                }
-              </span>
-              <h2>{sectionLabel(lang, section.number)}</h2>
-            </div>
             <label className="micro">
               <input
                 type="checkbox"
@@ -153,6 +156,9 @@ export function Reader() {
               />
               {tr(lang, "แสดง 3 ภาษา", "Show 3 languages", "显示三种语言")}
             </label>
+            <Link className="section-practice" href={`/practice/?session=drill&section=${section.number}`}>
+              {tr(lang, "ฝึกมาตรานี้", "Practise this section", "练习本条")} <span aria-hidden="true">→</span>
+            </Link>
           </div>
           {section.amended && (
             <div className="notice">
@@ -177,7 +183,8 @@ export function Reader() {
           <div className={compare ? "parallel-text" : "single-text"}>
             {(compare ? (["th", "en", "zh"] as Lang[]) : [lang]).map((l) => (
               <article key={l} lang={l}>
-                <div className="language-label mono">
+                <div className="legal-language" lang={lang}>
+                  <span className="language-label">
                   {l === "th"
                     ? tr(lang, "ไทย · ต้นฉบับ", "Thai · original", "泰文 · 原文")
                     : l === "en"
@@ -185,13 +192,11 @@ export function Reader() {
                         ? tr(lang, "อังกฤษ · คำแปลเพื่อศึกษา", "English · study translation", "英文 · 学习译文")
                         : tr(lang, "อังกฤษ · คำแปลทางการ", "English · government translation", "英文 · 政府译文")
                       : tr(lang, "จีน · คำแปลเพื่อศึกษา", "Chinese · study translation", "中文 · 学习译文")}
-                </div>
-                <p className="law-text">{sectionBody(section.number, l)}</p>
-                {/* Three columns of players read as noise; side by side, each folds away. */}
-                <details className="column-audio" open={!compare}>
-                  <summary>{tr(lang, "ฟังภาษานี้", "Listen in this language", "收听本语言")}</summary>
+                  </span>
+                  <details className="column-audio">
+                    <summary>{tr(lang, "ฟังภาษานี้", "Listen in this language", "收听本语言")}</summary>
                   <Recording section={section.number} lang={l} />
-                  <details className="device-speech">
+                  <details className="device-speech" lang={l}>
                     <summary>
                       {tr(
                         l,
@@ -202,7 +207,9 @@ export function Reader() {
                     </summary>
                     <Speech lang={l} text={readingText(section.number, l)} />
                   </details>
-                </details>
+                  </details>
+                </div>
+                <p className="law-text">{sectionBody(section.number, l)}</p>
                 {l === "zh" ? (
                   <p className="micro">
                     完整学习译文，并非官方或经认证的法律译文。请以泰文原文为准。
@@ -297,9 +304,6 @@ export function Reader() {
                 >
                 ← {tr(lang, "ก่อนหน้า", "Previous", "上一条")}
                 </button>
-                <Link href="/review/">
-                {tr(lang, "ลองฝึกตอบ", "Try practice", "尝试练习")} →
-                </Link>
                 <button
                 disabled={section.number === 279}
                 onClick={() => open(section.number + 1)}
@@ -311,6 +315,8 @@ export function Reader() {
                 </section>
                 ) : (
                 <>
+                <div className="section-index-intro">
+                <StudyArt scene="section" compact />
                 <p>
                   {tr(
                     lang,
@@ -319,6 +325,7 @@ export function Reader() {
                     "可搜索完整泰文、英文与中文文本，也可从下方选择章节。",
             )}
           </p>
+          </div>
           <div className="index-list">
             {chapters.map((c) => (
               <button key={c.number} onClick={() => open(c.start)}>

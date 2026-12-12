@@ -3,71 +3,31 @@ import { useStudy } from "./Provider";
 import { meta } from "@/lib/outline";
 import { tr } from "@/lib/i18n";
 import { StudyArt } from "./StudyArt";
-import { PageAction } from "./PageAction";
 export function Sources() {
   const { lang } = useStudy();
   return (
     <>
-      <div className="intro-copy">
+      <header className="study-opening sources-opening">
         <StudyArt scene="sources" />
-        <div className="intro-text">
-          <h1>
-            {tr(
-              lang,
-              "ทุกคำตอบ\nต้องมีที่มา",
-              "Every answer\nhas a source.",
-              "每一个答案，\n都有依据。",
-          )}
-          </h1>
-          <p>
-            {tr(
-              lang,
-              "ตัวบทภาษาไทยเป็นหลักเสมอ คำอธิบาย ข้อฝึก และคำแปลเพื่อศึกษามีไว้ช่วยเรียน ไม่ใช้แทนตัวบท",
-              "The Thai text governs. Explanations, practice questions and Chinese study translations help you study; they cannot replace the law.",
-              "请以泰文原文为准。解析、练习题与学习译文用于学习，不能代替法律文本。",
-          )}
-          </p>
-        </div>
-      </div>
-      <PageAction
-        href={meta.sources.th2017.url}
-        external
-        label={tr(lang, "เปิดต้นฉบับรัฐธรรมนูญ", "Open the official text", "打开官方原文")}
-        reason={tr(
-          lang,
-          "ราชกิจจานุเบกษา ฉบับ 6 เมษายน 2560 — ต้นฉบับที่ทุกคำตอบในเว็บนี้อ้างอิง",
-          "The Government Gazette of 6 April 2017 — the source every answer here points back to.",
-          "2017年4月6日政府公报——本应用每个答案所依据的来源。",
-        )}
-        kicker={tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
-      />
-      <h2 className="hub-others-title">
-        {tr(lang, "แหล่งอื่น", "Other sources", "其他来源")}
-      </h2>
-      <div className="source-card">
-        <span className="mono">01 / THAI</span>
-        <h2>
-          {tr(
-            lang,
-            "รัฐธรรมนูญ พ.ศ. 2560",
-            "Constitution, B.E. 2560 (2017)",
-            "2017年泰国宪法",
-          )}
-        </h2>
-        <p>
-          {tr(
+        <div className="study-opening-copy">
+          <h1>{tr(lang, "แหล่งอ้างอิง", "Sources", "资料来源")}</h1>
+          <p>{tr(lang,
+            "ยึดตัวบทภาษาไทยเป็นหลัก คำอธิบาย ข้อฝึก และคำแปลจีนมีไว้ช่วยเรียน",
+            "The Thai text governs. The explanations, exercises and Chinese translations support study.",
+            "请以泰文原文为准。解析、练习题和中文译文供学习使用。")}</p>
+          <a className="button primary study-opening-link" target="_blank" rel="noreferrer" href={meta.sources.th2017.url}>
+            {tr(lang, "รัฐธรรมนูญ พ.ศ. 2560 · PDF", "2017 Constitution · PDF", "2017年泰国宪法 · PDF")} ↗
+          </a>
+          <p className="micro">{tr(
             lang,
             "ราชกิจจานุเบกษา เล่ม 134 ตอนที่ 40 ก วันที่ 6 เมษายน 2560 สำเนาจากวุฒิสภา 279 มาตรา 16 หมวดและบทเฉพาะกาล",
             "Government Gazette, volume 134, part 40 A, 6 April 2017. Senate-hosted copy. 279 sections, 16 chapters and transitory provisions.",
             "政府公报第134卷第40A期，2017年4月6日。参议院提供原文，共279条、16章及过渡条款。",
-          )}
-        </p>
-        <a target="_blank" rel="noreferrer" href={meta.sources.th2017.url}>
-          PDF ↗
-        </a>
-      </div>
+          )}</p>
+        </div>
+      </header>
+      <h2 className="hub-others-title">{tr(lang, "ฉบับแก้ไข คำแปล และแหล่งอื่น", "Amendment, translations and other sources", "修正案、译文与其他来源")}</h2>
       <div className="source-card">
-        <span className="mono">02 / AMENDMENT</span>
         <h2>
           {tr(
             lang,
@@ -89,7 +49,6 @@ export function Sources() {
         </a>
       </div>
       <div className="source-card">
-        <span className="mono">03 / ENGLISH</span>
         <h2>
           {tr(
             lang,
@@ -111,7 +70,6 @@ export function Sources() {
         </a>
       </div>
       <div className="source-card">
-        <span className="mono">04 / CHINESE</span>
         <h2>
           {tr(
             lang,
@@ -130,7 +88,6 @@ export function Sources() {
         </p>
       </div>
       <div className="source-card">
-        <span className="mono">05 / LEARNING</span>
         <h2>
           {tr(
             lang,
@@ -166,7 +123,6 @@ export function Sources() {
         </p>
       </div>
       <div className="source-card">
-        <span className="mono">06 / STREETS</span>
         <h2>
           {tr(
             lang,

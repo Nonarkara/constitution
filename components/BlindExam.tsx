@@ -96,19 +96,19 @@ export function BlindExam() {
     }
   };
 
-  if (!loaded) return <p role="status">{tr(lang, "กำลังเปิดแบบฝึก…", "Opening practice…", "正在打开练习…")}</p>;
-  const savedNotice = <p className="micro" role="status">{saveFailed
-    ? tr(lang, "บันทึกในเบราว์เซอร์ไม่ได้ หากออกจากหน้านี้ คำตอบอาจหาย", "This browser could not save your sitting. Leaving may lose your answers.", "此浏览器无法保存进度，离开页面可能会丢失答案。")
-    : tr(lang, "บันทึกอัตโนมัติในเบราว์เซอร์นี้ กลับมาทำต่อได้ · ไม่ซิงก์ข้ามเครื่อง", "Saved in this browser. Return to continue · no cross-device sync.", "进度保存在此浏览器，可随时回来继续 · 不跨设备同步。")}</p>;
+  if (!loaded) return <h1 data-page-loading="">{tr(lang, "กำลังเปิดแบบฝึก…", "Opening practice…", "正在打开练习…")}</h1>;
+  const savedNotice = saveFailed && <p className="micro" role="status">
+    {tr(lang, "บันทึกในเบราว์เซอร์ไม่ได้ หากออกจากหน้านี้ คำตอบอาจหาย", "This browser could not save your sitting. Leaving may lose your answers.", "此浏览器无法保存进度，离开页面可能会丢失答案。")}
+  </p>;
 
   // ---------- the brief: no reading, and the expectation set honestly ----------
   if (phase === "brief")
     return (
       <section className="blind">
         {savedNotice}
-        <div className="intro-copy">
+        <div className="study-opening">
           <StudyArt scene="along" />
-          <div className="intro-text">
+          <div className="study-opening-copy">
             <h1 ref={head} tabIndex={-1}>{tr(lang, "แนวข้อสอบนายอำเภอ", "District-chief exam practice", "县长考试练习")}</h1>
             <p>
               {tr(
@@ -118,11 +118,12 @@ export function BlindExam() {
                 `这套自编练习共90题，覆盖80个主题。先用已有知识作答，不限时，全部提交后才显示答案。`,
             )}
             </p>
+            <button className="primary" onClick={begin}>
+              {tr(lang, "เริ่มสอบ 90 ข้อ", "Begin · 90 questions", "开始 · 90题")} →
+            </button>
+            {!saveFailed && <p className="micro">{tr(lang, "กลับมาทำต่อได้ในเบราว์เซอร์นี้", "Resume any time in this browser.", "可随时在此浏览器继续。")}</p>}
           </div>
         </div>
-        <button className="primary" onClick={begin}>
-          {tr(lang, "เริ่มสอบ 90 ข้อ", "Begin · 90 questions", "开始 · 90题")} →
-        </button>
         <p>
           {tr(
             lang,

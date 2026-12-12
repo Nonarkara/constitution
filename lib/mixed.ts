@@ -1,6 +1,7 @@
 import { dueQuestions, type Progress, type Question } from "./learning.ts";
 import { fisherYates } from "./shuffle.ts";
-import { DRILL_COUNT, makeDrill } from "./drills.ts";
+import { DRILL_COUNT, drillIndex, makeDrill } from "./drills.ts";
+import { parsePracticeRound } from "./practice-session.ts";
 
 export const MIXED_DRILLS = [0, 97, 8 * 423, 9 * 423 + 10].map(makeDrill);
 
@@ -52,4 +53,15 @@ export function buildSectionSession(allQuestions: Question[], section: number): 
     if (own.length === 5) break;
   }
   return own;
+}
+
+export function restoreSectionRound(raw: string, allQuestions: readonly Question[], section: number) {
+  const round = parsePracticeRound(raw, (id) => {
+    const generated = drillIndex(id);
+    const question = generated === undefined
+      ? allQuestions.find((item) => item.id === id)
+      : makeDrill(generated);
+    return question?.sections.includes(section) ? question : undefined;
+  });
+  return round && round.queue.length <= 5 ? round : null;
 }

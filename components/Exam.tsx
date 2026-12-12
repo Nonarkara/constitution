@@ -145,19 +145,6 @@ export function Exam() {
             </div>
           </div>
         </div>
-        <p className="micro">{tr(lang,
-          `30 ชุดสุ่มจากโจทย์ฝึก ${questions.length} ข้อที่ครอบคลุมทุกมาตรา ชุดเน้นเรื่องมีโจทย์หมวดอื่นเสริม ข้อที่ตอบผิดเข้าคิวทบทวน ข้อว่างยังไม่นับว่าลองตอบ`,
-          `30 study papers sample an authored bank of ${questions.length} questions covering every section. Topic papers include questions from other chapters. Wrong answers enter review, and blanks remain unattempted.`,
-          `30套练习卷从覆盖全部条文的 ${questions.length} 道原创题中抽取。主题卷也包含其他章节的题目。错题进入复习，空白题仍算未尝试。`,
-        )}</p>
-        <p className="notice">{tr(lang,"ชุดจับเวลาทั้ง 30 ชุดนี้ใช้คลังรัฐธรรมนูญ ส่วน 90 คำถามนายอำเภอและท้องถิ่นเป็นแบบฝึกเสริมแยก ไม่รวมในคะแนนหรือเกณฑ์ผ่านหมวด","These 30 timed papers use the Constitution bank. The 90 district-chief and local topics are separate, unscored extras and do not change chapter mastery.","这30套计时卷使用宪法题库。90道县长与地方考试题为单独、不计分的补充题，不改变章节掌握标准。")}</p>
-        <div className="exam-context">
-          <StudyArt scene="examStreet" compact />
-          <div>
-            <Link href="/along/">{tr(lang, "แนวข้อสอบนายอำเภอ", "District-chief exam practice", "县长考试练习")} →</Link>
-            <Link href="/bible/exam-method/">{tr(lang, "อ่านวิธีทำข้อสอบ", "Read the exam method", "阅读答题方法")} →</Link>
-          </div>
-        </div>
         <h2 className="exam-others-title">
           {tr(lang, "หรือเลือกชุดอื่น", "Or pick another paper", "或选择其他试卷")}
         </h2>
@@ -185,6 +172,22 @@ export function Exam() {
             </button>
           ))}
         </div>
+        <details className="exam-method">
+          <summary>{tr(lang, "ที่มาของข้อสอบและการให้คะแนน", "Sources and scoring", "题目来源与评分")}</summary>
+        <p className="micro">{tr(lang,
+          `30 ชุดสุ่มจากโจทย์ฝึก ${questions.length} ข้อที่ครอบคลุมทุกมาตรา ชุดเน้นเรื่องมีโจทย์หมวดอื่นเสริม ข้อที่ตอบผิดเข้าคิวทบทวน ข้อว่างยังไม่นับว่าลองตอบ`,
+          `30 study papers sample an authored bank of ${questions.length} questions covering every section. Topic papers include questions from other chapters. Wrong answers enter review, and blanks remain unattempted.`,
+          `30套练习卷从覆盖全部条文的 ${questions.length} 道原创题中抽取。主题卷也包含其他章节的题目。错题进入复习，空白题仍算未尝试。`,
+        )}</p>
+        <p className="notice">{tr(lang,"ชุดจับเวลาทั้ง 30 ชุดนี้ใช้คลังรัฐธรรมนูญ ส่วน 90 คำถามนายอำเภอและท้องถิ่นเป็นแบบฝึกเสริมแยก ไม่รวมในคะแนนหรือเกณฑ์ผ่านหมวด","These 30 timed papers use the Constitution bank. The 90 district-chief and local topics are separate, unscored extras and do not change chapter mastery.","这30套计时卷使用宪法题库。90道县长与地方考试题为单独、不计分的补充题，不改变章节掌握标准。")}</p>
+        <div className="exam-context">
+          <StudyArt scene="examStreet" compact />
+          <div>
+            <Link href="/along/">{tr(lang, "แนวข้อสอบนายอำเภอ", "District-chief exam practice", "县长考试练习")} →</Link>
+            <Link href="/bible/exam-method/">{tr(lang, "อ่านวิธีทำข้อสอบ", "Read the exam method", "阅读答题方法")} →</Link>
+          </div>
+        </div>
+        </details>
       </>
     );
   }
@@ -266,7 +269,7 @@ export function Exam() {
   const q = paper.list[index];
   const answered = Object.keys(answers).length;
   return (
-    <section className="quiz">
+    <section className="quiz exam-sitting">
       {resumed && <p className="micro" role="status">{tr(lang,"กลับมาทำต่อจากคำตอบเดิม เวลาเดิมยังเดินต่อ","Your saved paper is restored. The original deadline still applies.","已恢复原来的答卷，仍按原截止时间计时。")}</p>}
       {checkpointError && <p className="notice" role="status">{tr(lang,"เครื่องนี้บันทึกชุดสอบไม่ได้ อย่าปิดหรือรีเฟรชก่อนส่งคำตอบ","This browser cannot save the active paper. Keep this page open until you submit.","此浏览器无法保存当前答卷，请交卷前不要关闭或刷新页面。")}</p>}
       <div className="section-heading">

@@ -119,11 +119,10 @@ export function ReadAll() {
 
   return (
     <>
-      <span className="page-kicker">{chapterLabel(lang, chapterNumber)}</span>
       <div className="read-head">
-        <div className="intro-copy">
-          <StudyArt scene="read" />
-          <div className="intro-text">
+        <div className="study-opening read-opening">
+          <StudyArt scene="read" compact />
+          <div className="study-opening-copy">
             <h1>{chapter.title[lang]}</h1>
             <label className="lookup-label" htmlFor="read-chapter">
               {tr(lang, "เลือกหมวดที่จะอ่าน", "Choose the chapter to read", "选择要读的章节")}
@@ -142,15 +141,13 @@ export function ReadAll() {
                 </option>
               ))}
             </select>
-            <p className="micro">
-              {sectionLabel(lang, chapter.start === chapter.end ? chapter.start : `${chapter.start}–${chapter.end}`)} ·{" "}
-              {tr(
-                lang,
+            <details className="read-help">
+              <summary>{tr(lang, "วิธีไฮไลต์และจดโน้ต", "Highlighting and notes", "标记与笔记")}</summary>
+              <p>{tr(lang,
                 "ลากเลือกข้อความเพื่อไฮไลต์ แตะไฮไลต์เพื่อจดโน้ต แตะเลขมาตราเพื่อเปิดดู",
                 "Select words to highlight. Tap a highlight to add a note. Tap a section number to peek.",
-                "选中文字即可标记，点标记写笔记，点条文编号可快速查看。",
-              )}
-            </p>
+                "选中文字即可标记，点标记写笔记，点条文编号可快速查看。")}</p>
+            </details>
             {lang !== "th" && (
               <p className="micro">
                 {tr(lang, "", "Study translation. The Thai text is the law.", "中文为学习译文，以泰文原文为准。")}

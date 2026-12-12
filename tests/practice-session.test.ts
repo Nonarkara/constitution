@@ -105,3 +105,22 @@ test("backup transfers an unfinished mixed round, and older files preserve an ex
   assert.equal(parseBackup({ ...backup, mixed: {} }, allowed), null);
   assert.equal(parseBackup({ ...backup, mixed: "x".repeat(100_001) }, allowed), null);
 });
+
+test("a section round retains submitted feedback and generated choices while the learner checks the source", async () => {
+  const { encodeMixedRound } = await import("../lib/practice-session.ts");
+  const { restoreSectionRound } = await import("../lib/mixed.ts");
+  const { makeDrill } = await import("../lib/drills.ts");
+  const originals = [bank.find((q: { sections: number[] }) => q.sections.includes(256)), makeDrill(18)];
+  const queue = originals.map((q) => preparePracticeQuestion(q, () => 0));
+  const selected = (queue[1].answer + 1) % queue[1].choices.length;
+  const answers = { [queue[0].id]: queue[0].answer, [queue[1].id]: selected };
+  const raw = encodeMixedRound(originals, queue, 1, answers, selected);
+  const round = restoreSectionRound(raw, bank, 256);
+  assert.ok(round);
+  assert.equal(round.index, 1);
+  assert.equal(round.selected, selected);
+  assert.deepEqual(round.answers, answers);
+  assert.deepEqual(round.queue, queue);
+  assert.equal(encodeMixedRound(round.originals, round.queue, round.index, round.answers, round.selected), raw);
+  assert.equal(restoreSectionRound(raw, bank, 1), null);
+});

@@ -47,19 +47,26 @@ export function encodeMixedRound<Q extends MixedQuestion>(
 }
 
 export function parseMixedRound<Q extends MixedQuestion>(raw: string, bank: readonly Q[]) {
+  const byId = new Map(bank.map((q) => [q.id, q]));
+  const round = parsePracticeRound(raw, (id) => byId.get(id));
+  if (!round) return null;
+  const { queue, index, answers, selected } = round;
+  return { queue, index, answers, selected };
+}
+
+export function parsePracticeRound<Q extends MixedQuestion>(raw: string, getQuestion: (id: string) => Q | undefined) {
   try {
     const saved = JSON.parse(raw);
     if (!Array.isArray(saved.order) || !saved.order.length || saved.order.length > 12 ||
         !Number.isInteger(saved.index) || saved.index < 0 || saved.index >= saved.order.length ||
         !saved.answers || typeof saved.answers !== "object" || Array.isArray(saved.answers)) return null;
-    const byId = new Map(bank.map((q) => [q.id, q]));
     const seen = new Set<string>();
     const queue: Q[] = [];
     const originals: Q[] = [];
     for (const row of saved.order) {
       if (!Array.isArray(row) || row.length !== 2) return null;
       const [id, order] = row;
-      const question = byId.get(id);
+      const question = typeof id === "string" ? getQuestion(id) : undefined;
       if (!question || seen.has(id) || !Array.isArray(order) ||
           order.length !== question.choices.length || new Set(order).size !== order.length ||
           order.some((i) => !Number.isInteger(i) || i < 0 || i >= order.length)) return null;
@@ -79,7 +86,7 @@ export function parseMixedRound<Q extends MixedQuestion>(raw: string, bank: read
     const answers: Record<string, number> = saved.answers;
     const submitted = answers[queue[saved.index].id];
     if (submitted !== undefined && submitted !== saved.selected) return null;
-    return { queue, index: saved.index as number, answers, selected: saved.selected as number | null };
+    return { queue, originals, index: saved.index as number, answers, selected: saved.selected as number | null };
   } catch {
     return null;
   }

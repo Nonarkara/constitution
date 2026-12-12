@@ -13,7 +13,7 @@ import { DOORS, backFor, crumbsFor, doorFor, nextFor } from "@/lib/nav";
 
 const PageFocus = createContext<((delta: 1 | -1) => void) | null>(null);
 
-/** Hide the page-level Next and Back while a practice session or mock exam is open. */
+/** Give the question and its own controls the space used by page-level navigation. */
 export function useHidePageNext(busy: boolean) {
   const shift = useContext(PageFocus);
   useEffect(() => {
@@ -35,6 +35,7 @@ function useNavContext() {
 function PageChrome({ focused }: { focused: boolean }) {
   const { lang } = useStudy();
   const { path, section, check, drill } = useNavContext();
+  if (focused || path === "/memory/" || (path === "/section/" && section && Number.isInteger(section) && section >= 1 && section <= 279)) return null;
   const crumbs = crumbsFor(path, { section, check, drill });
   const back = backFor(path, { section, check, drill });
   return (
@@ -56,7 +57,7 @@ function PageChrome({ focused }: { focused: boolean }) {
           </ol>
         </nav>
       )}
-      {back && !focused && crumbs.length < 2 && !DOORS.some((item) => item.href === path) && (
+      {back && crumbs.length < 2 && !DOORS.some((item) => item.href === path) && (
         <p className="page-back">
           <Link href={back.href}>{back.label[lang]}</Link>
         </p>
@@ -70,7 +71,7 @@ function PageNext() {
   const { path, section, check, drill } = useNavContext();
   const next = nextFor(path, { section, check, drill });
   // These routes already present the next action within the task.
-  if (!next || path === "/library/" || path === "/practice/" || path === "/case-practice/") return null;
+  if (!next || path === "/library/" || path === "/practice/" || path === "/case-practice/" || (path === "/section/" && section)) return null;
   return (
     <p className="page-next">
       <Link href={next.href}>{next.label[lang]}</Link>

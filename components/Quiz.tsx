@@ -301,6 +301,13 @@ export function Quiz({
                   )}
             </strong>
             <p>{q.explanation[lang]}</p>
+            <div className="answer-sources">
+              {q.sections.map((n) => (
+                <Link href={`/section/?n=${n}`} key={n}>
+                  {sectionLabel(lang, n)} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
             <QuestionVisual question={q} position={index} selected={choice === null ? undefined : order[choice]} lang={lang} />
             {recallDraft.trim() && <p className="micro">{tr(lang,"ความคิดก่อนเห็นตัวเลือก:","Your thought before the options:","看选项前的想法：")} {recallDraft}</p>}
             {matchingWhys(cases, q).map((item) => (
@@ -318,13 +325,6 @@ export function Quiz({
                 </p>
               </div>
             )}
-            <div>
-              {q.sections.map((n) => (
-                <Link className="citation" href={`/section/?n=${n}`} key={n}>
-                  {sectionLabel(lang, n)} →
-                </Link>
-              ))}
-            </div>
           </div>
           <TeachingSteps key={`teach-${index}`} question={q} selected={choice === null ? undefined : order[choice]}/>
           <ExplainBack key={index} section={q.sections[0]}/>

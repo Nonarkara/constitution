@@ -12,7 +12,7 @@ import { encodeMixedRound, MIXED_CHECKPOINT, MIXED_RESUME_LABEL, parseMixedRound
 import { parseProgress } from "@/lib/progress";
 import { tr, sectionLabel, chapterPickerLabel, chapterLabel } from "@/lib/i18n";
 import { buildPracticeQueue } from "@/lib/adaptive";
-import { buildMixedSession, buildSectionSession, MIXED_DRILLS } from "@/lib/mixed";
+import { buildMixedSession, buildSectionSession, MIXED_DRILLS, restoreSectionRound } from "@/lib/mixed";
 import dynamic from "next/dynamic";
 import { TeachingSteps } from "./TeachingSteps";
 import { ExplainBack } from "./LearningCoach";
@@ -28,6 +28,7 @@ const PokklongPractice = dynamic(() =>
 
 type Question = import("@/lib/learning").Question;
 const mixedBank = [...questions, ...MIXED_DRILLS];
+const sectionRoundKey = (n: number) => `constitution-section-round-v1:${n}`;
 
 
 
@@ -39,12 +40,14 @@ export function PracticeArena({ guessFirst = false }: { guessFirst?: boolean } =
 function ConstitutionArena() {
   const { lang, progress, save, annotations, ready } = useStudy();
   const checkpoint = useRef<string | null>(null);
+  const sectionOriginals = useRef<Question[]>([]);
 
   const [mode, setMode] = useState<
     "competition" | "weak" | "sprint" | "real-life" | "endless" | "chapter"
   >("competition");
   const [selectedChapter, setSelectedChapter] = useState<number>(11);
   const [comparison, setComparison] = useState<CaseId | null>(null);
+  const [sectionDrill, setSectionDrill] = useState<number | null>(null);
   const [mixed, setMixed] = useState(false);
   const [checkpointError, setCheckpointError] = useState(false);
   const [roundChanged, setRoundChanged] = useState(false);
@@ -81,6 +84,7 @@ function ConstitutionArena() {
     }
     setSessionNotice("");
     setComparison(null);
+    setSectionDrill(null);
     setMode(chosenMode);
     if (chNum) setSelectedChapter(chNum);
     setMixed(false);
@@ -101,6 +105,7 @@ function ConstitutionArena() {
       return;
     }
     setSessionNotice("");
+    setSectionDrill(null);
     setMode("weak");
     setMixed(false);
     setQueue(items.map((question) => preparePracticeQuestion(question)));
@@ -112,10 +117,11 @@ function ConstitutionArena() {
     setIsActive(true);
   };
 
-  const showMixed = (items: Question[], index: number, answers: Record<string, number>, selected: number | null) => {
+  const showRound = (items: Question[], index: number, answers: Record<string, number>, selected: number | null, section: number | null = null) => {
     setComparison(null);
+    setSectionDrill(section);
     setMode("weak");
-    setMixed(true);
+    setMixed(section === null);
     setQueue(items);
     setCurrentIndex(index);
     setSessionAnswers(answers);
@@ -144,7 +150,7 @@ function ConstitutionArena() {
     checkpoint.current = raw;
     const saved = raw === null ? null : parseMixedRound(raw, mixedBank);
     if (!saved) return false;
-    showMixed(saved.queue, saved.index, saved.answers, saved.selected);
+    showRound(saved.queue, saved.index, saved.answers, saved.selected);
     return true;
   };
 
@@ -155,10 +161,47 @@ function ConstitutionArena() {
       const items = buildMixedSession(questions, progress, Date.now()).map((q) => preparePracticeQuestion(q));
       if (!items.length) return;
       writeCheckpoint(encodeMixedRound(mixedBank, items, 0, {}, null));
-      showMixed(items, 0, {}, null);
+      showRound(items, 0, {}, null);
     })?.catch(() => setCheckpointError(true));
   };
   const startMixed = () => startOrResumeMixed(true);
+
+  const saveSectionRound = (section: number, items: Question[], index: number, answers: Record<string, number>, selected: number | null) => {
+    try {
+      const key = sectionRoundKey(section);
+      if (index < items.length) {
+        sessionStorage.setItem(key, encodeMixedRound(sectionOriginals.current, items, index, answers, selected));
+      } else {
+        sessionStorage.removeItem(key);
+      }
+      setCheckpointError(false);
+    } catch {
+      setCheckpointError(true);
+    }
+  };
+
+  const startSection = (section: number) => {
+    try {
+      const raw = sessionStorage.getItem(sectionRoundKey(section));
+      const saved = raw && restoreSectionRound(raw, questions, section);
+      if (saved) {
+        sectionOriginals.current = saved.originals;
+        showRound(saved.queue, saved.index, saved.answers, saved.selected, section);
+        return;
+      }
+    } catch {
+      setCheckpointError(true);
+    }
+    const items = buildSectionSession(questions, section);
+    if (!items.length) {
+      begin(items);
+      return;
+    }
+    sectionOriginals.current = items;
+    const presented = items.map((question) => preparePracticeQuestion(question));
+    showRound(presented, 0, {}, null, section);
+    saveSectionRound(section, presented, 0, {}, null);
+  };
 
   const openFromQuery = (session: string | null, check: number, section: number, caseId: string | null) => {
     if (session === "case-comparison" && caseId && Object.hasOwn(casePracticeIds, caseId)) {
@@ -166,17 +209,21 @@ function ConstitutionArena() {
       begin(comparisonQuestions(comparison, questions));
       setComparison(comparison);
     } else if (session === "mixed") startMixed();
-    else if (session === "drill" && section) begin(buildSectionSession(questions, section));
+    else if (session === "drill" && section) startSection(section);
     else if (check) startSession("chapter", check, 5);
     else startOrResumeMixed(false);
   };
 
   const currentQ = queue[currentIndex];
   const relatedCase = currentQ && mixed && selectedChoice !== currentQ.answer ? caseForQuestion(currentQ.id) : undefined;
-  const { correct: score, percentage } = practiceSessionScore(queue, sessionAnswers);
+  const { correct: score } = practiceSessionScore(queue, sessionAnswers);
 
   const updateRound = (index: number, answers: Record<string, number>, selected: number | null, accept: () => void) => {
-    if (!mixed) { accept(); return; }
+    if (!mixed) {
+      accept();
+      if (sectionDrill) saveSectionRound(sectionDrill, queue, index, answers, selected);
+      return;
+    }
     const expected = checkpoint.current;
     void withMixedRoundLock(() => {
       if (expected !== checkpoint.current) return;
@@ -255,7 +302,6 @@ function ConstitutionArena() {
                 <span>{mixed && !sessionCompleted ? MIXED_RESUME_LABEL[lang] : tr(lang, "เริ่มรอบฝึกผสม", "Start mixed practice", "开始混合练习")}</span>
                 <span aria-hidden="true">→</span>
               </button>
-              <p className="micro">{tr(lang, "รวมข้อที่ถึงกำหนด ข้อที่เคยพลาด แบบฝึกตัวเลข และบัตรคำ", "Mixes due reviews, missed questions, number drills and flashcards.", "混合到期复习、错题、数字练习与闪卡。")}</p>
             </div>
           </header>
 
@@ -267,33 +313,24 @@ function ConstitutionArena() {
                 <h2>{tr(lang, "ชุดจับเวลาและแนวข้อสอบ", "Timed papers and exam topics", "计时练习与考试题型")}</h2>
               </div>
 
-              <div className="practice-featured-grid">
-                {/* The timed paper leads; the exam topics follow it on a quieter rule. */}
-                <div className="practice-featured-card">
-                  <h3>
+              <ul className="practice-destinations">
+                <li>
+                  <Link href="/exam/">
+                    <strong>
                     {tr(lang, "ข้อสอบจำลองจับเวลา 30 ชุด", "Timed mock exams · 30 papers", "计时模拟考试 · 30套")}
-                  </h3>
-                  <p className="micro">
-                    {tr(lang, "สุ่มจากคลังข้อฝึกที่ครอบคลุมทุกมาตรา เฉลยและคะแนนรายหมวดหลังส่ง", "Sampled from a bank that covers every section. Answers and a chapter-by-chapter score after you submit.", "从覆盖全部条文的题库中抽题。交卷后显示答案与各章得分。")}
-                  </p>
-                  <Link href="/exam/" className="mode-card-link micro">
-                    {tr(lang, "เริ่มชุดจับเวลา", "Start a timed paper", "开始计时练习")} →
+                    </strong>
+                    <span className="micro">{tr(lang, "เฉลยและคะแนนรายหมวดหลังส่ง", "Answers and chapter scores after submission", "交卷后查看答案与各章得分")}</span>
                   </Link>
-                </div>
-
-                {/* 90 District Exam Topics */}
-                <div className="practice-featured-card practice-featured-second">
-                  <h3>
+                </li>
+                <li>
+                  <Link href="/along/">
+                    <strong>
                     {tr(lang, "แนวข้อสอบนายอำเภอ 90 ข้อ", "District-chief exam practice · 90 questions", "县长考试练习 · 90题")}
-                  </h3>
-                  <p className="micro">
-                    {tr(lang, "อิงหัวข้อสอบปี 2568 มีที่มาและวันที่ทุกข้อ ครอบคลุมตัวบท ความรู้รอบตัว และการบริหาร", "Based on 2025 exam topics, with a source and date for each question. Covers constitutional law, general knowledge and administration.", "依据2025年考试题型，每题注明来源与日期，涵盖宪法条文、常识和行政管理。")}
-                  </p>
-                  <Link href="/along/" className="mode-card-link micro">
-                    {tr(lang, "ฝึก 90 ข้อ", "Practise the 90", "练习90题")} →
+                    </strong>
+                    <span className="micro">{tr(lang, "หัวข้อปี 2568 มีที่มาและวันที่ทุกข้อ", "2025 exam topics, with sources and dates", "2025年考试主题，逐题标注来源和日期")}</span>
                   </Link>
-                </div>
-              </div>
+                </li>
+              </ul>
             </div>
 
             {/* Track 2: Precision Drills & Active Recall (Targeted Weaknesses) */}
@@ -423,9 +460,10 @@ function ConstitutionArena() {
               </Link> : <button className="primary" onClick={startMixed}>
                 {tr(lang, "อีกรอบ", "Again", "再来一轮")} →
               </button>}
-              <button onClick={() => { setComparison(null); setIsActive(false); }}>
+              {sectionDrill && <Link href={`/section/?n=${sectionDrill}`}>{tr(lang, "กลับไปอ่านมาตรา", "Back to the section", "返回条文")}</Link>}
+              {!sectionDrill && <button onClick={() => { setComparison(null); setIsActive(false); }}>
                 {tr(lang, "← กลับไปฝึก", "← Back to Practise", "← 返回练习")}
-              </button>
+              </button>}
             </div>
           </div>
         </div>
@@ -433,20 +471,22 @@ function ConstitutionArena() {
         /* ACTIVE QUESTION CARD */
         <div className="active-quiz-container">
           <div className="quiz-top-bar">
-            <button
+            {sectionDrill ? <Link className="btn-exit micro" href={`/section/?n=${sectionDrill}`}>
+              ← {sectionLabel(lang, sectionDrill)}
+            </Link> : <button
               className="btn-exit micro"
               onClick={() => setIsActive(false)}
             >
               ← {mixed ? tr(lang, "พักรอบฝึก", "Pause round", "暂停本轮") : tr(lang, "ออกจากการฝึก", "Exit Practice", "退出练习")}
-            </button>
+            </button>}
             <div className="quiz-progress-stats micro mono">
               {mixed && <span>{tr(lang, "รอบฝึกผสม", "Mixed practice", "混合练习")}</span>}
               <span>
                 {tr(lang, "ข้อ", "Question", "题目")} {currentIndex + 1} / {queue.length}
               </span>
-              <span>
-                {tr(lang, "คะแนน", "Score", "得分")} {score} ({percentage}%)
-              </span>
+              {Object.keys(sessionAnswers).length > 0 && <span>
+                {tr(lang, `ถูก ${score} ข้อ`, `${score} correct`, `答对${score}题`)}
+              </span>}
             </div>
           </div>
 
@@ -525,6 +565,11 @@ function ConstitutionArena() {
                 </div>
 
                 <p className="explanation-body">{currentQ.explanation[lang]}</p>
+                <div className="answer-sources">
+                  {currentQ.sections.map((n) => (
+                    <Link key={n} href={`/section/?n=${n}`}>{sectionLabel(lang, n)} <span aria-hidden="true">→</span></Link>
+                  ))}
+                </div>
                 <div className="next-btn-container">
                   <button className="primary btn-next-q" onClick={handleNext}>
                     {currentIndex < queue.length - 1

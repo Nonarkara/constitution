@@ -151,7 +151,6 @@ function measureOne(route, w, h, cb) {
   }
   var setSrc = function () {
     f.style.width = w + 'px'; f.style.height = h + 'px';
-    f.src = route;
     f.onload = function () {
       if (token !== TOKEN) return;
       var tries = 0;
@@ -160,7 +159,8 @@ function measureOne(route, w, h, cb) {
         var d;
         try { d = f.contentDocument; } catch (e) { return finish({ route: route, w: w, error: 'cross-origin' }); }
         if (tries++ > 80) return finish(measure(route, w, d));
-        if (d && d.readyState === 'complete' && d.querySelector('body')) {
+        if (d && d.readyState === 'complete' && d.querySelector('body') &&
+          (route !== '/section/?n=256' || d.querySelector('.legal-reader .law-text'))) {
           return setTimeout(function () {
             if (token !== TOKEN) return;
             finish(measure(route, w, d));
@@ -169,6 +169,7 @@ function measureOne(route, w, h, cb) {
         setTimeout(wait, 60);
       })();
     };
+    f.src = route;
   };
   setSrc();
 }
@@ -190,6 +191,34 @@ function measure(route, w, d) {
     var linkBounds = coverLink && coverLink.getBoundingClientRect();
     if (!artBounds || artBounds.width < coverBounds.width * 0.68) rec.openingError = 'Tikky does not fill the home cover';
     else if (!linkBounds || linkBounds.height < 44 || linkBounds.height > 52 || linkBounds.bottom > 510) rec.openingError = 'home study link does not fit the foreground';
+  }
+  if (route === '/memory/') {
+    var recall = d.querySelector('.palace-recall');
+    var mainAction = recall && recall.querySelector('.palace-reveal.primary');
+    var question = recall && recall.querySelector('.palace-prompt');
+    var answer = recall && recall.querySelector('#palace-answer');
+    if (!mainAction || !question || !answer || answer.getClientRects().length) {
+      rec.openingError = 'memory room reveals the rule before the learner asks for it';
+    } else {
+      var revealBounds = mainAction.getBoundingClientRect();
+      var gap = revealBounds.top - question.getBoundingClientRect().bottom;
+      if (gap < 0 || gap > 12 || revealBounds.bottom > win.innerHeight) {
+        rec.openingError = 'memory question and reveal action are separated';
+      }
+    }
+  }
+  if (route === '/section/?n=256') {
+    var law = d.querySelector('.legal-reader .law-text');
+    var lookup = d.querySelector('#section-search');
+    var listen = d.querySelector('.legal-reader .column-audio summary');
+    if (!law || !lookup || lookup.getClientRects().length || !listen) {
+      rec.openingError = 'selected section is missing its law or compact lookup controls';
+    } else {
+      var textTop = law.getBoundingClientRect().top;
+      if (textTop > 460 || listen.getBoundingClientRect().bottom > textTop + 2) {
+        rec.openingError = 'selected section buries its text or listening control';
+      }
+    }
   }
   if (w === 390 && ['/library/', '/practice/', '/tikki/'].includes(route)) {
     var opening = d.querySelector(route === '/tikki/' ? 'main .tikki-hero' : 'main .study-opening');
@@ -402,6 +431,8 @@ if (routes.length === 0) {
   console.error("\nFAIL — layout gate found no built routes in out/. Nothing was measured.\n");
   process.exit(1);
 }
+// A selected provision has a different first task from the bare search page.
+if (routes.includes("/section/")) routes.push("/section/?n=256");
 
 const expected = routes.length * WIDTHS.length;
 const port = await new Promise((resolve) => {
