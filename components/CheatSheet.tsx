@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { useStudy } from "./Provider";
 import { tr, sectionLabel } from "@/lib/i18n";
@@ -12,6 +12,11 @@ export function CheatSheet() {
   >("hierarchy");
 
   const [pyramidLevel, setPyramidLevel] = useState<number>(0);
+  const selectTierByKey = (event: KeyboardEvent<SVGPolygonElement>, level: number) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    setPyramidLevel(level);
+  };
   const [flowStep, setFlowStep] = useState<number>(0);
   const [scaleFactor, setScaleFactor] = useState<"balance" | "excess" | "core">("balance");
   const [selectedNum, setSelectedNum] = useState<string>("500");
@@ -496,7 +501,7 @@ export function CheatSheet() {
             <svg
               viewBox="0 0 600 320"
               className="crayon-svg"
-              role="img"
+              role="group"
               aria-label={tr(lang, "แผนภาพปิรามิดลำดับศักดิ์ของกฎหมาย", "Legal hierarchy pyramid diagram", "法律位阶金字塔图")}
             >
               {/* Tier 1: Constitution (Top) */}
@@ -505,10 +510,12 @@ export function CheatSheet() {
                 fill={pyramidLevel === 0 ? "var(--accent)" : "var(--paper)"}
                 stroke="var(--ink)"
                 strokeWidth={pyramidLevel === 0 ? 3 : 1.5}
- className="pyramid-tier"
+                className="pyramid-tier"
                 onClick={() => setPyramidLevel(0)}
+                onKeyDown={(event) => selectTierByKey(event, 0)}
                 tabIndex={0}
                 role="button"
+                aria-pressed={pyramidLevel === 0}
                 aria-label={pyramidLevels[0].title}
               />
               <text x="300" y="55" textAnchor="middle" className="svg-label font-bold" pointerEvents="none">
@@ -521,10 +528,12 @@ export function CheatSheet() {
                 fill={pyramidLevel === 1 ? "var(--accent)" : "var(--wash)"}
                 stroke="var(--ink)"
                 strokeWidth={pyramidLevel === 1 ? 3 : 1.5}
- className="pyramid-tier"
+                className="pyramid-tier"
                 onClick={() => setPyramidLevel(1)}
+                onKeyDown={(event) => selectTierByKey(event, 1)}
                 tabIndex={0}
                 role="button"
+                aria-pressed={pyramidLevel === 1}
                 aria-label={pyramidLevels[1].title}
               />
               <text x="300" y="112" textAnchor="middle" className="svg-label" pointerEvents="none">
@@ -537,10 +546,12 @@ export function CheatSheet() {
                 fill={pyramidLevel === 2 ? "var(--accent)" : "var(--paper)"}
                 stroke="var(--ink)"
                 strokeWidth={pyramidLevel === 2 ? 3 : 1.5}
- className="pyramid-tier"
+                className="pyramid-tier"
                 onClick={() => setPyramidLevel(2)}
+                onKeyDown={(event) => selectTierByKey(event, 2)}
                 tabIndex={0}
                 role="button"
+                aria-pressed={pyramidLevel === 2}
                 aria-label={pyramidLevels[2].title}
               />
               <text x="300" y="172" textAnchor="middle" className="svg-label" pointerEvents="none">
@@ -553,10 +564,12 @@ export function CheatSheet() {
                 fill={pyramidLevel === 3 ? "var(--accent)" : "var(--wash)"}
                 stroke="var(--ink)"
                 strokeWidth={pyramidLevel === 3 ? 3 : 1.5}
- className="pyramid-tier"
+                className="pyramid-tier"
                 onClick={() => setPyramidLevel(3)}
+                onKeyDown={(event) => selectTierByKey(event, 3)}
                 tabIndex={0}
                 role="button"
+                aria-pressed={pyramidLevel === 3}
                 aria-label={pyramidLevels[3].title}
               />
               <text x="300" y="232" textAnchor="middle" className="svg-label" pointerEvents="none">
@@ -569,10 +582,12 @@ export function CheatSheet() {
                 fill={pyramidLevel === 4 ? "var(--accent)" : "var(--paper)"}
                 stroke="var(--ink)"
                 strokeWidth={pyramidLevel === 4 ? 3 : 1.5}
- className="pyramid-tier"
+                className="pyramid-tier"
                 onClick={() => setPyramidLevel(4)}
+                onKeyDown={(event) => selectTierByKey(event, 4)}
                 tabIndex={0}
                 role="button"
+                aria-pressed={pyramidLevel === 4}
                 aria-label={pyramidLevels[4].title}
               />
               <text x="300" y="290" textAnchor="middle" className="svg-label" pointerEvents="none">
