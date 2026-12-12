@@ -281,26 +281,21 @@ export function AmendmentJourney() {
           </div>
         </div>
       </div>
-        <p><Link href="/civic/">{tr(lang,"ฝึกต่อ: ตรวจคำสัญญา 16 ข้อ","Keep practising: check 16 promises","继续练习：核查16个承诺")} →</Link></p>
-      <nav
-        className="journey-progress"
-        aria-label={tr(lang, "ช่วงของเรื่อง", "Story stages", "故事阶段")}
-      >
-        {[
-          ...journey.map((x) => x.title[lang]),
-          tr(lang, "ต้นทุนและทางเลือก", "Costs and choices", "成本与选择"),
-          tr(lang, "คำตอบของฉัน", "My answer", "我的答案"),
-        ].map((title, i) => (
-          <button
-            key={i}
-            disabled={!ready}
-            aria-current={step === i ? "step" : undefined}
-            onClick={() => move(i)}
-          >
-            <span className="mono">{i + 1}</span> {title}
-          </button>
-        ))}
-      </nav>
+      <label className="journey-stage-picker">
+        {tr(lang, "ช่วงของเรื่อง", "Story stage", "故事阶段")}
+        <span className="journey-select">
+          <select value={step} disabled={!ready} onChange={(event) => move(Number(event.target.value))}>
+            {[
+              ...journey.map((x) => x.title[lang]),
+              tr(lang, "ต้นทุนและทางเลือก", "Costs and choices", "成本与选择"),
+              tr(lang, "คำตอบของฉัน", "My answer", "我的答案"),
+            ].map((title, i) => (
+              <option key={i} value={i}>{i + 1}. {title}</option>
+            ))}
+          </select>
+          <span aria-hidden="true">▾</span>
+        </span>
+      </label>
       <article
         className="journey-chapter"
         key={step}
@@ -670,6 +665,9 @@ export function AmendmentJourney() {
           "回忆题用于练习，意见属于你自己。可用设备键盘听写填写笔记。",
         )}
       </p>
+      {step === 5 && (
+        <p><Link href="/civic/">{tr(lang, "ฝึกตรวจคำสัญญา", "Practise checking promises", "练习核查承诺")} →</Link></p>
+      )}
     </div>
   );
 }

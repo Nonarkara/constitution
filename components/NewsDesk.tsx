@@ -135,7 +135,7 @@ export function NewsDesk() {
               subject={<span lang="th">{newest.title}</span>}
               href={newest.url}
               external
-              label={tr(lang, "เปิดข่าวใหม่ที่สุด", "Open the newest story", "打开最新报道")}
+              label={tr(lang, "อ่านที่สำนักข่าว", "Read at the publisher", "到原媒体阅读")}
               reason={
                 filtering
                   ? tr(
@@ -151,9 +151,86 @@ export function NewsDesk() {
                       `${newest.source}的最新报道（${date(newest.publishedAt)}）——去原媒体阅读。`,
                     )
               }
-              kicker={tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
             />
           ) : null}
+        </div>
+      </div>
+      <div className="news-status" role="status">
+        <span className="news-status-state">
+          {status === "loading"
+            ? tr(
+                lang,
+                "กำลังโหลดข่าว…",
+                "Loading headlines…",
+                "正在加载新闻标题…",
+              )
+            : status === "live"
+              ? tr(
+                  lang,
+                  "แสดงข่าวที่รับได้",
+                  "Headlines loaded",
+                  "新闻标题已加载",
+                )
+              : tr(
+                  lang,
+                  "แสดงฉบับข่าวที่เก็บไว้",
+                  "Showing saved headlines",
+                  "正在显示已保存的新闻标题",
+                )}
+          <span className="news-status-time micro">
+            {" · "}
+            {tr(lang, "เก็บสำเร็จล่าสุด", "Last harvest", "最近成功采集")}
+            {" "}
+            {snapshot.sources.some((s) => s.lastSuccess)
+              ? date(
+                  snapshot.sources
+                    .map((s) => s.lastSuccess || "")
+                    .sort()
+                    .at(-1) || null,
+                )
+              : tr(lang, "ยังไม่มี", "none yet", "尚无")}
+          </span>
+        </span>
+        <button
+          disabled={!online || status === "loading"}
+          onClick={() => void refresh()}
+        >
+          {tr(lang, "อ่านข้อมูลล่าสุด", "Read latest data", "读取最新数据")}
+        </button>
+      </div>
+      {status === "error" && (
+        <p className="notice" role="alert">
+          {tr(
+            lang,
+            "ยังรับข่าวล่าสุดไม่ได้ ลองอ่านฉบับที่เก็บไว้ก่อน และตรวจวันเวลาข่าวด้านล่าง",
+            "Latest headlines are unavailable. You can still read the saved edition; check the dates below.",
+            "暂时无法获取最新标题，仍可阅读已保存版本。请留意下方日期。",
+          )}
+        </p>
+      )}
+
+      <div className="news-list-head">
+        <p className="news-list-count" aria-live="polite">
+          <span className="mono">{shown.length}</span>{" "}
+          {tr(lang, "หัวข่าว", "headlines", "条标题")}
+        </p>
+        <label className="news-search">
+          <span className="news-search-label">
+            {tr(lang, "ค้น", "Search", "搜索")}
+          </span>
+          <input
+            type="search"
+            value={query}
+            placeholder={tr(
+              lang,
+              "พิมพ์คำในหัวข่าว เช่น รัฐธรรมนูญ",
+              "Type a word in a headline, e.g. constitution",
+              "输入标题中的词语，例如 宪法",
+            )}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+      </div>
           {/* These are keyword-based study suggestions, not classifications
               of each publisher’s article. Counts use the same rows/search as
               the headline list; nearby room links lead to pictures and recall. */}
@@ -234,105 +311,6 @@ export function NewsDesk() {
               </button>
             ) : null}
           </nav>
-        </div>
-      </div>
-      <div className="news-status" role="status">
-        <span className="news-status-state">
-          {status === "loading"
-            ? tr(
-                lang,
-                "กำลังโหลดข่าว…",
-                "Loading headlines…",
-                "正在加载新闻标题…",
-              )
-            : status === "live"
-              ? tr(
-                  lang,
-                  "แสดงข่าวที่รับได้",
-                  "Headlines loaded",
-                  "新闻标题已加载",
-                )
-              : tr(
-                  lang,
-                  "แสดงฉบับข่าวที่เก็บไว้",
-                  "Showing saved headlines",
-                  "正在显示已保存的新闻标题",
-                )}
-          <span className="news-status-time micro">
-            {" · "}
-            {tr(lang, "เก็บสำเร็จล่าสุด", "Last harvest", "最近成功采集")}
-            {" "}
-            {snapshot.sources.some((s) => s.lastSuccess)
-              ? date(
-                  snapshot.sources
-                    .map((s) => s.lastSuccess || "")
-                    .sort()
-                    .at(-1) || null,
-                )
-              : tr(lang, "ยังไม่มี", "none yet", "尚无")}
-          </span>
-        </span>
-        <button
-          disabled={!online || status === "loading"}
-          onClick={() => void refresh()}
-        >
-          {tr(lang, "อ่านข้อมูลล่าสุด", "Read latest data", "读取最新数据")}
-        </button>
-      </div>
-      {status === "error" && (
-        <p className="notice" role="alert">
-          {tr(
-            lang,
-            "ยังรับข่าวล่าสุดไม่ได้ ลองอ่านฉบับที่เก็บไว้ก่อน และตรวจวันเวลาข่าวด้านล่าง",
-            "Latest headlines are unavailable. You can still read the saved edition; check the dates below.",
-            "暂时无法获取最新标题，仍可阅读已保存版本。请留意下方日期。",
-          )}
-        </p>
-      )}
-
-      {/* THE LIST HEAD. What is listed, and the one way to narrow it.
-          The search box used to stand in a bar of its own, 992px wide with a
-          320px field in it, and the count of the headlines below it stood
-          alone on a line of its own — two pieces of information about the
-          same list, saying the same thing in two places. They are one row
-          now: the count on the left, the field that filters the list on the
-          right.
-
-          The topic filter used to exist twice as well: a <select> in this
-          bar and a cloud of chips three screens below it, at the bottom of a
-          long list of headlines. Both set the same state, so a reader could
-          not tell which one was live, and the chips broke wherever the width
-          ran out — at nine widths between 436 and 722 they left one chip
-          alone on the last row with 380px of nothing beside it. There is now
-          ONE topic control: the map in the band above. One topic per row
-          cannot break — a row has nothing to run out of.
-
-          The count is the count of the rows below it: the same filter, the
-          same edition. With a topic chosen it is the number the map shows
-          beside that topic, so the two figures on one screen are one
-          figure. */}
-      <div className="news-list-head">
-        <p className="news-list-count" aria-live="polite">
-          <span className="mono">{shown.length}</span>{" "}
-          {tr(lang, "หัวข่าว", "headlines", "条标题")}
-        </p>
-        <label className="news-search">
-          <span className="news-search-label">
-            {tr(lang, "ค้น", "Search", "搜索")}
-          </span>
-          <input
-            type="search"
-            value={query}
-            placeholder={tr(
-              lang,
-              "พิมพ์คำในหัวข่าว เช่น รัฐธรรมนูญ",
-              "Type a word in a headline, e.g. constitution",
-              "输入标题中的词语，例如 宪法",
-            )}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
-      </div>
       <ol className="headline-list">
         {shown.map((h) => (
           <li key={h.url}>

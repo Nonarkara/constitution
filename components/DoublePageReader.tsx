@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useStudy } from "./Provider";
 import { useReadOnScreen } from "./useReadOnScreen";
@@ -27,6 +27,8 @@ export function DoublePageReader() {
   const [activeHighlight, setActiveHighlight] = useState<HighlightColor>("amber");
   const [viewCompare, setViewCompare] = useState<boolean>(false);
   const [jumpInput, setJumpInput] = useState<string>("");
+  const [jumpTarget, setJumpTarget] = useState<number | null>(null);
+  const spread = useRef<HTMLElement>(null);
   const [savedNoteStatus, setSavedNoteStatus] = useState<Record<number, boolean>>({});
   useReadOnScreen(leftSecNum);
 
@@ -34,11 +36,22 @@ export function DoublePageReader() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const target = Number(params.get("jump") || params.get("sec"));
-    if (target >= 1 && target <= 279) {
+    if (Number.isInteger(target) && target >= 1 && target <= 279) {
       const start = target % 2 === 0 ? target - 1 : target;
       setLeftSecNum(start);
+      setJumpTarget(target);
     }
   }, []);
+
+  useEffect(() => {
+    if (jumpTarget === null) return;
+    const heading = spread.current?.querySelector<HTMLHeadingElement>(`[data-read="${jumpTarget}"] h2`);
+    if (heading) {
+      heading.scrollIntoView({ block: "start" });
+      heading.focus({ preventScroll: true });
+      setJumpTarget(null);
+    }
+  }, [jumpTarget, leftSecNum]);
 
   const rightSecNum = leftSecNum + 1 <= 279 ? leftSecNum + 1 : null;
   const leftSection = sections.find((s) => s.number === leftSecNum);
@@ -63,10 +76,11 @@ export function DoublePageReader() {
   };
 
   const jumpTo = (num: number) => {
-    if (num >= 1 && num <= 279) {
+    if (Number.isInteger(num) && num >= 1 && num <= 279) {
       // If even, start spread from num - 1 so num is on the right page
       const start = num % 2 === 0 ? num - 1 : num;
       setLeftSecNum(start);
+      setJumpTarget(num);
       setJumpInput("");
     }
   };
@@ -101,9 +115,9 @@ export function DoublePageReader() {
     <div className="notebook-container">
 
       <header className="notebook-header">
-        <div className="intro-copy">
+        <div className="study-opening">
           <StudyArt scene="notebook" />
-          <div className="intro-text">
+          <div className="study-opening-copy">
             <h1>
               {tr(
                 lang,
@@ -112,15 +126,7 @@ export function DoublePageReader() {
                 "双页笔记本",
               )}
             </h1>
-            <details className="notebook-method"><summary>{tr(lang,"อ่านและจดโน้ตอย่างไร","How to read and annotate","如何阅读和批注")}</summary>            <p>
-              {tr(
-                lang,
-                "อ่านทั้ง 279 มาตราเหมือนสมุดเปิดบนโต๊ะ ระบายสีทั้งมาตราตามความหมาย แล้วจดโน้ตที่ขอบ โน้ตจะกลับมาในการ์ดความจำและรอบทบทวน",
-                "Read all 279 sections like a book open on the desk. Colour a whole section by what it means and write in the margin; your notes return in flashcards and review.",
-                "像摊开在桌上的书一样阅读全部279条。按含义给整条上色，在页边写笔记；笔记会出现在闪卡和复习中。",
-              )}
-            </p>
-</details>
+
           </div>
         </div>
       </header>
@@ -234,17 +240,28 @@ export function DoublePageReader() {
               `您已在${totalAnnotated}条法条中记录高亮或个人笔记。`,
             )}
           </span>
-          <Link href="/flashcards/" className="link-underlined">
+          <Link href="/flashcards/?deck=annotated" className="link-underlined">
             {tr(lang, "ทบทวนการ์ดความจำจากบันทึกของคุณ →", "Review as Flashcards →", "以闪卡形式复习 →")}
           </Link>
         </div>
       )}
 
+          <details className="notebook-method"><summary>{tr(lang,"อ่านและจดโน้ตอย่างไร","How to read and annotate","如何阅读和批注")}</summary>
+            <p>
+              {tr(
+                lang,
+                "อ่านทั้ง 279 มาตราเหมือนสมุดเปิดบนโต๊ะ ระบายสีทั้งมาตราตามความหมาย แล้วจดโน้ตที่ขอบ โน้ตจะกลับมาในการ์ดความจำและรอบทบทวน",
+                "Read all 279 sections like a book open on the desk. Colour a whole section by what it means and write in the margin; your notes return in flashcards and review.",
+                "像摊开在桌上的书一样阅读全部279条。按含义给整条上色，在页边写笔记；笔记会出现在闪卡和复习中。",
+              )}
+            </p>
+            </details>
         </details>
       </section>
 
       {/* THE TWO-PAGE OPEN SPREAD */}
       <section
+        ref={spread}
         className="open-spread-book"
         aria-label={tr(lang, "สมุดรัฐธรรมนูญเปิดสองหน้า", "Open constitution spread", "打开的宪法对页")}
       >
@@ -260,7 +277,7 @@ export function DoublePageReader() {
 
             <div className="page-content">
               <div className="section-title-row">
-                <h2>{sectionLabel(lang, leftSection.number)}</h2>
+                <h2 tabIndex={-1}>{sectionLabel(lang, leftSection.number)}</h2>
                 <button
                   className="mini-highlight-btn"
                   onClick={() => handleHighlightToggle(leftSection.number)}
@@ -368,7 +385,7 @@ export function DoublePageReader() {
 
             <div className="page-content">
               <div className="section-title-row">
-                <h2>{sectionLabel(lang, rightSection.number)}</h2>
+                <h2 tabIndex={-1}>{sectionLabel(lang, rightSection.number)}</h2>
                 <button
                   className="mini-highlight-btn"
                   onClick={() => handleHighlightToggle(rightSection.number)}

@@ -55,9 +55,9 @@ export function CivicNotebook() {
       <p>
         {tr(
           lang,
-          "เรื่องสมมติให้ลองจับคำสัญญากับกติกา ตรวจทุกฝ่ายด้วยหลักเดียวกัน คำตอบด้านกฎหมายมีเฉลย ความเห็นทางการเมืองเป็นของคุณ",
-          "Match fictional promises to real rules. Apply the same checks to every side. Legal questions have answers; political judgments are yours.",
-          "把虚构承诺与真实规则对应起来，对各方使用同样的标准。法律题有答案，政治判断由你自己作出。",
+          "ลองตรวจคำสัญญาสมมติด้วยกติกาจริง ใช้เกณฑ์เดียวกันกับทุกฝ่าย",
+          "Test fictional promises against real rules. Use the same checks for every side.",
+          "用真实规则核查虚构承诺，对各方采用同一标准。",
         )}
       </p>
       <figure className="civic-panorama">
@@ -98,7 +98,7 @@ export function CivicNotebook() {
               onClick={() => choose(r.id)}
             >
               <strong>{r.name[lang]}</strong>
-              <span>
+              {own.some((id) => progress.questions[id]) && <span>
                 {known}/{own.length}{" "}
                 {tr(
                   lang,
@@ -106,7 +106,7 @@ export function CivicNotebook() {
                   "last answered correctly",
                   "最近答对",
                 )}
-              </span>
+              </span>}
             </button>
           );
         })}
@@ -114,7 +114,19 @@ export function CivicNotebook() {
       <article className="civic-room">
         <h2>{current.name[lang]}</h2>
         <p>{current.story[lang]}</p>
-        <p className="notice">{current.fact[lang]}</p>
+        <button
+          className="primary"
+          disabled={!ready}
+          onClick={() => setExercise(civicQueue(ids, progress, Date.now()))}
+        >
+          {tr(
+            lang,
+            `ลองตรวจ ${ids.length} คำสัญญา`,
+            `Check ${ids.length} promises`,
+            `核查${ids.length}个承诺`,
+          )}&nbsp;→
+        </button>
+        <p className="civic-rule">{current.fact[lang]}</p>
         <details>
           <summary>
             {tr(
@@ -163,24 +175,12 @@ export function CivicNotebook() {
             </div>
           ))}
         </div>
-        <button
-          className="primary"
-          disabled={!ready}
-          onClick={() => setExercise(civicQueue(ids, progress, Date.now()))}
-        >
-          {tr(
-            lang,
-            `ลองตรวจ ${ids.length} คำสัญญา`,
-            `Check ${ids.length} promises`,
-            `核查${ids.length}个承诺`,
-          )}&nbsp;→
-        </button>
         <p className="micro">
           {tr(
             lang,
-            "ข้อที่ถึงเวลาทบทวนและข้อที่พลาดจะมาก่อน เฉลยพร้อมมาตรา ทบทวนอีกครั้งหลัง 10 นาทีเมื่อพลาด หรือ 1/3/7/14 วันเมื่อจำได้ คะแนนไม่วัดว่าคุณเลือกฝ่ายไหน",
-            "Due questions and mistakes come first, with feedback and citations. Mistakes return after 10 minutes; successful retrieval is spaced at 1/3/7/14 days. Scores never measure political allegiance.",
-            "优先复习到期题与错题，并提供反馈和条文。错题10分钟后再来；成功回忆按1/3/7/14天安排。分数不衡量政治立场。",
+            "ความเห็นทางการเมืองเป็นของคุณ ข้อที่ถึงเวลาทบทวนและข้อที่พลาดจะมาก่อน เฉลยพร้อมมาตรา ทบทวนอีกครั้งหลัง 10 นาทีเมื่อพลาด หรือ 1/3/7/14 วันเมื่อจำได้ คะแนนไม่วัดว่าคุณเลือกฝ่ายไหน",
+            "Political judgments are yours. Due questions and mistakes come first, with feedback and citations. Mistakes return after 10 minutes; successful retrieval is spaced at 1/3/7/14 days. Scores never measure political allegiance.",
+            "政治判断由你自己作出。优先复习到期题与错题，并提供反馈和条文。错题10分钟后再来；成功回忆按1/3/7/14天安排。分数不衡量政治立场。",
           )}
         </p>
       </article>

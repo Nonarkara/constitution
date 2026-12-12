@@ -57,7 +57,7 @@ test("the memory house shows the room before it shows the plan of the house", ()
   // The image is evidence for the recall task, so it precedes the action.
   // The rendered task receipt checks that both fit the first screen; a
   // source-order assertion must not protect an oversized illustration.
-  const picture = src.indexOf("<PalacePicture chapter={selected} decorative />");
+  const picture = src.indexOf("<PalacePicture chapter={selected} decorative");
   const prompt = src.indexOf('className="palace-prompt"');
   const action = src.indexOf('aria-controls="palace-answer"');
   const answer = src.indexOf('id="palace-answer"');

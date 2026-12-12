@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { palace } from "@/lib/palace";
@@ -78,6 +78,7 @@ export function MemoryHouse() {
   const header = useRef<HTMLElement>(null);
   const detail = useRef<HTMLElement>(null);
   const roomPicker = useRef<HTMLElement>(null);
+  const pickerToggle = useRef<HTMLButtonElement>(null);
   const recallAction = useRef<HTMLButtonElement>(null);
   const returnFromExercise = useRef(false);
   useEffect(() => {
@@ -86,12 +87,20 @@ export function MemoryHouse() {
       returnFromExercise.current = false;
       recallAction.current?.focus();
     } else if (pickerOpen) {
-      roomPicker.current?.querySelector("button")?.focus();
+      roomPicker.current?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus();
     } else if (location.hash === `#room-${selected}`) {
       header.current?.scrollIntoView({ block: "nearest" });
       detail.current?.querySelector("h2")?.focus({ preventScroll: true });
     }
   }, [selected, pickerOpen, exercise]);
+  const closePicker = (event?: KeyboardEvent<HTMLElement>) => {
+    if (event && event.key !== "Escape") return;
+    if (location.hash === "#memory-rooms") {
+      history.replaceState(null, "", `#room-${selected}`);
+    }
+    setPickerOpen(false);
+    requestAnimationFrame(() => pickerToggle.current?.focus());
+  };
   const startExercise = () => {
     const queue = lessonQueue(questionIndex, progress, selected, Date.now(), 5);
     const questions = queue.length ? queue : questionIndex.filter(q => q.chapter === selected).slice(0, 5);
@@ -104,14 +113,12 @@ export function MemoryHouse() {
     setExercise(null);
   }} />;
   return (
-    <section className="memory-house">
+    <section className="memory-house" onKeyDown={pickerOpen ? closePicker : undefined}>
       <header ref={header} className="palace-header">
         <h1>{tr(lang, "บ้านความจำ", "Memory house", "记忆屋")}</h1>
-        <button type="button" className="palace-picker-toggle" aria-expanded={pickerOpen} aria-controls="memory-rooms" onClick={() => {
-          if (pickerOpen && location.hash === "#memory-rooms") {
-            history.replaceState(null, "", `#room-${selected}`);
-          }
-          setPickerOpen(!pickerOpen);
+        <button ref={pickerToggle} type="button" className="palace-picker-toggle" aria-expanded={pickerOpen} aria-controls="memory-rooms" onClick={() => {
+          if (pickerOpen) closePicker();
+          else setPickerOpen(true);
         }}>
           {pickerOpen
             ? tr(lang, "กลับไปที่ห้อง", "Back to room", "返回房间")
@@ -119,17 +126,16 @@ export function MemoryHouse() {
         </button>
       </header>
       <article ref={detail} className="palace-room" id={`room-detail-${selected}`} hidden={pickerOpen}>
-        <h2 tabIndex={-1}>{chapter?.title[lang]}</h2>
-        {chapter && <p className="micro palace-extent">{chapter.start === chapter.end
+        <div className="palace-room-title">
+          <h2 tabIndex={-1}>{chapter?.title[lang]}</h2>
+          {chapter && <p className="micro palace-extent">{chapter.start === chapter.end
           ? sectionLabel(lang, chapter.start)
           : tr(lang, `มาตรา ${chapter.start}–${chapter.end}`, `Sections ${chapter.start}–${chapter.end}`, `第${chapter.start}–${chapter.end}条`)}</p>}
+        </div>
         <div className="palace-recall">
-          <PalacePicture chapter={selected} decorative />
+          <PalacePicture chapter={selected} decorative eager={!pickerOpen} />
           <div className="palace-caption">
-            <div className="palace-clue">
-              <span className="palace-number">{p.number}</span>
-              <p className="palace-story">{p.joke[lang]}</p>
-            </div>
+            <p className="palace-story">{p.joke[lang]}</p>
             <p className="palace-prompt"><strong>{p.check[lang]}</strong></p>
             <button type="button" className={show ? "palace-reveal" : "palace-reveal primary"} aria-expanded={show} aria-controls="palace-answer" onClick={() => setShow(v => !v)}>
               {show ? tr(lang, "ซ่อนคำตอบ", "Hide answer", "隐藏答案") : tr(lang, "ดูคำตอบ", "Reveal answer", "查看答案")}

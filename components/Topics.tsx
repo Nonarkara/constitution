@@ -5,7 +5,6 @@ import { LawRef, Peek } from "./LawRef";
 import { useStudy } from "./Provider";
 import { tr, sectionLabel } from "@/lib/i18n";
 import { StudyArt } from "./StudyArt";
-import { ActionPanel } from "./PageAction";
 
 // A back-of-book index in everyday words: look up "tax" or "protest", land on the sections.
 export function Topics() {
@@ -25,14 +24,14 @@ export function Topics() {
           <p>
             {tr(
               lang,
-              `${topics.length} เรื่องในชีวิต จับคู่กับมาตราที่พูดถึงเรื่องนั้นจริง ๆ ชี้ที่เลขมาตราเพื่ออ่านตัวบท`,
-              `${topics.length} everyday topics, each matched to the sections that genuinely address it. Point at a section number to read it.`,
-              `${topics.length}个生活话题，各自对应真正涉及该话题的条文。指向条文编号即可阅读。`,
+              "แตะเลขมาตราเพื่อเปิดตัวบท",
+              "Open the section number to read the law.",
+              "点按条文编号阅读原文。",
           )}
           </p>
         </div>
       </div>
-      <ActionPanel kicker={tr(lang, "ค้นหา", "Find", "查找")}>
+      <div className="topic-lookup">
         <label className="lookup-label" htmlFor="topic-filter">
           {tr(lang, "ค้นเรื่อง", "Find a topic", "查找话题")}
         </label>
@@ -43,7 +42,7 @@ export function Topics() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <p className="micro action-panel-reason">
+        <p className="micro" role="status">
           {q
             ? tr(
                 lang,
@@ -53,12 +52,12 @@ export function Topics() {
               )
             : tr(
                 lang,
-                `ทั้ง ${topics.length} เรื่อง — แตะเลขมาตราเพื่ออ่านตัวบท`,
-                `All ${topics.length} topics. Point at a section number to read it.`,
-                `全部 ${topics.length} 个话题。指向条文编号即可阅读。`,
+                `ทั้งหมด ${topics.length} เรื่อง`,
+                `All ${topics.length} topics`,
+                `全部 ${topics.length} 个话题`,
               )}
         </p>
-      </ActionPanel>
+      </div>
       <ul className="topic-list">
         {list.map((t) => (
           <li key={t.id}>

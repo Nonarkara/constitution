@@ -25,9 +25,6 @@ export function Research() {
           part of it a careful reader wants first: the table that says which
           method is backed by research and which is our own guess. */}
       <div className="action-panel">
-        <span className="mono action-panel-kicker">
-          {tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
-        </span>
         <a className="primary action-panel-cta" href="#evidence">
           <span>{tr(lang, "ดูตารางหลักฐาน", "See the evidence table", "看证据表")}</span>
           <span aria-hidden="true">↓</span>

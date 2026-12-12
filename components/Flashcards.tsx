@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useStudy } from "./Provider";
@@ -28,12 +28,13 @@ export function Flashcards() {
   const querySec = Number(searchParams.get("sec"));
 
   const [deckType, setDeckType] = useState<"all" | "annotated" | "weak">(() => {
-    if (querySec && annotations[querySec]) return "annotated";
+    if (searchParams.get("deck") === "annotated" || (querySec && annotations[querySec])) return "annotated";
     return "all";
   });
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [revealedId, setRevealedId] = useState<string | null>(null);
+  const promptRef = useRef<HTMLHeadingElement>(null);
   const [masteredCards, setMasteredCards] = useState<Set<string>>(new Set());
   const [needReviewCards, setNeedReviewCards] = useState<Set<string>>(new Set());
 
@@ -121,30 +122,26 @@ export function Flashcards() {
   // "Practise s.N" links here with ?sec=N: show that section's cards, with a way back to all.
   const [focus, setFocus] = useState(() => (Number.isInteger(querySec) && querySec >= 1 && querySec <= 279 ? querySec : 0));
   const focused = focus ? fullDeck.filter((card) => card.sections.includes(focus)) : [];
-  const deck = focused.length ? focused : fullDeck;
+  const deck = focus ? focused : fullDeck;
 
-  const currentCard = deck[currentIndex];
+  const cardIndex = deck.length ? currentIndex % deck.length : 0;
+  const currentCard = deck[cardIndex];
+  const revealed = currentCard !== undefined && revealedId === currentCard.id;
 
   const handleNext = () => {
-    setIsFlipped(false);
-    if (currentIndex < deck.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      setCurrentIndex(0);
-    }
+    setRevealedId(null);
+    setCurrentIndex((prev) => (prev + 1) % deck.length);
+    requestAnimationFrame(() => promptRef.current?.focus());
   };
 
   const handlePrev = () => {
-    setIsFlipped(false);
-    if (currentIndex > 0) {
-      setCurrentIndex((prev) => prev - 1);
-    } else {
-      setCurrentIndex(deck.length - 1);
-    }
+    setRevealedId(null);
+    setCurrentIndex((prev) => ((prev % deck.length) + deck.length - 1) % deck.length);
+    requestAnimationFrame(() => promptRef.current?.focus());
   };
 
   const markMastered = () => {
-    if (!currentCard) return;
+    if (!currentCard || !revealed) return;
     setMasteredCards((prev) => new Set(prev).add(currentCard.id));
     setNeedReviewCards((prev) => {
       const next = new Set(prev);
@@ -155,7 +152,7 @@ export function Flashcards() {
   };
 
   const markNeedReview = () => {
-    if (!currentCard) return;
+    if (!currentCard || !revealed) return;
     setNeedReviewCards((prev) => new Set(prev).add(currentCard.id));
     setMasteredCards((prev) => {
       const next = new Set(prev);
@@ -166,108 +163,43 @@ export function Flashcards() {
   };
 
   const cardChapter = chapters.find((c) => c.number === currentCard?.chapter);
+  const cardNumber = cardIndex + 1;
 
   return (
     <div className="flashcards-page">
 
-      <header className="intro">
-        <div className="intro-copy">
-          <StudyArt scene="flashcards" />
-          <div className="intro-text">
-            <h1>
-              {tr(
-                lang,
-                "นึกก่อน\nแล้วค่อยพลิก",
-                "Recall first,\nthen flip.",
-                "先回想，\n再翻面。",
-              )}
-            </h1>
-            <p>
-              {tr(
-                lang,
-                "ลองนึกหลักของมาตราให้ได้ก่อนพลิกดูคำตอบ สำรับหนึ่งมาจากหมวดที่คุณยังพลาด อีกสำรับมาจากโน้ตที่คุณจดเอง",
-                "Try to recall the rule before you turn the card. One deck comes from chapters you still miss; another from the notes you wrote.",
-                "翻面前先试着回想条文要点。一组来自你仍常出错的章节，另一组来自你自己写的笔记。",
-              )}
-            </p>
-          </div>
+      <header className="study-opening">
+        <StudyArt scene="flashcards" />
+        <div className="study-opening-copy">
+          <h1>{tr(lang, "การ์ดช่วยจำ", "Flashcards", "记忆卡")}</h1>
+          <p>{tr(lang, "ลองนึกคำตอบก่อนเปิดการ์ด", "Try to recall the answer before you reveal it.", "先想一想，再揭晓答案。")}</p>
         </div>
       </header>
 
-      {/* Adaptive Recommendation Pill */}
-      <section className="adaptive-profile-card">
-        <div className="adaptive-head">
-          <span className="mono font-bold">
-            {tr(lang, "ระบบแนะนำเฉพาะคุณ", "For you", "为你推荐")}
-          </span>
-        </div>
-        <p className="adaptive-text">{profile.recommendation[lang]}</p>
-      </section>
-
-      {focused.length > 0 && (
-        <p className="notice" role="status">
-          {tr(lang, `การ์ดของมาตรา ${focus} · ${focused.length} ใบ`, `Cards for section ${focus} · ${focused.length}`, `第${focus}条的卡片 · ${focused.length}张`)}{" "}
-          <button className="text-button" onClick={() => { setFocus(0); setCurrentIndex(0); setIsFlipped(false); }}>
-            {tr(lang, "ดูการ์ดทั้งหมด", "Show all cards", "显示全部卡片")}
+      {focus > 0 && (
+        <p className="flashcard-focus">
+          {tr(lang, `มาตรา ${focus} · ${focused.length} ใบ`, `Section ${focus} · ${focused.length} cards`, `第${focus}条 · ${focused.length}张`)}{" "}
+          <button className="text-button" onClick={() => { setFocus(0); setCurrentIndex(0); setRevealedId(null); }}>
+            {tr(lang, "เลิกกรองตามมาตรา", "Clear section filter", "取消条文筛选")}
           </button>
         </p>
       )}
 
-      {/* Deck Selector Tabs */}
-      <nav
-        className="flow-tabs flashcard-deck-tabs"
-        aria-label={tr(lang, "เลือกสำรับ", "Choose a deck", "选择卡组")}
-      >
-        <button
-          aria-pressed={deckType === "all"}
-          onClick={() => {
-            setDeckType("all");
-            setCurrentIndex(0);
-            setIsFlipped(false);
-          }}
-        >
-          <span className="mono">{questions.length}</span>
-          {tr(lang, "ข้อฝึกทั้งหมด", "All practice questions", "全部练习题")}
-        </button>
-
-        <button
-          aria-pressed={deckType === "annotated"}
-          onClick={() => {
-            setDeckType("annotated");
-            setCurrentIndex(0);
-            setIsFlipped(false);
-          }}
-        >
-          <span className="mono">{profile.annotatedSectionsCount}</span>
-          {tr(lang, "บันทึกและไฮไลต์ของฉัน", "My Annotated Deck", "我的笔记与高亮卡")}
-        </button>
-
-        <button
-          aria-pressed={deckType === "weak"}
-          onClick={() => {
-            setDeckType("weak");
-            setCurrentIndex(0);
-            setIsFlipped(false);
-          }}
-        >
-          <span className="mono">{profile.weakestChapters.length}</span>
-          {tr(lang, "หมวดที่ต้องเสริมจุดอ่อน", "Weak Chapters Deck", "攻克薄弱章节卡")}
-        </button>
-      </nav>
-
       {/* The Flashcard Arena */}
-      {deck.length === 0 ? (
+      {!currentCard ? (
         <div className="empty-deck-notice">
-          <h3>
+          <h2>
             {tr(
               lang,
               "ยังไม่มีการ์ดในสำรับนี้",
               "No cards in this deck yet",
               "当前卡包暂无卡片",
             )}
-          </h3>
+          </h2>
           <p className="micro">
-            {deckType === "annotated"
+            {focus
+              ? tr(lang, "สำรับนี้ไม่มีการ์ดของมาตราที่เลือก", "This deck has no cards for the selected section.", "此卡组没有所选条文的卡片。")
+              : deckType === "annotated"
               ? tr(
                   lang,
                   "เปิดหน้า 'สมุดคู่หน้า 279 มาตรา' เพื่อเริ่มไฮไลต์หรือจดบันทึกย่อ แล้วการ์ดของคุณจะปรากฏที่นี่ทันที",
@@ -281,9 +213,20 @@ export function Flashcards() {
                   "没有反复出错的章节。试试全部卡组。",
                 )}
           </p>
-          <Link href="/notebook/" className="primary inline-block">
-            {tr(lang, "ไปเปิดสมุดคู่หน้าเพื่อจดโน้ต", "Open Notebook Spread", "前往双页开本")} →
-          </Link>
+          {deckType === "annotated" ? (
+            <Link href="/notebook/" className="primary inline-block">
+              {tr(lang, "เปิดสมุดสองหน้า", "Open the notebook spread", "打开双页笔记")} →
+            </Link>
+          ) : (
+            <button className="primary" onClick={() => {
+              setFocus(0);
+              setDeckType("all");
+              setCurrentIndex(0);
+              setRevealedId(null);
+            }}>
+              {tr(lang, "เปิดการ์ดทั้งหมด", "Open all cards", "查看全部卡片")}
+            </button>
+          )}
         </div>
       ) : (
         <section className="flashcard-arena">
@@ -291,155 +234,79 @@ export function Flashcards() {
             <span className="mono">
               {tr(
                 lang,
-                `ใบที่ ${currentIndex + 1} / ${deck.length}`,
-                `Card ${currentIndex + 1} / ${deck.length}`,
-                `第 ${currentIndex + 1} / ${deck.length} 张`,
+                `ใบที่ ${cardNumber} / ${deck.length}`,
+                `Card ${cardNumber} / ${deck.length}`,
+                `第 ${cardNumber} / ${deck.length} 张`,
               )}
             </span>
             <span>
-              {masteredCards.size} {tr(lang, "จำได้แล้ว", "Mastered", "已掌握")} ·{" "}
+              {masteredCards.size} {tr(lang, "จำได้รอบนี้", "Recalled this round", "本轮记得")} ·{" "}
               {needReviewCards.size} {tr(lang, "ต้องทวนซ้ำ", "Needs Review", "需复习")}
             </span>
           </div>
 
           <progress
-            value={currentIndex + 1}
+            value={cardNumber}
             max={deck.length}
             className="flashcard-progress"
             aria-label={tr(lang, "ความคืบหน้าการ์ด", "Card progress", "闪卡进度")}
           />
 
-          {/* THE FLIPPABLE CARD */}
-          <div
-            className={`flashcard-3d ${isFlipped ? "flipped" : ""}`}
-            onClick={() => setIsFlipped((prev) => !prev)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setIsFlipped((prev) => !prev);
-              }
-            }}
-            aria-label={tr(
-              lang,
-              "การ์ดความจำ กดเว้นวรรคหรือ Enter เพื่อพลิก",
-              "Flashcard. Press space or enter to flip.",
-              "记忆闪卡。按空格或回车翻转。",
-            )}
-          >
-            <div className="flashcard-inner">
-              {/* CARD FRONT */}
-              <div className="flashcard-face card-front" aria-hidden={isFlipped}>
-                <div className="card-top-row">
-                  <span className="mono card-ch-tag">
-                    {cardChapter?.number === 17
-                      ? "TRANSITORY"
-                      : `CH ${cardChapter?.number}`}
-                  </span>
-                  <div className="card-sec-tags">
-                    {currentCard.sections.map((n) => (
-                      <span className="mono sec-pill" key={n}>
-                        {sectionLabel(lang, n)}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="card-body-prompt">
-                  <h2>{currentCard.front[lang]}</h2>
-                </div>
-
-                <div className="card-tap-hint micro mono">
-                  ↻ {tr(lang, "แตะเพื่อดูเฉลยและตัวบท", "Tap to flip & reveal law", "点击翻转查看条文与解析")}
-                </div>
-              </div>
-
-              {/* CARD BACK */}
-              {/* backface-visibility only hides pixels, not the accessibility
-                  tree, so without this a screen reader reads the answer before
-                  the card is ever flipped — which is the one thing this page
-                  exists to prevent ("นึกก่อน แล้วค่อยพลิก"). */}
-              <div className="flashcard-face card-back" aria-hidden={!isFlipped}>
-                <div className="card-top-row">
-                  <span className="mono card-ch-tag font-bold">
-                    REVEALED · {cardChapter?.title[lang]}
-                  </span>
-                  <span className="mono micro">
-                    {currentCard.sections.map((n) => sectionLabel(lang, n)).join(" · ")}
-                  </span>
-                </div>
-
-                <div className="card-back-scroll">
-                  {/* Verbatim Law */}
-                  <div className="back-law-excerpt">
-                    <span className="mono micro text-accent">
-                      {tr(lang, "ตัวบท", "The text", "原文")}
-                    </span>
-                    <p lang="th" className="law-text-compact">
-                      {currentCard.backLaw.th}
-                    </p>
-                  </div>
-
-                  {/* Formula / Explanation */}
-                  {currentCard.formula && (
-                    <div className="back-formula-box micro">
-                      <span className="mono font-bold">
-                        {tr(lang, "เหตุผล", "Why", "为什么")}
-                      </span>
-                      <p>{currentCard.formula[lang]}</p>
-                    </div>
-                  )}
-
-                  {/* User Personal Margin Note */}
-                  {currentCard.sections.some((s) => annotations[s]?.note) && (
-                    <div className="user-note-callout micro">
-                      <span className="mono font-bold text-accent">
-                        {tr(lang, "บันทึกช่วยจำของคุณ", "Your note", "你的笔记")}
-                      </span>
-                      <p>
-                        {currentCard.sections
-                          .map((s) => annotations[s]?.note)
-                          .filter(Boolean)
-                          .join("\n")}
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Direct Link to Open in Notebook Spread */}
-                  <div className="card-links-row micro">
-                    <Link
-                      href={`/notebook/?jump=${currentCard.sections[0]}`}
-                      className="link-underlined"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      {tr(lang, "เปิดในสมุดคู่หน้า →", "Open in Notebook Spread →", "在双页开本中阅读 →")}
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="card-tap-hint micro mono">
-                  ↻ {tr(lang, "แตะเพื่อกลับหน้าคำถาม", "Tap to flip back", "点击翻回正面")}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* User Self-Rating Controls */}
-          <div className="flashcard-rating-actions">
-            <button className="rating-btn btn-wrong" onClick={markNeedReview}>
-              {tr(lang, "ยังจำไม่ได้", "Need review", "还需强化")}
-            </button>
+          <article className="flashcard-question">
+            <h2 ref={promptRef} tabIndex={-1}>{currentCard.front[lang]}</h2>
             <button
-              className="rating-btn btn-flip"
-              onClick={() => setIsFlipped((prev) => !prev)}
+              type="button"
+              className={revealed ? "text-button" : "primary"}
+              aria-expanded={revealed}
+              aria-controls="flashcard-answer"
+              onClick={() => setRevealedId(revealed ? null : currentCard.id)}
             >
-              ↻ {isFlipped ? tr(lang, "คำถาม", "Prompt", "正面") : tr(lang, "เฉลย", "Answer", "背面")}
+              {revealed
+                ? tr(lang, "ซ่อนคำตอบ", "Hide answer", "隐藏答案")
+                : tr(lang, "ดูคำตอบ", "Reveal answer", "查看答案")}
             </button>
-            <button className="rating-btn btn-right primary" onClick={markMastered}>
-              {tr(lang, "จำได้แม่นยำ", "Mastered", "已掌握")}
-            </button>
-          </div>
+            <div id="flashcard-answer" hidden={!revealed}>
+              {revealed && (
+                <>
+                  <div className="flashcard-solution">
+                    {currentCard.formula && <p>{currentCard.formula[lang]}</p>}
+                    {cardChapter && <p className="micro">{cardChapter.title[lang]}</p>}
+                    <ul className="flashcard-citations">
+                      {currentCard.sections.map((n) => (
+                        <li key={n}>
+                          <Link href={`/section/?n=${n}`}>{sectionLabel(lang, n)} →</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flashcard-rating-actions" role="group" aria-label={tr(lang, "เมื่อกี้นึกออกไหม", "Did you recall it?", "刚才想起来了吗？")}>
+                    <button onClick={markNeedReview}>
+                      {tr(lang, "ยังนึกไม่ออก", "Still unsure", "还没想起来")}
+                    </button>
+                    <button onClick={markMastered}>
+                      {tr(lang, "นึกออก", "I recalled it", "我想起来了")}
+                    </button>
+                  </div>
+                  <details className="flashcard-law">
+                    <summary>{tr(lang, "อ่านตัวบทและบันทึก", "Read the law and notes", "阅读条文和笔记")}</summary>
+                    <p lang="th" className="law-text">{currentCard.backLaw.th}</p>
+                    {lang !== "th" && (
+                      <p lang={lang} className="law-text">{currentCard.backLaw[lang]}</p>
+                    )}
+                    {currentCard.sections.some((n) => annotations[n]?.note) && (
+                      <div className="user-note-callout micro">
+                        <strong>{tr(lang, "บันทึกของคุณ", "Your notes", "你的笔记")}</strong>
+                        <p>{currentCard.sections.map((n) => annotations[n]?.note).filter(Boolean).join("\n")}</p>
+                      </div>
+                    )}
+                    <Link href={`/notebook/?jump=${currentCard.sections[0]}`}>
+                      {tr(lang, "เปิดสมุดสองหน้า", "Open the notebook spread", "打开双页笔记")} →
+                    </Link>
+                  </details>
+                </>
+              )}
+            </div>
+          </article>
 
           {/* Stepper Arrows */}
           <div className="flashcard-step-nav">
@@ -452,6 +319,52 @@ export function Flashcards() {
           </div>
         </section>
       )}
+      <details className="flashcard-decks" open={!currentCard ? true : undefined}>
+        <summary>{tr(lang, "เลือกสำรับการ์ด", "Choose a deck", "选择卡组")}</summary>
+
+      <nav
+        className="flow-tabs flashcard-deck-tabs"
+        aria-label={tr(lang, "เลือกสำรับ", "Choose a deck", "选择卡组")}
+      >
+        <button
+          aria-pressed={deckType === "all"}
+          onClick={() => {
+            setDeckType("all");
+            setCurrentIndex(0);
+            setRevealedId(null);
+          }}
+        >
+          <span className="mono">{questions.length}</span>
+          {tr(lang, "ข้อฝึกทั้งหมด", "All practice questions", "全部练习题")}
+        </button>
+
+        <button
+          aria-pressed={deckType === "annotated"}
+          onClick={() => {
+            setDeckType("annotated");
+            setCurrentIndex(0);
+            setRevealedId(null);
+          }}
+        >
+          <span className="mono">{profile.annotatedSectionsCount}</span>
+          {tr(lang, "บันทึกและไฮไลต์ของฉัน", "My Annotated Deck", "我的笔记与高亮卡")}
+        </button>
+
+        <button
+          aria-pressed={deckType === "weak"}
+          onClick={() => {
+            setDeckType("weak");
+            setCurrentIndex(0);
+            setRevealedId(null);
+          }}
+        >
+          <span className="mono">{profile.weakestChapters.length}</span>
+          {tr(lang, "หมวดที่ต้องเสริมจุดอ่อน", "Weak Chapters Deck", "攻克薄弱章节卡")}
+        </button>
+      </nav>
+
+        <p className="adaptive-text">{profile.recommendation[lang]}</p>
+      </details>
     </div>
   );
 }

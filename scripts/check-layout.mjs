@@ -38,6 +38,7 @@
  */
 import { createServer } from "node:http";
 import { builtRoutes } from "./built-routes.mjs";
+import { waitForHierarchy } from "./hierarchy-ready.mjs";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";
@@ -53,7 +54,7 @@ const OUT = path.join(ROOT, "out");
 // acceptable, so the composition broke in the gap between them without anyone
 // noticing. Round breakpoints are not where a layout breaks.
 const WIDTHS = [
-  { w: 390, h: 900, label: "phone" },
+  { w: 390, h: 844, label: "phone" },
   { w: 721, h: 900, label: "rail-start" },
   { w: 860, h: 900, label: "mid-rail" },
   { w: 1024, h: 1000, label: "tablet" },
@@ -152,22 +153,16 @@ function measureOne(route, w, h, cb) {
   var setSrc = function () {
     f.style.width = w + 'px'; f.style.height = h + 'px';
     f.onload = function () {
-      if (token !== TOKEN) return;
-      var tries = 0;
-      (function wait() {
-        if (token !== TOKEN) return;
-        var d;
-        try { d = f.contentDocument; } catch (e) { return finish({ route: route, w: w, error: 'cross-origin' }); }
-        if (tries++ > 80) return finish(measure(route, w, d));
-        if (d && d.readyState === 'complete' && d.querySelector('body') &&
-          (route !== '/section/?n=256' || d.querySelector('.legal-reader .law-text'))) {
-          return setTimeout(function () {
-            if (token !== TOKEN) return;
-            finish(measure(route, w, d));
-          }, 200);
-        }
-        setTimeout(wait, 60);
-      })();
+      (${waitForHierarchy.toString()})(
+        function () {
+          var d = f.contentDocument;
+          if (route === '/section/?n=256' && !d?.querySelector('.legal-reader .law-text')) return null;
+          return d;
+        },
+        function (d) { finish(measure(route, w, d)); },
+        function (error) { finish({ route: route, w: w, error: error }); },
+        function () { return token === TOKEN; }
+      );
     };
     f.src = route;
   };
@@ -197,14 +192,46 @@ function measure(route, w, d) {
     var mainAction = recall && recall.querySelector('.palace-reveal.primary');
     var question = recall && recall.querySelector('.palace-prompt');
     var answer = recall && recall.querySelector('#palace-answer');
+    var cue = recall && recall.querySelector('.palace-story');
+    var picture = recall && recall.querySelector('.palace-picture');
+    var visibleActions = Array.from(d.querySelectorAll('main .primary')).filter(function (action) {
+      return action.getClientRects().length > 0;
+    });
     if (!mainAction || !question || !answer || answer.getClientRects().length) {
       rec.openingError = 'memory room reveals the rule before the learner asks for it';
+    } else if (visibleActions.length !== 1 || d.querySelector('main .crumbs, main .page-back')) {
+      rec.openingError = 'memory room has a competing action or duplicate wayfinding';
     } else {
       var revealBounds = mainAction.getBoundingClientRect();
-      var gap = revealBounds.top - question.getBoundingClientRect().bottom;
+      var questionBounds = question.getBoundingClientRect();
+      var gap = revealBounds.top - questionBounds.bottom;
       if (gap < 0 || gap > 12 || revealBounds.bottom > win.innerHeight) {
         rec.openingError = 'memory question and reveal action are separated';
+      } else if (w === 390 && (!picture || !cue || picture.getBoundingClientRect().width < 180 ||
+        questionBounds.width < recall.getBoundingClientRect().width - 1 ||
+        cue.getBoundingClientRect().top < picture.getBoundingClientRect().bottom ||
+        questionBounds.top < cue.getBoundingClientRect().bottom)) {
+        rec.openingError = 'memory puzzle and question lose their reading width or order';
       }
+    }
+  }
+  if (w === 390 && route === '/flashcards/') {
+    var front = d.querySelector('.flashcard-question');
+    var flip = front && front.querySelector('[aria-controls="flashcard-answer"]');
+    var back = front && front.querySelector('#flashcard-answer');
+    if (!flip || !back || back.childElementCount || !back.hidden ||
+      !flip.classList.contains('primary') || flip.getBoundingClientRect().bottom > win.innerHeight) {
+      rec.openingError = 'flashcard starts with a buried reveal or an exposed answer';
+    }
+  }
+  if (w === 390 && route === '/amend/') {
+    var scenario = d.querySelector('.journey-chapter h2');
+    var detour = d.querySelector('main a[href="/civic/"]');
+    var scenarioTop = scenario && scenario.getBoundingClientRect().top;
+    if (!scenario || scenarioTop > 390) {
+      rec.openingError = 'amendment scenario starts too low (' + Math.round(scenarioTop) + 'px)';
+    } else if (detour && detour.getBoundingClientRect().top < scenarioTop) {
+      rec.openingError = 'amendment opening puts a detour before the scenario';
     }
   }
   if (route === '/section/?n=256') {

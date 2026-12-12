@@ -16,9 +16,7 @@ function GuideEntry({ slug }: { slug: string }) {
   const path = guidePaths[slug];
   if (!path) return null;
   return <section className="source-card guide-entry" aria-label={tr(lang,"เริ่มจากใจความนี้","Start with this idea","从这个概念开始")}>
-    <h2>{tr(lang,"หนึ่งเรื่องก่อน","One idea first","先懂一个概念")}</h2>
     <p>{path.idea[lang]}</p>
-    <p className="micro">{tr(lang,"ลองตอบก่อนเปิดเหตุผล แล้วตรวจตัวบท","Try answering before opening the reasoning, then check the rule.","先回答，再展开理由，最后核对条文。")}</p>
     <details><summary className="primary guide-first-check">{path.question[lang]}</summary><p>{path.answer[lang]}</p></details>
     {path.steps.map((step, i) => <details key={i}>
       <summary>{step.question[lang]}</summary>
@@ -167,13 +165,14 @@ export function BibleChapterView({ chapter }: { chapter: BibleChapter; prev: Lin
       <div className="intro-copy">
         <StudyArt scene="bible" />
         <div className="intro-text">
-          <h1>{lang === "zh" ? guidePaths[chapter.slug]?.title.zh ?? text(chapter.title, lang) : text(chapter.title, lang)}</h1>
+          <h1 lang={lang === "zh" && !guidePaths[chapter.slug] ? "en" : lang}>{guidePaths[chapter.slug]?.title[lang] ?? text(chapter.title, lang)}</h1>
         </div>
       </div>
       <GuideEntry slug={chapter.slug} />
       {lang === "zh" && <p className="micro">上方三题为中文短课，条文与练习也提供中文。下方完整长篇指南目前只有泰文与英文，不是完整中文译本。</p>}
       <details className="guide-depth" open={lang !== "zh"} key={lang}>
       <summary>{tr(lang,"อ่านคู่มือเต็มและกรณีศึกษา","Read the full guide and case studies","阅读完整英文指南与案例")}</summary>
+      <h2 className="bible-full-title" lang={l}>{text(chapter.title, lang)}</h2>
       <p className="bible-lede" lang={l}>
         <LawText text={text(chapter.lede, lang)} lang={l} />
       </p>

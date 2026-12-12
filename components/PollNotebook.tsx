@@ -49,9 +49,9 @@ export function PollNotebook() {
   };
   return (
     <section>
-      <div className="intro-copy">
+      <div className="study-opening">
         <StudyArt scene="polls" />
-        <div className="intro-text">
+        <div className="study-opening-copy">
           <h1>
             {tr(
               lang,
@@ -70,22 +70,8 @@ export function PollNotebook() {
           </p>
         </div>
       </div>
-      {/* One thing to do. The question, the choices, the reason box and the
-          counter all sat at the same weight, so the page had no main
-          function. The answer is the page, so the answer is the panel. */}
-      <ActionPanel kicker={tr(lang, "ตอบโพล", "Answer the poll", "回答问卷")}>
-        <button
-          className="primary action-panel-cta"
-          onClick={() => setAt(nextUnanswered())}
-        >
-          {tr(
-            lang,
-            "ไปคำถามที่ยังไม่ได้ตอบ",
-            "Go to the next unanswered question",
-            "前往下一个未回答的问题",
-          )}{" "}
-          →
-        </button>
+      <ActionPanel>
+        <p className="micro poll-position">{at + 1}/{polls.length} · {Object.keys(answers).length} {tr(lang, "ข้อที่จดไว้", "recorded", "题已记录")}</p>
         <h2>{p.question[lang]}</h2>
         <fieldset disabled={!ready} style={{ width: "100%" }}>
           {p.choices.map((c, i) => (
@@ -134,24 +120,21 @@ export function PollNotebook() {
                 )
               : ""}
         </p>
-        <p className="micro action-panel-reason">
-          {tr(
-            lang,
-            "คำตอบกับเหตุผลของคุณถูกเก็บไว้ในเครื่องนี้ ไม่มีคะแนนและไม่มีผลรวมของคนอื่น",
-            "Your answer and your reason are kept on this device — no score, and no tally from anyone else.",
-            "你的答案与理由保存在本设备——不计分，也没有他人的统计。",
+        <div className="reader-navigation">
+          <button disabled={at === 0} onClick={() => setAt(at - 1)}>
+            ← {tr(lang, "ก่อนหน้า", "Previous", "上一题")}
+          </button>
+          {Object.keys(answers).length === polls.length ? (
+            <span className="micro">{tr(lang, "ตอบครบแล้ว", "All questions answered", "已全部作答")}</span>
+          ) : (
+            <button disabled={!ready} onClick={() => setAt(nextUnanswered())}>
+              {own
+                ? tr(lang, "ข้อที่ยังไม่ได้ตอบ", "Next unanswered", "下一道未答题")
+                : tr(lang, "ข้ามข้อนี้", "Skip this question", "跳过此题")} →
+            </button>
           )}
-        </p>
+        </div>
       </ActionPanel>
-      <p>
-        {at + 1}/10 · {Object.keys(answers).length}{" "}
-        {tr(lang, "ข้อที่จดไว้", "recorded", "题已记录")}
-      </p>
-      <div className="reader-navigation">
-        <button disabled={at === 0} onClick={() => setAt(at - 1)}>
-          ← {tr(lang, "ก่อนหน้า", "Previous", "上一题")}
-        </button>
-      </div>
       <p className="micro">
         {tr(
           lang,

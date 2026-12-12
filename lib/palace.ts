@@ -13,9 +13,9 @@ export const palace = [
       "一个不可分割的王国",
     ),
     joke: t(
-      "เป็ดดึงจิ๊กซอว์จนเหนื่อย แต่ชิ้นเดียวก็ยังเป็นชิ้นเดียว",
-      "The duck keeps tugging at the puzzle. One piece is still one piece.",
-      "鸭子拼命拉拼图，可一整块仍是一整块。",
+      "เป็ดดึงจิ๊กซอว์ชิ้นเดียวสุดแรง",
+      "The duck tugs at a single puzzle piece.",
+      "鸭子使劲拉着一整块拼图。",
     ),
     check: t(
       "เสียงส่วนใหญ่ทำให้แบ่งรัฐได้เองไหม?",
@@ -40,9 +40,9 @@ export const palace = [
       "大伞护着书，小鸟的伞只遮得住嘴。记住宪法保护，别把伞当成真实权力。",
     ),
     check: t(
-      "ภาพช่วยจำต่างจากตัวบทอย่างไร?",
-      "How does a memory picture differ from the legal text?",
-      "记忆图像与法律条文有何区别？",
+      "ร่มในภาพช่วยให้นึกถึงถ้อยคำใดเกี่ยวกับพระมหากษัตริย์ในมาตรา 6?",
+      "What words about the King in section 6 does the umbrella help you recall?",
+      "画中的伞让你想起第6条对国王地位的什么表述？",
     ),
   },
   {
@@ -167,9 +167,9 @@ export const palace = [
       "一名总理及不超过35名其他部长",
     ),
     joke: t(
-      "แมวโผล่จากกาน้ำชา แต่ไม่ได้ตำแหน่งรัฐมนตรีเพิ่ม กาหนึ่งใบและถ้วยไม่เกิน 35 ใบ",
-      "A cat pops out of the kettle. It does not create an extra ministerial seat. One kettle, at most 35 cups.",
-      "猫从茶壶钻出来，也不会增加部长名额。一把壶，最多35只杯。",
+      "แมวโผล่จากกาน้ำชา แล้วขอที่นั่งเพิ่มอีกหนึ่งที่",
+      "A cat pops out of the kettle and asks for a seat of its own.",
+      "猫从茶壶钻出来，还想给自己添个座位。",
     ),
     check: t(
       "35 รวมตัวนายกรัฐมนตรีแล้วหรือยัง?",
@@ -194,9 +194,9 @@ export const palace = [
       "钱包遇到磁铁，公共办公桌却不该向私人利益倾斜。",
     ),
     check: t(
-      "ใครได้ประโยชน์ส่วนตัวจากการตัดสินใจนี้?",
-      "Who gains privately from this decision?",
-      "这个决定让谁获得私人利益？",
+      "เมื่อสงสัยว่าผลประโยชน์ขัดกัน มาตรา 184 ให้ตรวจเรื่องอะไรบ้าง?",
+      "When you suspect a conflict of interest, what should you check in section 184?",
+      "怀疑有利益冲突时，应核对第184条中的哪些内容？",
     ),
   },
   {

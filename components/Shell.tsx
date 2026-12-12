@@ -1,14 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { createContext, Suspense, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, Suspense, useCallback, useContext, useEffect, useState } from "react";
 import { useStudy } from "./Provider";
 import { labels, tr, type Lang } from "@/lib/i18n";
 import { SWATCH, THEMES, THEME_NAME } from "@/lib/theme";
 import { useTheme } from "@/lib/use-theme";
-import { questionIndex } from "@/lib/outline";
-import { dueQuestions } from "@/lib/learning";
-import { knowSummary, sectionSignals } from "@/lib/knowledge";
 import { DOORS, backFor, crumbsFor, doorFor, nextFor } from "@/lib/nav";
 
 const PageFocus = createContext<((delta: 1 | -1) => void) | null>(null);
@@ -35,34 +32,17 @@ function useNavContext() {
 function PageChrome({ focused }: { focused: boolean }) {
   const { lang } = useStudy();
   const { path, section, check, drill } = useNavContext();
-  if (focused || path === "/memory/" || (path === "/section/" && section && Number.isInteger(section) && section >= 1 && section <= 279)) return null;
   const crumbs = crumbsFor(path, { section, check, drill });
-  const back = backFor(path, { section, check, drill });
+  // The brand and section tabs already lead to top-level parents. A
+  // contextual return is useful only where they cannot take you back.
+  const back = drill ? backFor(path, { section, check, drill }) : crumbs.length > 2
+    ? backFor(path, { section, check, drill })
+    : null;
+  if (focused || !back || path === "/section/") return null;
   return (
-    <>
-      {/* One row of wayfinding: a path when there is one, otherwise a way back. A single crumb
-          would only repeat the highlighted door above it. */}
-      {crumbs.length > 1 && (
-        <nav className="crumbs" aria-label={tr(lang, "ตำแหน่งในสมุด", "Where you are", "你在这里")}>
-          <ol>
-            {crumbs.map((crumb, index) => (
-              <li key={`${crumb.href}-${index}`}>
-                {index === crumbs.length - 1 ? (
-                  <span>{crumb.label[lang]}</span>
-                ) : (
-                  <Link href={crumb.href}>{crumb.label[lang]}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )}
-      {back && crumbs.length < 2 && !DOORS.some((item) => item.href === path) && (
-        <p className="page-back">
-          <Link href={back.href}>{back.label[lang]}</Link>
-        </p>
-      )}
-    </>
+    <p className="page-back">
+      <Link href={back.href}>{back.label[lang]}</Link>
+    </p>
   );
 }
 
@@ -71,7 +51,7 @@ function PageNext() {
   const { path, section, check, drill } = useNavContext();
   const next = nextFor(path, { section, check, drill });
   // These routes already present the next action within the task.
-  if (!next || path === "/library/" || path === "/practice/" || path === "/case-practice/" || (path === "/section/" && section)) return null;
+  if (!next || path === "/memory/" || path === "/library/" || path === "/practice/" || path === "/case-practice/" || (path === "/section/" && section)) return null;
   return (
     <p className="page-next">
       <Link href={next.href}>{next.label[lang]}</Link>
@@ -80,23 +60,13 @@ function PageNext() {
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { lang, setLang, progress, storageError, ready, online, marks, annotations, read, large, setLarge } = useStudy();
+  const { lang, setLang, storageError, ready, online, large, setLarge } = useStudy();
   const [focusHolders, setFocusHolders] = useState(0);
-  const shiftFocus = (delta: 1 | -1) => setFocusHolders((count) => count + delta);
+  const shiftFocus = useCallback((delta: 1 | -1) => setFocusHolders((count) => count + delta), []);
   const focused = focusHolders > 0;
   const path = usePathname() || "/";
   const door = doorFor(path);
   const theme = useTheme();
-  // What she knows, not points: counted from her own reading, marks and answers.
-  const known = useMemo(() => {
-    const now = Date.now();
-    return {
-      ...knowSummary(sectionSignals({ progress, marks, annotations, read, questions: questionIndex, now })),
-      due: dueQuestions(questionIndex, progress, now).length,
-    };
-  }, [progress, marks, annotations, read]);
-  // Show the notebook link once there is progress or a note to revisit.
-  const showProgress = known.met > 0 || known.due > 0 || Object.keys(annotations).length > 0;
   return (
     <PageFocus.Provider value={shiftFocus}>
       <a className="skip" href="#content">
@@ -183,7 +153,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </header>
       <div className="app-grid">
         <aside className="sidebar">
-          <nav className={ready && showProgress && path !== "/" ? "has-progress" : undefined} aria-label={tr(lang, "เมนูหลัก", "Main navigation", "主导航")}>
+          <nav aria-label={tr(lang, "เมนูหลัก", "Main navigation", "主导航")}>
             {DOORS.map((item) => (
               <Link
                 aria-current={door === item.id ? "page" : undefined}
@@ -194,7 +164,9 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 {item.label[lang]}
               </Link>
             ))}
-            {ready && showProgress && path !== "/" && <Link className="nav-progress" href="/notes/" aria-label={`${labels.notes[lang]} · ${known.met}/279 ${tr(lang, "มาตรา", "sections", "条")}`}><b>{known.met}/279</b><span>{tr(lang, "มาตรา", "sections", "条")}</span></Link>}
+            <Link href="/notes/" aria-current={path === "/notes/" ? "page" : undefined} className={path === "/notes/" ? "nav-active" : undefined}>
+              {tr(lang, "บันทึก", "Notes", "笔记")}
+            </Link>
           </nav>
           <div className="sidebar-note">
             <Link href="/tikki/" style={{ textDecoration: "none", color: "inherit", display: "block" }}>

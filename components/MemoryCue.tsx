@@ -16,10 +16,12 @@ export function PalacePicture({
   chapter,
   small = false,
   decorative = false,
+  eager = false,
 }: {
   chapter: number;
   small?: boolean;
   decorative?: boolean;
+  eager?: boolean;
 }) {
   const { lang } = useStudy();
   const p = palaceFor(chapter);
@@ -35,6 +37,8 @@ export function PalacePicture({
         alt={small || decorative ? "" : p.joke[lang]}
         width={2172}
         height={724}
+        loading={eager ? "eager" : undefined}
+        fetchPriority={eager ? "high" : undefined}
         style={{ width: `${217200 / sceneWidth}%`, left: `${-left * 100 / sceneWidth}%` }}
       />
     </span>

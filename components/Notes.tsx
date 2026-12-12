@@ -89,16 +89,16 @@ export function Notes() {
   const empty = !highlights.length && !bookmarks.length && !sectionNotes.length;
   return (
     <>
-      <div className="intro-copy">
+      <div className="study-opening notes-opening">
         <StudyArt scene="notes" />
-        <div className="intro-text">
+        <div className="study-opening-copy">
           <h1>{tr(lang, "ความคืบหน้า", "Your progress", "你的进度")}</h1>
           <p>
             {tr(
               lang,
-              `รู้จักแล้ว ${sum.met} จาก 279 มาตรา จดไว้ ${sum.marked} มาตรา มั่นใจ ${sum.known} มาตรา จุดสีเหลืองคือที่คุณไฮไลต์หรือฝึก เส้นเข้มคือสิ่งที่เชื่อมจุดของคุณ แตะจุดไหนก็ได้เพื่อขุดต่อ`,
-              `You have met ${sum.met} of 279 sections, marked ${sum.marked} and are confident in ${sum.known}. Amber dots are what you highlighted or practised; dark lines are what connects them. Tap any dot to dig further.`,
-              `你已接触 279 条中的 ${sum.met} 条，标记了 ${sum.marked} 条，掌握了 ${sum.known} 条。琥珀色的点是你标记或练习过的；深色线把它们连起来。点任意一个点继续深挖。`,
+              `รู้จักแล้ว ${sum.met} จาก 279 มาตรา จดไว้ ${sum.marked} มาตรา มั่นใจ ${sum.known} มาตรา`,
+              `You have met ${sum.met} of 279 sections, marked ${sum.marked} and are confident in ${sum.known}.`,
+              `你已接触 279 条中的 ${sum.met} 条，标记了 ${sum.marked} 条，掌握了 ${sum.known} 条。`,
           )}
           </p>
         </div>
@@ -114,13 +114,7 @@ export function Notes() {
             : tr(lang, "เริ่มอ่าน", "Start reading", "开始阅读")
         }
         reason={reason}
-        kicker={tr(lang, "เริ่มที่นี่", "Start here", "从这里开始")}
       />
-      <DotsMap signals={signals} mine={mine} next={next} selected={selected} onSelect={go} />
-      <div className="dots-body">
-        <div ref={dig}>{selected > 0 && <DigPanel n={selected} signals={signals} onGo={go} />}</div>
-        <Thread mine={mine} next={next} onGo={go} />
-      </div>
       <h2 className="notes-all">{tr(lang, "บันทึกทั้งหมดของคุณ", "Everything you wrote", "你写下的全部")}</h2>
       <p className="micro">
         {tr(
@@ -130,9 +124,7 @@ export function Notes() {
           `${marks.marks.length}处标记 · ${marks.bookmarks.length}条收藏 · 保存在本设备，可在“设备设置”中备份。`,
         )}
       </p>
-      <ReflectionSummary/>
-      <p><Link href="/civic/">{tr(lang, "กลับไปฝึกตรวจคำสัญญาในบ้านความจำ", "Return to the promise-checking memory house", "返回核查承诺的记忆屋")} →</Link></p>
-      <label className="micro" htmlFor="notes-chapter">
+      {!empty || chapter > 0 ? <div className="notes-filter-row"><label className="micro" htmlFor="notes-chapter">
         {tr(lang, "กรองตามหมวด", "Filter by chapter", "按章节筛选")}
       </label>
       <select
@@ -147,7 +139,7 @@ export function Notes() {
             {c.number === 17 ? "T" : c.number} · {c.title[lang]}
           </option>
         ))}
-      </select>
+      </select></div> : null}
 
       {empty && (
         <div className="note">
@@ -160,9 +152,6 @@ export function Notes() {
               "打开全文阅读，选中想记住的文字，然后点“标记”。",
             )}
           </p>
-          <Link className="button" href="/read/">
-            {tr(lang, "อ่านทั้งฉบับ", "Read the whole text", "阅读全文")} →
-          </Link>
         </div>
       )}
 
@@ -218,6 +207,20 @@ export function Notes() {
           ))}
         </section>
       )}
+      <ReflectionSummary />
+      <section className="notes-map-region" aria-labelledby="notes-map-title">
+        <h2 id="notes-map-title">{tr(lang, "แผนที่การเรียน", "Study map", "学习地图")}</h2>
+        <p className="micro">{tr(lang,
+          "แตะจุดเพื่อเปิดมาตรา จุดสีเหลืองคือมาตราที่คุณจดไว้หรือฝึกแล้ว",
+          "Pick a dot to explore a section. Amber marks sections you saved or practised.",
+          "点选圆点查看条文。琥珀色表示你收藏或练习过的条文。",
+        )}</p>
+      <DotsMap signals={signals} mine={mine} next={next} selected={selected} onSelect={go} />
+      <div className="dots-body">
+        <div ref={dig}>{selected > 0 && <DigPanel n={selected} signals={signals} onGo={go} />}</div>
+        <Thread mine={mine} next={next} onGo={go} />
+      </div>
+      </section>
     </>
   );
 }
