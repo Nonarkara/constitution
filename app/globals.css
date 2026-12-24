@@ -2320,15 +2320,14 @@ mark.hl.has-note {
 }
 .home-cover {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   align-items: center;
   background: var(--wash);
-  padding: 20px 24px;
+  padding: 8px 16px;
   gap: 24px;
 }
 .home-cover-art {
   display: block;
-  order: 2;
   width: min(100%, 360px);
   justify-self: center;
   align-self: center;
@@ -2339,16 +2338,17 @@ mark.hl.has-note {
   margin: 0;
 }
 .home-cover-content {
-  order: 1;
   width: fit-content;
   max-width: 100%;
   padding: 0;
 }
 .home-cover-content h1 {
-  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+  margin: 0 0 6px;
 }
 .home-cover-topic {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
+  color: var(--muted);
 }
 .hero-cta {
   display: inline-flex;
@@ -2358,43 +2358,19 @@ mark.hl.has-note {
   max-width: 100%;
   padding: 6px 12px;
   gap: 8px;
-  font-size: var(--micro);
+  font-size: var(--body);
   font-weight: 600;
   text-align: left;
   text-decoration: none;
 }
 @media (max-width: 860px) {
   .home-cover {
-    display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding: 0;
+    gap: 4px;
+    padding: 0 0 10px;
   }
-  .home-cover-art,
-  .home-cover-content {
-    grid-area: 1 / 1;
-  }
-  .home-cover-art {
-    order: unset;
-    width: min(78%, 322px);
-    justify-self: end;
-    align-self: start;
-    margin: 0;
-  }
-  .home-cover-content {
-    /* The drawing's img is absolutely positioned and would paint over the
-       title; the text sits above the backdrop, never under it (MSH tell 9). */
-    position: relative;
-    z-index: 1;
-    order: unset;
-    align-self: end;
-    max-width: 100%;
-    margin-top: clamp(140px, 48vw, 200px);
-    padding: 12px 16px 16px;
-  }
-  .home-cover-content :is(.page-kicker, h1, .home-cover-topic) {
-    width: fit-content;
-    background: var(--wash);
-  }
+  .home-cover-art { width: min(72%, 262px); }
+  .home-cover-content { padding-inline: 12px; }
 }
 .route-number {
   border-color: var(--line);
@@ -2447,13 +2423,13 @@ mark.hl.has-note {
 }
 
 /* Reading tools and destinations below the illustrated cover. */
-.home-architecture { display: grid; gap: 12px; padding-block: 12px; }
+.home-architecture { display: grid; gap: 6px; padding-block: 8px; }
 .home-anchor,.engine-column,.home-reference {
   border-block-start: 1px solid var(--line);
   padding-block-start: 8px;
 }
 .home-architecture h2 { margin: 0; }
-.home-anchor p { max-width: 58ch; margin: 4px 0; }
+
 .home-engines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .anchor-actions { display: flex; flex-wrap: wrap; gap: 0 16px; }
 .engine-links,.reference-nav {
@@ -2462,7 +2438,7 @@ mark.hl.has-note {
   gap:0 16px;
   font-size:var(--micro);
 }
-.engine-links > :first-child,.reference-nav > :first-child { grid-column:1 / -1; font-weight:600; }
+.engine-links > :first-child,.reference-nav > :first-child { grid-column:1 / -1; }
 main:has(> .home-dashboard) { padding-bottom: 16px; }
 
 @media (max-width: 1100px) {

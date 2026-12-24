@@ -4,6 +4,7 @@ import Link from "next/link";
 import { questionIndex } from "@/lib/outline";
 import { continueTarget, missCount, weakSection } from "@/lib/continue";
 import { GUIDE } from "@/lib/nav";
+import { guidePaths } from "@/lib/guide-path";
 import { useStudy } from "./Provider";
 import { sectionLabel, tr } from "@/lib/i18n";
 import { knowSummary, sectionSignals } from "@/lib/knowledge";
@@ -85,27 +86,33 @@ export function Home() {
   const showPulse = known.met > 0 || notesCount > 0;
 
   const { target } = plan;
-  const guide = GUIDE.find((item) => target.href.endsWith(`/${item.slug}/`));
-  const guideIndex = guide ? GUIDE.indexOf(guide) + 1 : 1;
+  const guide = GUIDE.find((item) => target.href.endsWith(`/${item.slug}/`)) ?? GUIDE[0];
+  const guideIndex = GUIDE.indexOf(guide) + 1;
   const inProgressCase = resumable ? undefined : cases?.unfinished[0];
   const nextCase = dueCase?.item ?? inProgressCase;
   const batch = Math.min(plan.due, REVIEW_BATCH);
+  const subject = nextCase ? nextCase.title[lang]
+    : resumable ? tr(lang, "รอบฝึกผสม", "Mixed practice", "混合练习")
+    : target.kind === "review" ? tr(lang, "ทบทวนข้อเก่า", "Review due", "到期复习")
+    : target.section ? sectionLabel(lang, target.section)
+    : guide.slug === "history" ? tr(lang, "ประวัติรัฐธรรมนูญ", "Thai constitutions", "宪法史")
+    : guide.title[lang];
+
   const label = dueCase
-    ? tr(lang, `ทบทวนโจทย์วันที่ ${dueCase.stage === "day2" ? 2 : 7}`, `Take the day ${dueCase.stage === "day2" ? 2 : 7} case`, `做第${dueCase.stage === "day2" ? 2 : 7}天案例`)
-    : resumable ? MIXED_RESUME_LABEL[lang]
-    : inProgressCase ? tr(lang, "ทำโจทย์ติ๊กกี้ต่อ", "Resume Tikki’s case", "继续蒂基的案例")
+    ? tr(lang, `ทบทวนวันที่ ${dueCase.stage === "day2" ? 2 : 7}`, `Day ${dueCase.stage === "day2" ? 2 : 7} review`, `第${dueCase.stage === "day2" ? 2 : 7}天复习`)
+    : resumable || inProgressCase ? tr(lang, "ทำต่อ", "Resume", "继续")
     : target.kind === "review"
       ? tr(lang, `ทบทวน ${batch} ข้อ`, `Review ${batch} ${batch === 1 ? "question" : "questions"}`, `复习 ${batch} 道题`)
       : target.kind === "drill"
-        ? tr(lang, `ฝึกมาตรา ${target.section}`, `Practise section ${target.section}`, `练习第 ${target.section} 条`)
+        ? tr(lang, "ฝึกมาตรานี้", "Practise this section", "练习本条")
         : tr(lang, `อ่านบทที่ ${guideIndex}`, `Read chapter ${guideIndex}`, `阅读第 ${guideIndex} 章`);
-  const topic = nextCase ? nextCase.title[lang]
+  const topic = nextCase ? tr(lang, "โจทย์ของติ๊กกี้", "Tikki’s case", "蒂基的案例")
     : resumable ? tr(lang, `ข้อ ${resumable.question} จาก ${resumable.total}`, `Question ${resumable.question} of ${resumable.total}`, `第 ${resumable.question} 题，共 ${resumable.total} 题`)
-    : target.kind === "review" && plan.due > batch
+    : target.kind === "review"
       ? tr(lang, `ถึงเวลาทบทวนทั้งหมด ${plan.due} ข้อ`, `${plan.due} due in total`, `共有 ${plan.due} 道到期题`)
     : target.kind === "drill"
       ? tr(lang, `เคยตอบผิด ${plan.misses} ข้อ`, `${plan.misses} missed ${plan.misses === 1 ? "question" : "questions"}`, `答错过 ${plan.misses} 道题`)
-      : guide?.title[lang];
+      : guidePaths[guide.slug].question[lang];
 
   return (
     <div className="home-dashboard">
@@ -114,15 +121,12 @@ export function Home() {
           <StudyArt scene="reading" />
         </div>
         <div className="home-cover-content">
-          <span className="page-kicker mono">
-            {tr(lang, "สมุดเรียนรัฐธรรมนูญ", "Constitutional Notebook", "宪法学习笔记")}
-          </span>
-          <h1>{tr(lang, "ค่อย ๆ อ่าน\nค่อย ๆ เข้าใจ", "One section.\nOne small step.", "一条一条读，\n一点一点懂。")}</h1>
-          <Link className="primary hero-cta" href={nextCase ? caseHref(nextCase.id) : resumable ? "/practice/" : target.href} aria-describedby={topic ? "cover-topic" : undefined}>
+          <h1 data-rank="1">{subject}</h1>
+          <Link className="primary hero-cta" data-rank="2" href={nextCase ? caseHref(nextCase.id) : resumable ? "/practice/" : target.href} aria-describedby="cover-topic">
             {label}
             <span aria-hidden="true">→</span>
           </Link>
-          {topic && <p className="micro home-cover-topic" id="cover-topic">{topic}</p>}
+          <p className="home-cover-topic" data-rank="3" id="cover-topic">{topic}</p>
           {dueCase && <Link className="micro home-review-link" href={resumable ? "/practice/" : "/review/"}>
             {resumable ? MIXED_RESUME_LABEL[lang] : tr(lang, "ดูรายการทบทวน", "See review list", "查看复习列表")}
           </Link>}
@@ -144,26 +148,23 @@ export function Home() {
       <section className="home-architecture" aria-label={tr(lang, "เส้นทางการเรียน", "Study routes", "学习路径")}>
         <div className="home-anchor">
           <h2>{tr(lang, "อ่านและจดโน้ต", "Read and annotate", "阅读与批注")}</h2>
-          <p>{tr(lang,
-            "เทียบสามภาษา ไฮไลต์มาตรา และจดโน้ตไว้ทบทวน",
-            "Compare three languages, highlight sections and save notes for review.",
-            "对照三种语言，标记条文，保留笔记供复习。")}</p>
+
           <div className="anchor-actions">
             {plan.lastSection && <Link href={`/section/?n=${plan.lastSection}`}>
               {tr(lang, "อ่านต่อ", "Resume reading", "继续阅读")} · {sectionLabel(lang, plan.lastSection)}
             </Link>}
             <Link href="/section/">{tr(lang, "ค้นมาตรา", "Find a section", "查找条文")}</Link>
-            <Link href="/notebook/">{tr(lang, "เปิดสมุดสองหน้า", "Open the two-page notebook", "打开双页笔记")}</Link>
+            <Link href="/notebook/">{tr(lang, "สมุดสองหน้า", "Two-page notebook", "双页笔记")}</Link>
             <Link href="/read/">{tr(lang, "อ่านทั้งฉบับ", "Read the whole text", "阅读全文")}</Link>
           </div>
         </div>
 
         <div className="home-engines">
           <div className="engine-column">
-            <h2>{tr(lang, "ฝึกทำโจทย์และสอบจำลอง", "Practice and mock exams", "练习与模拟考试")}</h2>
+            <h2>{tr(lang, "ฝึกทำข้อสอบ", "Exam practice", "备考练习")}</h2>
             <div className="engine-links">
               <Link href="/practice/">{tr(lang, "รอบฝึกผสม", "Mixed practice", "混合练习")}</Link>
-              <Link href="/exam/">{tr(lang, "ข้อสอบจำลองจับเวลา 30 ชุด", "30 timed mock exams", "30套计时模拟卷")}</Link>
+              <Link href="/exam/">{tr(lang, "สอบจับเวลา 30 ชุด", "30 timed exams", "30套计时模拟卷")}</Link>
               <Link href="/along/">{tr(lang, "แนวข้อสอบนายอำเภอ", "District-chief exam practice", "县长考试练习")}</Link>
             </div>
           </div>

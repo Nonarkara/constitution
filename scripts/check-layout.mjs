@@ -173,15 +173,29 @@ function measure(route, w, d) {
   if (vw === 0) { rec.error = 'clientWidth 0 — page did not lay out'; return rec; }
 
   // Keep the scene and first useful action together within a phone screen.
-  if (w === 390 && route === '/') {
+  if (route === '/') {
     var cover = d.querySelector('main .home-cover');
     var coverArt = cover && cover.querySelector('img');
     var coverLink = cover && cover.querySelector('.hero-cta');
     var coverBounds = cover && cover.getBoundingClientRect();
     var artBounds = coverArt && coverArt.getBoundingClientRect();
     var linkBounds = coverLink && coverLink.getBoundingClientRect();
-    if (!artBounds || artBounds.width < coverBounds.width * 0.68) rec.openingError = 'Tikky does not fill the home cover';
-    else if (!linkBounds || linkBounds.height < 44 || linkBounds.height > 52 || linkBounds.bottom > 510) rec.openingError = 'home study link does not fit the foreground';
+    var ranked = [1, 2, 3].map(function (rank) {
+      return cover && cover.querySelector('[data-rank="' + rank + '"]');
+    });
+    var sizes = ranked.map(function (node) { return node ? parseFloat(win.getComputedStyle(node).fontSize) : 0; });
+    if (ranked.some(function (node) { return !node || !node.textContent.trim() || node.getBoundingClientRect().bottom > win.innerHeight; }) ||
+      sizes[0] <= sizes[1] || sizes[1] < sizes[2]) rec.openingError = 'home subject, action and context must appear in rank order on the first screen';
+    else if (Array.from(d.querySelectorAll('main *')).some(function (node) {
+      return node.getClientRects().length && node.getBoundingClientRect().top < win.innerHeight &&
+        !node.closest('[data-rank]') && Array.from(node.childNodes).some(function (child) {
+          return child.nodeType === 3 && child.textContent.trim();
+        }) && parseFloat(win.getComputedStyle(node).fontSize) > sizes[2];
+    })) rec.openingError = 'unranked home text outranks study context';
+    else if (w === 390 && (!artBounds || artBounds.width < coverBounds.width * 0.68)) rec.openingError = 'Tikky does not fill the home cover';
+    else if (w === 390 && (!linkBounds || linkBounds.height < 44 || linkBounds.height > 52 || linkBounds.bottom > 510)) rec.openingError = 'home study link does not fit the foreground';
+    else if (artBounds && artBounds.bottom > ranked[0].getBoundingClientRect().top &&
+      artBounds.right > ranked[0].getBoundingClientRect().left) rec.openingError = 'home subject covers Tikky’s illustration';
   }
   if (route === '/memory/') {
     var recall = d.querySelector('.palace-recall');

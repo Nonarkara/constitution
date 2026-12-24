@@ -95,7 +95,8 @@
   "reasons": {
     "orphan|figure.study-art": "On Research the small drawing marks the author’s opening while the title and byline occupy their own readable column. The Guide index and Rights use the same figure edge beside a topic title and text on narrow tablet layouts. Keep the full labels beside their scene. The unfilled area stays at the side of the text and contains no reserved panel or extra row.",
     "dead|div.route-number.mono": "On /bible/, each compact number marks reading order beside a chapter heading and its variable-length summary. The number stays aligned with the heading; the remaining gutter sits beside the continuing summary. There is no connector line on this guide. On /rights/, the top-aligned numbers are joined by a hairline timeline: the space below each marker carries the connector to the next rights topic. Neither surface stretches its number to fill the text column.",
-    "dead|div.palace-caption": "The wide Memory House lesson keeps Tikky’s face, the duck and the puzzle in one plate. The caption, question and Reveal sit together beside that plate. The instrument counts the space beside the lower part of the drawing while the answer is closed. The answer joins the same text column when opened."
+    "dead|div.palace-caption": "The wide Memory House lesson keeps Tikky’s face, the duck and the puzzle in one plate. The caption, question and Reveal sit together beside that plate. The instrument counts the space beside the lower part of the drawing while the answer is closed. The answer joins the same text column when opened.",
+    "dead|div.home-cover-content": "On wide screens the full drawing shows Tikky studying with the duck and rabbit. The subject, action and question sit together beside her, aligned to the middle of the drawing. The measured space below that short block is beside the lower part of the illustration, with no extra row before the reading links."
   },
   "exempt": [
     {
@@ -105,14 +106,13 @@
     }
   ],
   "provenance": {
-    "measuredAt": "2026-12-12T18:22:44.161Z",
+    "measuredAt": "2026-12-24T17:32:30.966Z",
     "measurements": 55,
     "routes": 1,
     "carriedMeasurements": 2310,
     "widths": 55,
     "measuredTogether": false,
     "carriedOver": [
-      "/",
       "/bible/duties-state-policy/",
       "/bible/independent-organs/",
       "/bible/transitory/",
@@ -153,20 +153,21 @@
       "/practice/pokklong/",
       "/section/",
       "/along/",
-      "/drills/"
+      "/drills/",
+      "/cheatsheet/"
     ],
     "skipped": [
       "/learn/"
     ],
     "build": {
-      "files": 2055,
-      "exportSha256": "60c9091d59ab26ff490c5c0f7e563143f87e652c7d9cc6799ffb1d4fc2c8a7eb",
-      "recordedAt": "2026-12-12T18:22:43.371Z"
+      "files": 2056,
+      "exportSha256": "d535b0f63e40343c782fecba06e64a1eaeefccfcc5d4497cb769dc1f0004a006",
+      "recordedAt": "2026-12-24T17:32:19.791Z"
     },
     "carriedBuild": {
       "files": 2055,
-      "exportSha256": "8bbd44f0191ca37e4484ea8ced9a5130e17903bcc28866e9f125ad75ea5e8e72",
-      "recordedAt": "2026-12-12T18:15:36.934Z"
+      "exportSha256": "60c9091d59ab26ff490c5c0f7e563143f87e652c7d9cc6799ffb1d4fc2c8a7eb",
+      "recordedAt": "2026-12-12T18:22:43.371Z"
     },
     "carriedBatches": [
       {
@@ -177,7 +178,6 @@
           "recordedAt": "2026-12-12T18:10:41.266Z"
         },
         "routes": [
-          "/",
           "/bible/duties-state-policy/",
           "/bible/independent-organs/",
           "/bible/transitory/",
@@ -230,6 +230,17 @@
         "routes": [
           "/drills/"
         ]
+      },
+      {
+        "revision": "fc3e7d584100cf4e",
+        "build": {
+          "files": 2055,
+          "exportSha256": "60c9091d59ab26ff490c5c0f7e563143f87e652c7d9cc6799ffb1d4fc2c8a7eb",
+          "recordedAt": "2026-12-12T18:22:43.371Z"
+        },
+        "routes": [
+          "/cheatsheet/"
+        ]
       }
     ]
   },
@@ -238,7 +249,7 @@
       "359": {
         "findings": [],
         "firstAction": {
-          "y": 429,
+          "y": 396,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -255,14 +266,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "360": {
         "findings": [],
         "firstAction": {
-          "y": 429,
+          "y": 397,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -279,14 +290,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "361": {
         "findings": [],
         "firstAction": {
-          "y": 430,
+          "y": 398,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -303,14 +314,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "390": {
         "findings": [],
         "firstAction": {
-          "y": 444,
+          "y": 419,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -327,14 +338,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "399": {
         "findings": [],
         "firstAction": {
-          "y": 448,
+          "y": 425,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -351,14 +362,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "400": {
         "findings": [],
         "firstAction": {
-          "y": 448,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -375,14 +386,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "401": {
         "findings": [],
         "firstAction": {
-          "y": 449,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -399,14 +410,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "436": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -423,14 +434,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "479": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -447,14 +458,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "480": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -471,14 +482,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "481": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -495,14 +506,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "499": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -519,14 +530,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "500": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -543,14 +554,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "501": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -567,14 +578,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "536": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -591,14 +602,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "599": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -615,14 +626,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "600": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -639,14 +650,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "601": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -663,14 +674,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "639": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -687,14 +698,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "640": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -711,14 +722,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "641": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -735,14 +746,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "642": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -759,14 +770,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "676": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -783,14 +794,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "714": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -807,14 +818,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "719": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -831,14 +842,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "720": {
         "findings": [],
         "firstAction": {
-          "y": 456,
+          "y": 426,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -855,14 +866,14 @@
           "h1": 32,
           "largest": 18,
           "ratio": 1.78,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "721": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -879,14 +890,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "722": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -903,14 +914,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "768": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -927,14 +938,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "849": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -951,14 +962,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "850": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -975,14 +986,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "851": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -999,14 +1010,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "854": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1023,14 +1034,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "859": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1047,14 +1058,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "860": {
         "findings": [],
         "firstAction": {
-          "y": 443,
+          "y": 406,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1071,14 +1082,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "861": {
         "findings": [],
         "firstAction": {
-          "y": 251,
+          "y": 210,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1095,14 +1106,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "899": {
         "findings": [],
         "firstAction": {
-          "y": 260,
+          "y": 234,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1119,14 +1130,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "900": {
         "findings": [],
         "firstAction": {
-          "y": 260,
+          "y": 234,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1143,14 +1154,14 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "901": {
         "findings": [],
         "firstAction": {
-          "y": 261,
+          "y": 234,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1167,14 +1178,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "999": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 88,
+            "detail": "div.home-cover-content leaves 88px empty beneath it in a 306px row"
+          }
+        ],
         "firstAction": {
-          "y": 283,
+          "y": 225,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1191,14 +1209,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1000": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 88,
+            "detail": "div.home-cover-content leaves 88px empty beneath it in a 306px row"
+          }
+        ],
         "firstAction": {
-          "y": 283,
+          "y": 226,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1215,14 +1240,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1001": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 88,
+            "detail": "div.home-cover-content leaves 88px empty beneath it in a 307px row"
+          }
+        ],
         "firstAction": {
-          "y": 284,
+          "y": 226,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1239,14 +1271,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1023": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 93,
+            "detail": "div.home-cover-content leaves 93px empty beneath it in a 317px row"
+          }
+        ],
         "firstAction": {
-          "y": 289,
+          "y": 231,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1263,14 +1302,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1024": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 94,
+            "detail": "div.home-cover-content leaves 94px empty beneath it in a 317px row"
+          }
+        ],
         "firstAction": {
-          "y": 289,
+          "y": 231,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1287,14 +1333,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1025": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 94,
+            "detail": "div.home-cover-content leaves 94px empty beneath it in a 318px row"
+          }
+        ],
         "firstAction": {
-          "y": 289,
+          "y": 231,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1311,14 +1364,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1099": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 111,
+            "detail": "div.home-cover-content leaves 111px empty beneath it in a 352px row"
+          }
+        ],
         "firstAction": {
-          "y": 306,
+          "y": 248,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1335,14 +1395,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1100": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 111,
+            "detail": "div.home-cover-content leaves 111px empty beneath it in a 352px row"
+          }
+        ],
         "firstAction": {
-          "y": 306,
+          "y": 248,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1359,14 +1426,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1101": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 108,
+            "detail": "div.home-cover-content leaves 108px empty beneath it in a 347px row"
+          }
+        ],
         "firstAction": {
-          "y": 304,
+          "y": 246,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1383,14 +1457,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1130": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 115,
+            "detail": "div.home-cover-content leaves 115px empty beneath it in a 360px row"
+          }
+        ],
         "firstAction": {
-          "y": 310,
+          "y": 253,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1407,14 +1488,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1138": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 312,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1431,14 +1519,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1199": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 315,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1455,14 +1550,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1200": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 315,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1479,14 +1581,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1201": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 315,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1503,14 +1612,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1440": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 315,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1527,14 +1643,21 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       },
       "1920": {
-        "findings": [],
+        "findings": [
+          {
+            "kind": "dead",
+            "sel": "div.home-cover-content",
+            "metric": 117,
+            "detail": "div.home-cover-content leaves 117px empty beneath it in a 363px row"
+          }
+        ],
         "firstAction": {
-          "y": 315,
+          "y": 254,
           "sel": "a.primary.hero-cta"
         },
         "chrome": {
@@ -1551,8 +1674,8 @@
           "h1": 44,
           "largest": 18,
           "ratio": 2.44,
-          "peers": 4,
-          "share": 0.17
+          "peers": 5,
+          "share": 0.21
         }
       }
     },
