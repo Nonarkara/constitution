@@ -260,8 +260,12 @@ def strip_ground(
     grow: int = 1,
     feather: int = 3,
     max_width: int | None = None,
+    crop: bool = True,
 ) -> tuple[Image.Image, dict]:
-    """Return (RGBA image cropped to the drawing, measurements)."""
+    """Return (RGBA image cropped to the drawing, measurements).
+
+    `crop=False` keeps the whole canvas, for a sheet of several drawings whose
+    positions the page reads as fractions of the sheet."""
     master = src.convert("RGBA")
     m_arr = np.asarray(master)
     rgb = np.asarray(src.convert("RGB")).astype(np.float32)
@@ -304,7 +308,7 @@ def strip_ground(
     out = np.dstack([arr, alpha * 255.0]).astype(np.uint8)
     img = Image.fromarray(out)
 
-    box = _ink_bounds(alpha)
+    box = _ink_bounds(alpha) if crop else (0, 0, alpha.shape[1], alpha.shape[0])
     img = img.crop(box)
 
     size = None

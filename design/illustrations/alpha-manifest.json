@@ -8,6 +8,45 @@
   "plates": [
     {
       "source_size": [
+        2172,
+        726
+      ],
+      "output_size": [
+        2172,
+        726
+      ],
+      "crop_box": [
+        0,
+        0,
+        2172,
+        726
+      ],
+      "transparent_fraction": 0.4527,
+      "opaque_fraction": 0.5439,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaked_pixels": 13,
+      "leaked_regions": 11,
+      "interior_holes": 0,
+      "lifted_islands": 0,
+      "lifted_island_pixels": 0,
+      "threshold": 236,
+      "grow": 1,
+      "feather": 3,
+      "served": "public/illustrations/civic-palace-pastel.webp",
+      "master": "design/illustrations/masters/civic-palace-pastel.webp",
+      "master_sha256": "17339a5edac606b13126aeaef45a18e0522f1551e12c8a4d4383e36b4c64ce3f",
+      "master_bytes": 268578,
+      "sha256": "ba944dd133dccf157aa3add94773112f0efb9130d049089b0996d520e5c89368",
+      "bytes": 294426,
+      "used_width": 680
+    },
+    {
+      "source_size": [
         765,
         1024
       ],
@@ -82,6 +121,162 @@
       "master_bytes": 109078,
       "sha256": "95d1c823cb86c1e5ce549867f8dfbc3a69ffa7059484489ce7517d2ceaecc13a",
       "bytes": 118662,
+      "used_width": 680
+    },
+    {
+      "source_size": [
+        2172,
+        724
+      ],
+      "output_size": [
+        2172,
+        724
+      ],
+      "crop_box": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparent_fraction": 0.394,
+      "opaque_fraction": 0.5974,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaked_pixels": 7,
+      "leaked_regions": 6,
+      "interior_holes": 0,
+      "lifted_islands": 0,
+      "lifted_island_pixels": 0,
+      "threshold": 236,
+      "grow": 1,
+      "feather": 3,
+      "served": "public/illustrations/palace-1.webp",
+      "master": "design/illustrations/masters/palace-1.webp",
+      "master_sha256": "62bdbddb150e798899b95118a40ca8962d8486d94b0501b6134536c982758bf2",
+      "master_bytes": 301004,
+      "sha256": "e2955ee249c7bda4300d20855e77fed643a89b8307788adbbb5468c7bc19b2b8",
+      "bytes": 326484,
+      "used_width": 680
+    },
+    {
+      "source_size": [
+        2172,
+        724
+      ],
+      "output_size": [
+        2172,
+        724
+      ],
+      "crop_box": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparent_fraction": 0.4499,
+      "opaque_fraction": 0.5476,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaked_pixels": 2,
+      "leaked_regions": 2,
+      "interior_holes": 0,
+      "lifted_islands": 0,
+      "lifted_island_pixels": 0,
+      "threshold": 236,
+      "grow": 1,
+      "feather": 3,
+      "served": "public/illustrations/palace-2.webp",
+      "master": "design/illustrations/masters/palace-2.webp",
+      "master_sha256": "0a1fd408f1e2f3ffee20a24c92ecdbad758259b1633a5ce8398b14e57d613d91",
+      "master_bytes": 268478,
+      "sha256": "31b8a1eac1073c185452ff757a759595f63acea2cebda8a358715505ed79d0b6",
+      "bytes": 290670,
+      "used_width": 680
+    },
+    {
+      "source_size": [
+        2172,
+        724
+      ],
+      "output_size": [
+        2172,
+        724
+      ],
+      "crop_box": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparent_fraction": 0.4494,
+      "opaque_fraction": 0.5467,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaked_pixels": 36,
+      "leaked_regions": 27,
+      "interior_holes": 0,
+      "lifted_islands": 0,
+      "lifted_island_pixels": 0,
+      "threshold": 236,
+      "grow": 1,
+      "feather": 3,
+      "served": "public/illustrations/palace-3.webp",
+      "master": "design/illustrations/masters/palace-3.webp",
+      "master_sha256": "5f86f94b4bac74060ed2dc4bdf9fdb754f27a71f155854c541ad77e3b2333c12",
+      "master_bytes": 265576,
+      "sha256": "c6a60236ed64c227663f79b138e6378d7dd46abb73a19417a84cb172bd440503",
+      "bytes": 287128,
+      "used_width": 680
+    },
+    {
+      "source_size": [
+        2172,
+        724
+      ],
+      "output_size": [
+        2172,
+        724
+      ],
+      "crop_box": [
+        0,
+        0,
+        2172,
+        724
+      ],
+      "transparent_fraction": 0.2835,
+      "opaque_fraction": 0.7095,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "leaked_pixels": 0,
+      "leaked_regions": 0,
+      "interior_holes": 0,
+      "lifted_islands": 0,
+      "lifted_island_pixels": 0,
+      "threshold": 236,
+      "grow": 1,
+      "feather": 3,
+      "served": "public/illustrations/palace-4.webp",
+      "master": "design/illustrations/masters/palace-4.webp",
+      "master_sha256": "1bc92475c11ee9124726059845da1aa296b446ee1bfeaeed81fa9e82e9a48c87",
+      "master_bytes": 380086,
+      "sha256": "c0cc36a12562cd7cafe0fe6f735ed167c8bea4142a036442c0dc81ad3accb96f",
+      "bytes": 407098,
       "used_width": 680
     },
     {
@@ -1374,61 +1569,6 @@
   ],
   "kept": [
     {
-      "name": "civic-palace-pastel.webp",
-      "served": "public/illustrations/civic-palace-pastel.webp",
-      "sha256": "17339a5edac606b13126aeaef45a18e0522f1551e12c8a4d4383e36b4c64ce3f",
-      "bytes": 268578,
-      "output_size": [
-        2172,
-        726
-      ],
-      "ground": "own \u2014 a picture of a place; the scene is its own background"
-    },
-    {
-      "name": "palace-1.webp",
-      "served": "public/illustrations/palace-1.webp",
-      "sha256": "62bdbddb150e798899b95118a40ca8962d8486d94b0501b6134536c982758bf2",
-      "bytes": 301004,
-      "output_size": [
-        2172,
-        724
-      ],
-      "ground": "own \u2014 a picture of a place; the scene is its own background"
-    },
-    {
-      "name": "palace-2.webp",
-      "served": "public/illustrations/palace-2.webp",
-      "sha256": "0a1fd408f1e2f3ffee20a24c92ecdbad758259b1633a5ce8398b14e57d613d91",
-      "bytes": 268478,
-      "output_size": [
-        2172,
-        724
-      ],
-      "ground": "own \u2014 a picture of a place; the scene is its own background"
-    },
-    {
-      "name": "palace-3.webp",
-      "served": "public/illustrations/palace-3.webp",
-      "sha256": "5f86f94b4bac74060ed2dc4bdf9fdb754f27a71f155854c541ad77e3b2333c12",
-      "bytes": 265576,
-      "output_size": [
-        2172,
-        724
-      ],
-      "ground": "own \u2014 a picture of a place; the scene is its own background"
-    },
-    {
-      "name": "palace-4.webp",
-      "served": "public/illustrations/palace-4.webp",
-      "sha256": "1bc92475c11ee9124726059845da1aa296b446ee1bfeaeed81fa9e82e9a48c87",
-      "bytes": 380086,
-      "output_size": [
-        2172,
-        724
-      ],
-      "ground": "own \u2014 a picture of a place; the scene is its own background"
-    },
-    {
       "name": "scene-democracy-aerial.webp",
       "served": "public/illustrations/scene-democracy-aerial.webp",
       "sha256": "4fe87ea83de6f3be2460bf5914db335f9acc1e9d14bca834911276a7a7f97fd9",
@@ -1485,15 +1625,15 @@
     }
   ],
   "rederived_sample": [
-    "core-lock-pastel.webp",
-    "thinking-pastel.webp",
-    "tikki-bible-pastel.webp",
-    "tikki-exam-pastel.webp",
-    "tikki-library-pastel.webp",
+    "civic-palace-pastel.webp",
+    "palace-3.webp",
+    "tikki-along-pastel.webp",
+    "tikki-cram-pastel.webp",
+    "tikki-glossary-pastel.webp",
     "tikki-notebook-pastel.webp",
     "tikki-officer-pastel.webp",
-    "tikki-practice-pastel.webp",
-    "tikki-section-pastel.webp",
+    "tikki-read-pastel.webp",
+    "tikki-smart-pastel.webp",
     "tikki-topics-pastel.webp"
   ],
   "rederived_sample_note": "The plates the release gate re-derives from their masters, byte for byte. Re-encoding every plate on every run costs minutes and finds nothing more; every other plate is still measured for real transparency and still has its master's hash checked."

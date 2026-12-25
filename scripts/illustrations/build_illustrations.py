@@ -62,6 +62,11 @@ MASTERS = ROOT / "design" / "illustrations" / "masters"
 MANIFEST = ROOT / "design" / "illustrations" / "alpha-manifest.json"
 OUT_MAP = ROOT / "lib" / "illustration-ratios.ts"
 
+# A sheet holds several drawings side by side. It is wide, but it is not a
+# picture of a place: its paper comes off like any plate's, and it keeps its
+# full canvas because the page addresses each drawing by its position.
+SHEETS = {"palace-1.webp", "palace-2.webp", "palace-3.webp", "palace-4.webp", "civic-palace-pastel.webp"}
+
 # The panoramic civic scenes are pictures OF places, drawn with a full
 # background of their own. They are not marginal plates and there is no paper
 # to lift off them: their ground is the scene. They are listed here so the
@@ -116,12 +121,14 @@ def sha256(path: Path) -> str:
 
 def derive(master_path: Path, name: str, max_width: int) -> tuple[Image.Image, dict]:
     """Turn a master into the plate that ships, and measure it."""
+    sheet = name in SHEETS
     return strip_ground(
         Image.open(master_path),
+        crop=not sheet,
         threshold=PARAMETERS["threshold"],
         grow=PARAMETERS["grow"],
         feather=PARAMETERS["feather"],
-        max_width=min(max_width, used_width(name)),
+        max_width=None if sheet else min(max_width, used_width(name)),
     )
 
 
@@ -290,7 +297,7 @@ def main(argv: list[str]) -> int:
         # A plate is a square-ish scene on paper. A panorama is a picture of a
         # place and keeps its own ground — and so is a street, which is a
         # picture of a place with the house's own figure standing in it.
-        if im.width > im.height * 1.8 or f.name in street_names:
+        if f.name not in SHEETS and (im.width > im.height * 1.8 or f.name in street_names):
             kept.append(
                 {
                     "name": f.name,
