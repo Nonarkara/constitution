@@ -16,3 +16,10 @@ test("every study-guide chapter is bilingual, links only real sections and ends 
     for (const b of j.blocks) if (b.body) for (const l of ["th", "en"]) assert.ok(b.body[l]?.trim(), `${f}: empty ${l} body`);
   }
 });
+
+test("the guide names its own chapters by title, because their numbers are only a reading order", () => {
+  for (const { f, j } of chapters) {
+    const stale = JSON.stringify(j).match(/บทที่\s?\d+|\(see Chapter \d+|Chapters? \d+( and \d+)? of this guide|covered in Chapter \d+/gi);
+    assert.equal(stale, null, `${f}: ${stale}`);
+  }
+});

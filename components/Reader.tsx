@@ -181,7 +181,7 @@ export function Reader() {
             </p>
           )}
           <div className={compare ? "parallel-text" : "single-text"}>
-            {(compare ? (["th", "en", "zh"] as Lang[]) : [lang]).map((l) => (
+            {(compare ? [lang, ...(["th", "en", "zh"] as Lang[]).filter((l) => l !== lang)] : [lang]).map((l) => (
               <article key={l} lang={l}>
                 <div className="legal-language" lang={lang}>
                   <span className="language-label">
@@ -330,7 +330,7 @@ export function Reader() {
             {chapters.map((c) => (
               <button key={c.number} onClick={() => open(c.start)}>
                 <span className="mono">
-                  {c.number === 17 ? "T" : String(c.number).padStart(2, "0")}
+                  {c.number === 17 ? "" : c.number}
                 </span>
                 <span>
                   {c.title[lang]}

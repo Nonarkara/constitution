@@ -66,11 +66,10 @@ export function Cram() {
 
   return (
     <>
-      <span className="page-kicker mono">{tr(lang,"คืนก่อนสอบ","The night before","考前一晚")}</span>
       <div className="intro-copy">
         <StudyArt scene="cram" />
         <div className="intro-text">
-          <h1>{tr(lang, "สรุปก่อนเข้าห้องสอบ", "The night before", "考前一页通")}</h1>
+          <h1>{tr(lang, "สรุปก่อนเข้าห้องสอบ", "Night-before exam sheet", "考前一页通")}</h1>
           <p>
             {tr(
               lang,

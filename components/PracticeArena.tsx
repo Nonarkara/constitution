@@ -336,9 +336,6 @@ function ConstitutionArena() {
             {/* Track 2: Precision Drills & Active Recall (Targeted Weaknesses) */}
             <div className="practice-section">
               <div className="practice-section-header">
-                <span className="mono micro text-muted font-bold">
-                  {tr(lang, "เจาะจุด", "Focused", "专项")}
-                </span>
                 <h3>
                   {tr(lang, "แบบฝึกเฉพาะจุดและเครื่องช่วยจำ", "Focused drills and memory aids", "专项练习与记忆工具")}
                 </h3>

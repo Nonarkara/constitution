@@ -133,7 +133,14 @@ const LIMITS = {
   // by its class name. Nested affordances are counted once: an amber button
   // inside an accent-edged panel is one thing, not two.
   dominantAffordances: 1,
+  // PAGE BLEED. A phone page longer than eight screens has lost its reader.
+  // The guide chapters ran 25 to 45 screens before their topics folded. Pages
+  // that are looked up, not read through, have their own measured ceilings.
+  phoneScreens: 8,
+  // Drawn labels, in rendered pixels. The legal pyramid set its names at 7.7.
+  drawnLabel: 11.5,
 };
+const LOOKUP_SCREENS = { "/glossary/": 28, "/cram/": 17, "/topics/": 14 };
 
 // 721 and 860 are here on purpose, and for the same reason the layout gate
 // measures them: they are the two widths where this stylesheet flips from its
@@ -499,6 +506,17 @@ function measure(route, w, d) {
   rec.primaryTotal = primaryTotal;
   rec.prominentActions = prominentActions;
   rec.dominants = dominants;
+  rec.screens = d.documentElement.scrollHeight / (win.innerHeight || 900);
+  // A term inside a sentence of law must wrap with it. Laid out as one box it
+  // is a single tall rectangle, and the sentence breaks around it.
+  rec.boxedTerms = Array.prototype.filter.call(main.querySelectorAll('.inline-term'), function (el) {
+    var lh = parseFloat(win.getComputedStyle(el.parentElement).lineHeight) || 30;
+    return el.getClientRects().length === 1 && el.getBoundingClientRect().height > lh * 1.5;
+  }).length;
+  rec.drawnLabel = Array.prototype.reduce.call(main.querySelectorAll('svg text.svg-label'), function (least, el) {
+    var m = el.getScreenCTM();
+    return m && el.getClientRects().length ? Math.min(least, parseFloat(win.getComputedStyle(el).fontSize) * m.a) : least;
+  }, 99);
   rec.totalChars = totalChars;
   rec.h1Count = main.querySelectorAll('h1').length;
   // The modal reading size: the size most of the words on the page are set at.
@@ -695,6 +713,16 @@ for (const r of results) {
   if (noisy.length) r.noisy = noisy;
   if (r.prominentActions > LIMITS.prominentActions) {
     failures.push(`${label} — ${r.prominentActions} card-like actions compete at once (limit ${LIMITS.prominentActions})`);
+  }
+  const longest = LOOKUP_SCREENS[r.route] ?? LIMITS.phoneScreens;
+  if (r.w === 390 && !(r.screens <= longest)) {
+    failures.push(`${label} — the page runs ${r.screens?.toFixed(1)} phone screens (limit ${longest}); fold it or cut it`);
+  }
+  if (r.boxedTerms) {
+    failures.push(`${label} — ${r.boxedTerms} term(s) break the sentence of law they belong to`);
+  }
+  if (r.drawnLabel < LIMITS.drawnLabel) {
+    failures.push(`${label} — a drawn label renders at ${r.drawnLabel.toFixed(1)}px (floor ${LIMITS.drawnLabel})`);
   }
   if (r.dominants !== LIMITS.dominantAffordances) {
     failures.push(

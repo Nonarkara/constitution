@@ -48,7 +48,7 @@ export function PollNotebook() {
     }
   };
   return (
-    <section>
+    <section className="polls-page">
       <div className="study-opening">
         <StudyArt scene="polls" />
         <div className="study-opening-copy">
@@ -71,7 +71,7 @@ export function PollNotebook() {
         </div>
       </div>
       <ActionPanel>
-        <p className="micro poll-position">{at + 1}/{polls.length} · {Object.keys(answers).length} {tr(lang, "ข้อที่จดไว้", "recorded", "题已记录")}</p>
+        <p className="micro poll-position">{tr(lang, `คำถามที่ ${at + 1} จาก ${polls.length}`, `Question ${at + 1} of ${polls.length}`, `第${at + 1}题，共${polls.length}题`)}{Object.keys(answers).length > 0 && tr(lang, ` · ตอบแล้ว ${Object.keys(answers).length}`, ` · ${Object.keys(answers).length} answered`, ` · 已答${Object.keys(answers).length}题`)}</p>
         <h2 id="poll-question">{p.question[lang]}</h2>
         <fieldset className="poll-choices" aria-labelledby="poll-question" disabled={!ready}>
           {p.choices.map((c, i) => (
@@ -96,7 +96,7 @@ export function PollNotebook() {
         </label>
         <textarea
           id="poll-note"
-          rows={3}
+          rows={2}
           maxLength={1000}
           disabled={!own || !ready}
           value={own?.note ?? ""}

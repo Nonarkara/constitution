@@ -18,7 +18,7 @@ import { sectionLabel, tr, type Lang } from "@/lib/i18n";
 import { useStudy } from "./Provider";
 
 const chapterOf = (n: number) => chapters.find((c) => n >= c.start && n <= c.end)!;
-const chapterMark = (c: number) => (c === 17 ? "T" : String(c).padStart(2, "0"));
+const chapterMark = (c: number) => (c === 17 ? "" : String(c));
 const readHref = (n: number) => `/read/?c=${chapterOf(n).number}#s-${n}`;
 
 // ---------- The map: one subway line per chapter, one station per section ----------

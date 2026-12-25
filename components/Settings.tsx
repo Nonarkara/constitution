@@ -179,9 +179,9 @@ export function Settings() {
           <h1>
             {tr(
               lang,
-              "บนเครื่อง\nของคุณ",
-              "Your own\nnotebook.",
-              "学习笔记备份",
+              "ตั้งค่า",
+              "Settings",
+              "设置",
             )}
           </h1>
         </div>

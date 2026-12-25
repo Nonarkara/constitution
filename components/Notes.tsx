@@ -10,6 +10,7 @@ import { chapters, readingText, sections } from "@/lib/corpus";
 import { anchor } from "@/lib/marks";
 import { useStudy } from "./Provider";
 import { tr, sectionLabel } from "@/lib/i18n";
+import { enNoun } from "@/lib/grammar";
 import { StudyArt } from "./StudyArt";
 import { PageAction } from "./PageAction";
 
@@ -61,9 +62,9 @@ export function Notes() {
         )
       : tr(
           lang,
-          "ยังไม่มีอะไรให้กลับมาไป — เริ่มจากการอ่านแล้วไฮไลต์มาตราที่อยากจำ",
-          "There is nothing to come back to yet — start by reading, then highlight a section worth keeping.",
-          "目前还没有可以回到的地方——先读一条，再标记值得保留的条文。",
+          "อ่านแล้วไฮไลต์มาตราที่อยากจำ ครั้งหน้าจะได้กลับมาอ่านต่อจากตรงนั้น",
+          "Highlight a section worth keeping, and next time you can pick up from there.",
+          "标记想记住的条文，下次就能从那里接着读。",
         );
   const [selected, setSelected] = useState(0);
   const dig = useRef<HTMLDivElement>(null);
@@ -94,7 +95,10 @@ export function Notes() {
         <div className="study-opening-copy">
           <h1>{tr(lang, "ความคืบหน้า", "Your progress", "你的进度")}</h1>
           <p>
-            {tr(
+            {sum.met === 0 ? tr(lang,
+              "ยังไม่ได้เริ่ม วันนี้อ่านมาตราเดียวก็พอ",
+              "Not started yet. One section is enough for today.",
+              "还没开始。今天读一条就够了。") : tr(
               lang,
               `รู้จักแล้ว ${sum.met} จาก 279 มาตรา จดไว้ ${sum.marked} มาตรา มั่นใจ ${sum.known} มาตรา`,
               `You have met ${sum.met} of 279 sections, marked ${sum.marked} and are confident in ${sum.known}.`,
@@ -117,11 +121,14 @@ export function Notes() {
       />
       <h2 className="notes-all">{tr(lang, "บันทึกทั้งหมดของคุณ", "Everything you wrote", "你写下的全部")}</h2>
       <p className="micro">
-        {tr(
+        {!marks.marks.length && !marks.bookmarks.length ? tr(lang,
+          "สิ่งที่จดจะเก็บไว้ในเครื่องนี้ สำรองได้ที่หน้าตั้งค่า",
+          "What you write stays on this device. Back it up in Settings.",
+          "你写下的内容保存在本设备，可在“设置”中备份。") : tr(
           lang,
-          `ไฮไลต์ ${marks.marks.length} จุด · คั่นหน้า ${marks.bookmarks.length} มาตรา · เก็บไว้ในเครื่องนี้ สำรองได้ที่หน้าอุปกรณ์`,
-          `${marks.marks.length} highlights · ${marks.bookmarks.length} bookmarks · Kept on this device; back them up from Your device.`,
-          `${marks.marks.length}处标记 · ${marks.bookmarks.length}条收藏 · 保存在本设备，可在“设备设置”中备份。`,
+          `ไฮไลต์ ${marks.marks.length} จุด · คั่นหน้า ${marks.bookmarks.length} มาตรา · เก็บไว้ในเครื่องนี้ สำรองได้ที่หน้าตั้งค่า`,
+          `${enNoun(marks.marks.length, "highlight", "highlights")} · ${enNoun(marks.bookmarks.length, "bookmark", "bookmarks")} · Kept on this device; back them up in Settings.`,
+          `${marks.marks.length}处标记 · ${marks.bookmarks.length}条收藏 · 保存在本设备，可在“设置”中备份。`,
         )}
       </p>
       {!empty || chapter > 0 ? <div className="notes-filter-row"><label className="micro" htmlFor="notes-chapter">
@@ -136,7 +143,7 @@ export function Notes() {
         <option value={0}>{tr(lang, "ทุกหมวด", "All chapters", "全部章节")}</option>
         {chapters.map((c) => (
           <option key={c.number} value={c.number}>
-            {c.number === 17 ? "T" : c.number} · {c.title[lang]}
+            {c.number === 17 ? "" : `${c.number} · `}{c.title[lang]}
           </option>
         ))}
       </select></div> : null}

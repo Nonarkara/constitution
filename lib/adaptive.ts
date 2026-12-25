@@ -102,22 +102,22 @@ export function analyzeUserLearning(
   const annotatedSectionsCount = Object.keys(annotations).length;
 
   // Build adaptive recommendations in 3 languages
-  let recTh = "เริ่มต้นฝึกฝนตามเส้นทางปกติ หมั่นทบทวนคำถามที่ตอบผิด";
-  let recEn = "Follow your daily learning path; focus on review intervals.";
-  let recZh = "按照常规路径练习，重点复习错题。";
+  let recTh = "เริ่มจากตรงไหนก็ได้ หมวดที่ตอบพลาดจะขึ้นมาให้เลือกตรงนี้";
+  let recEn = "Start anywhere. Chapters where you miss a question will appear here.";
+  let recZh = "从哪里开始都可以。答错过的章节会出现在这里。";
 
   if (weakestChapters.length > 0) {
     const topWeak = analysis.find((row) => row.chapter === weakestChapters[0])!;
     const topChapterTitle = topWeak.title.th;
-    recTh = `ระบบตรวจพบว่าคุณควรเน้น "${topChapterTitle}"${topWeak.chapter === 17 ? "" : ` (หมวด ${topWeak.chapter})`} มีข้อที่ควรเสริมความแม่นยำ`;
-    recEn = `We noticed ${topWeak.chapter === 17 ? topWeak.title.en : `Chapter ${topWeak.chapter} (${topWeak.title.en})`} has areas to reinforce.`;
-    recZh = `系统发现您在${topWeak.chapter === 17 ? topWeak.title.zh : `第${topWeak.chapter}章（${topWeak.title.zh}）`}有待加强，建议重点攻克。`;
+    recTh = `ตอบพลาดมากที่สุดใน "${topChapterTitle}"${topWeak.chapter === 17 ? "" : ` (หมวด ${topWeak.chapter})`} ลองกลับไปทวนอีกรอบ`;
+    recEn = `You have missed the most in ${topWeak.chapter === 17 ? topWeak.title.en : `Chapter ${topWeak.chapter} (${topWeak.title.en})`}.`;
+    recZh = `你在${topWeak.chapter === 17 ? topWeak.title.zh : `第${topWeak.chapter}章（${topWeak.title.zh}）`}答错最多，可以再复习一遍。`;
   }
 
   if (annotatedSectionsCount > 0) {
-    recTh += ` และคุณมีบันทึกช่วยจำส่วนตัว ${annotatedSectionsCount} มาตรา สามารถทบทวนผ่านการ์ดความจำได้`;
-    recEn += ` You also have ${annotatedSectionsCount} annotated sections ready in your Flashcard deck.`;
-    recZh += ` 您还在${annotatedSectionsCount}条法条中添加了个人笔记，可在闪卡中针对性复习。`;
+    recTh += ` มี ${annotatedSectionsCount} มาตราที่คุณจดโน้ตไว้ เปิดทวนในการ์ดความจำได้`;
+    recEn += ` Your notes on ${annotatedSectionsCount} ${annotatedSectionsCount === 1 ? "section" : "sections"} are in your flashcards too.`;
+    recZh += ` 你做过笔记的${annotatedSectionsCount}条条文，也可以用闪卡复习。`;
   }
 
   return {

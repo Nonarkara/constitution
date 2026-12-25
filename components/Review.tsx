@@ -5,7 +5,8 @@ import { questionIndex as questions } from "@/lib/outline";
 import { mixedPracticeQueue } from "@/lib/shuffle";
 import { prioritizedReview, attemptedCount, dueStudyItems, REVIEW_BATCH } from "@/lib/review-queue";
 import { useStudy } from "./Provider";
-import { tr } from "@/lib/i18n";
+import { chapterLabel, tr } from "@/lib/i18n";
+import { enNoun } from "@/lib/grammar";
 import dynamic from "next/dynamic";
 const Quiz = dynamic(() => import("./Quiz").then((m) => m.Quiz));
 import { analyzeUserLearning } from "@/lib/adaptive";
@@ -97,9 +98,9 @@ export function Review() {
         <h2>
           {tr(
             lang,
-            "ระบบแนะนำสำหรับคุณโดยเฉพาะ",
-            "Customized for Your Learning Profile",
-            "为您量身定制的专项复习",
+            "หรือเลือกเรื่องที่อยากฝึก",
+            "Or choose what to practise",
+            "或选择想练的内容",
           )}
         </h2>
         <p className="micro">{profile.recommendation[lang]}</p>
@@ -111,8 +112,7 @@ export function Review() {
                 setActive(prioritizedReview(annotatedQuestions, progress, now, REVIEW_BATCH).map(q => q.id));
               }}
             >
-              <span className="mono">{annotatedQuestions.length}</span>
-              {tr(lang, "ทบทวนมาตราที่จดโน้ต", "Review My Annotated Sections", "复习我的笔记法条")}
+              {tr(lang, "มาตราที่จดโน้ตไว้", "Sections I took notes on", "我做过笔记的条文")}
             </button>
           )}
 
@@ -122,8 +122,7 @@ export function Review() {
                 setActive(prioritizedReview(weakQuestions, progress, now, REVIEW_BATCH).map(q => q.id));
               }}
             >
-              <span className="mono">{profile.weakestChapters.join(", ")}</span>
-              {tr(lang, "ฝึกหมวดที่ต้องเสริมจุดอ่อน", "Strengthen Weak Chapters", "强化薄弱章节专项")}
+              {tr(lang, "ข้อที่ตอบพลาดใน", "Missed questions: ", "错题：")}{profile.weakestChapters.map((c) => chapterLabel(lang, c)).join(", ")}
             </button>
           )}
 
@@ -132,17 +131,19 @@ export function Review() {
               setActive(mixedPracticeQueue(questions, REVIEW_BATCH).map(q => q.id));
             }}
           >
-            <span className="mono">8</span>
-            {tr(lang, "สุ่ม 8 ข้อรอบรวมหมวด", "Start 8-Question Mixed Practice", "随机8题综合练习")}
+            {tr(lang, `สุ่ม ${REVIEW_BATCH} ข้อจากทุกหมวด`, `${REVIEW_BATCH} questions from any chapter`, `从各章随机抽${REVIEW_BATCH}题`)}
           </button>
         </div>
       </div>
 
       <p className="micro">
-        {tr(
+        {studied === 0 ? tr(lang,
+          "ข้อที่ตอบถูกจะกลับมาให้ทวนในอีก 1, 3, 7 และ 14 วัน",
+          "Questions you get right come back after 1, 3, 7 and 14 days.",
+          "答对的题会在1、3、7、14天后再次出现。") : tr(
           lang,
           `เคยฝึก ${studied} ข้อ • มีบันทึกช่วยจำ ${Object.keys(annotations).length} มาตรา • ทบทวนหลังตอบถูกที่ 1, 3, 7 และ 14 วัน`,
-          `You’ve tried ${studied} questions · ${Object.keys(annotations).length} annotated sections · Correct answers return after 1, 3, 7 and 14 days`,
+          `You’ve tried ${studied} questions · ${enNoun(Object.keys(annotations).length, "annotated section", "annotated sections")} · Correct answers return after 1, 3, 7 and 14 days`,
           `已练习${studied}题 · 已做笔记${Object.keys(annotations).length}条 · 答对后按1、3、7、14天间隔复习`,
         )}
       </p>

@@ -18,9 +18,9 @@ export function PracticeTabs() {
         className="practice-tab"
         href="/practice/pokklong/"
         aria-current={pokklong ? "page" : undefined}
-        aria-label={tr(lang, "ปกครอง (เบต้า)", "Pokklong (to govern), beta", "治理（测试版）")}
+        aria-label={tr(lang, "ปกครอง (เบต้า)", "Public administration, beta", "治理（测试版）")}
       >
-        {tr(lang, "ปกครอง", "Pokklong (to govern)", "治理")}
+        {tr(lang, "ปกครอง", "Public administration", "治理")}
         <span className="practice-beta">{tr(lang, "เบต้า", "beta", "测试版")}</span>
       </Link>
     </nav>

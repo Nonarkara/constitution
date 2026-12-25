@@ -239,10 +239,12 @@ export function Flashcards() {
                 `第 ${cardNumber} / ${deck.length} 张`,
               )}
             </span>
-            <span>
-              {masteredCards.size} {tr(lang, "จำได้รอบนี้", "Recalled this round", "本轮记得")} ·{" "}
-              {needReviewCards.size} {tr(lang, "ต้องทวนซ้ำ", "Needs Review", "需复习")}
-            </span>
+            {masteredCards.size + needReviewCards.size > 0 && <span>
+              {tr(lang,
+                `นึกออก ${masteredCards.size} · ต้องทวน ${needReviewCards.size}`,
+                `${masteredCards.size} recalled · ${needReviewCards.size} to review`,
+                `记得${masteredCards.size} · 需复习${needReviewCards.size}`)}
+            </span>}
           </div>
 
           <progress

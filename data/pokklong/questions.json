@@ -1,9 +1,9 @@
 {
   "meta": {
     "title": {
-      "th": "ปกครอง (เบต้า)",
-      "en": "Pokklong (to govern), beta",
-      "zh": "治理（测试版）"
+      "th": "ปกครอง",
+      "en": "Public administration (Pokklong)",
+      "zh": "治理"
     },
     "version": "0.1-beta",
     "languages": [

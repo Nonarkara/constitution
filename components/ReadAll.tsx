@@ -319,17 +319,26 @@ function renderTokens(text: string, start: number, tokens: Token[], open: (s: Sh
       continue;
     }
     parts.push(
-      <button
+      // A <button> is laid out as one box, so a long term broke the sentence
+      // of law around it. A span wraps with the words it belongs to.
+      <span
         key={t.start}
+        role="button"
+        tabIndex={0}
         className="inline-term"
         onClick={(e) => {
           e.stopPropagation();
           if (!document.getSelection()?.isCollapsed) return;
           open({ kind: "term", id: t.id });
         }}
+        onKeyDown={(e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault();
+          open({ kind: "term", id: t.id });
+        }}
       >
         {label}
-      </button>,
+      </span>,
     );
     cursor = t.end;
   }

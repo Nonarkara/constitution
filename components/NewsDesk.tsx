@@ -179,7 +179,7 @@ export function NewsDesk() {
                 )}
           <span className="news-status-time micro">
             {" · "}
-            {tr(lang, "เก็บสำเร็จล่าสุด", "Last harvest", "最近成功采集")}
+            {tr(lang, "อัปเดตล่าสุด", "Last updated", "最近更新")}
             {" "}
             {snapshot.sources.some((s) => s.lastSuccess)
               ? date(

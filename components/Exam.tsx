@@ -218,7 +218,7 @@ export function Exam() {
             {result.byChapter.map(([c, row]) => (
               <tr key={c}>
                 <td>
-                  {c === 17 ? "T" : c} · {chapters.find((h) => h.number === c)?.title[lang]}
+                  {c === 17 ? "" : `${c} · `}{chapters.find((h) => h.number === c)?.title[lang]}
                 </td>
                 <td className="mono">
                   {row.right}/{row.total}

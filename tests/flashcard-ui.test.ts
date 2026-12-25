@@ -68,7 +68,7 @@ test("flashcards render no answer or rating until reveal, and clear both on adva
     await React.act(async () => answer().querySelectorAll("button")[1].click());
     hidden();
     assert.match(doc.querySelector(".flashcard-question h2")?.textContent ?? "", /Second recall/);
-    assert.match(doc.querySelector(".flashcard-meta-bar")?.textContent ?? "", /1 Recalled this round/);
+    assert.match(doc.querySelector(".flashcard-meta-bar")?.textContent ?? "", /1 recalled/);
   } finally {
     await React.act(async () => root.unmount());
     window.close();

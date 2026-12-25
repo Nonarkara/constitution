@@ -77,6 +77,21 @@ const VIOLATIONS = [
     rule: ".explore-groups a{background:var(--accent)!important;border-color:var(--accent)!important}",
     expect: "dominant affordances compete",
   },
+  {
+    name: "a guide chapter unrolls end to end",
+    rule: ".bible-topic:not([open])::details-content{content-visibility:visible!important;display:block!important}",
+    expect: "phone screens",
+  },
+  {
+    name: "a term is laid out as one box inside the law",
+    rule: ".inline-term{display:inline-block!important}",
+    expect: "break the sentence of law",
+  },
+  {
+    name: "the pyramid's names shrink out of reach",
+    rule: ".svg-label{font-size:8px!important}",
+    expect: "drawn label renders",
+  },
 ];
 
 function runGate() {

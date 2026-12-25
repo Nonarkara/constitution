@@ -112,20 +112,22 @@ export function CivicNotebook() {
         })}
       </nav>
       <article className="civic-room">
-        <h2>{current.name[lang]}</h2>
+        <div className="civic-room-head">
+          <h2>{current.name[lang]}</h2>
+          <button
+            className="primary"
+            disabled={!ready}
+            onClick={() => setExercise(civicQueue(ids, progress, Date.now()))}
+          >
+            {tr(
+              lang,
+              `ลองตรวจ ${ids.length} คำสัญญา`,
+              `Check ${ids.length} promises`,
+              `核查${ids.length}个承诺`,
+            )}&nbsp;→
+          </button>
+        </div>
         <p>{current.story[lang]}</p>
-        <button
-          className="primary"
-          disabled={!ready}
-          onClick={() => setExercise(civicQueue(ids, progress, Date.now()))}
-        >
-          {tr(
-            lang,
-            `ลองตรวจ ${ids.length} คำสัญญา`,
-            `Check ${ids.length} promises`,
-            `核查${ids.length}个承诺`,
-          )}&nbsp;→
-        </button>
         <p className="civic-rule">{current.fact[lang]}</p>
         <details>
           <summary>

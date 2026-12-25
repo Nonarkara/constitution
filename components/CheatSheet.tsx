@@ -162,6 +162,14 @@ export function CheatSheet() {
     },
   ];
 
+  const pyramidNames = [
+    tr(lang, "1. รัฐธรรมนูญ", "1. Constitution", "1. 宪法"),
+    tr(lang, "2. พ.ร.ป. พ.ร.บ. พ.ร.ก.", "2. Acts and decrees", "2. 法律与紧急法令"),
+    tr(lang, "3. พระราชกฤษฎีกา", "3. Royal decrees", "3. 皇家法令"),
+    tr(lang, "4. กฎกระทรวง ประกาศกระทรวง", "4. Ministerial regulations", "4. 部级规章"),
+    tr(lang, "5. ข้อบัญญัติท้องถิ่น", "5. Local ordinances", "5. 地方规章"),
+  ];
+
   // Amendment Steps for Tab 2
   const amendmentSteps = [
     {
@@ -498,101 +506,35 @@ export function CheatSheet() {
 
           <div className="crayon-diagram-box">
             {/* SVG Crayon Pyramid */}
+            {/* Drawn at phone size: a 600-unit drawing squeezed into 354px set
+                its labels at 8px. The top is flat so tier one can hold its name. */}
             <svg
-              viewBox="0 0 600 320"
-              className="crayon-svg"
+              viewBox="0 0 360 290"
+              className="crayon-svg pyramid-svg"
               role="group"
               aria-label={tr(lang, "แผนภาพปิรามิดลำดับศักดิ์ของกฎหมาย", "Legal hierarchy pyramid diagram", "法律位阶金字塔图")}
             >
-              {/* Tier 1: Constitution (Top) */}
-              <polygon
-                points="300,20 220,75 380,75"
-                fill={pyramidLevel === 0 ? "var(--accent)" : "var(--paper)"}
-                stroke="var(--ink)"
-                strokeWidth={pyramidLevel === 0 ? 3 : 1.5}
-                className="pyramid-tier"
-                onClick={() => setPyramidLevel(0)}
-                onKeyDown={(event) => selectTierByKey(event, 0)}
-                tabIndex={0}
-                role="button"
-                aria-pressed={pyramidLevel === 0}
-                aria-label={pyramidLevels[0].title}
-              />
-              <text x="300" y="55" textAnchor="middle" className="svg-label font-bold" pointerEvents="none">
-                1. รัฐธรรมนูญ (ม.5)
-              </text>
-
-              {/* Tier 2: Organic Acts, Acts, Decrees */}
-              <polygon
-                points="220,77 380,77 440,135 160,135"
-                fill={pyramidLevel === 1 ? "var(--accent)" : "var(--wash)"}
-                stroke="var(--ink)"
-                strokeWidth={pyramidLevel === 1 ? 3 : 1.5}
-                className="pyramid-tier"
-                onClick={() => setPyramidLevel(1)}
-                onKeyDown={(event) => selectTierByKey(event, 1)}
-                tabIndex={0}
-                role="button"
-                aria-pressed={pyramidLevel === 1}
-                aria-label={pyramidLevels[1].title}
-              />
-              <text x="300" y="112" textAnchor="middle" className="svg-label" pointerEvents="none">
-                2. พ.ร.ป. / พ.ร.บ. / พ.ร.ก.
-              </text>
-
-              {/* Tier 3: Royal Decrees */}
-              <polygon
-                points="160,137 440,137 500,195 100,195"
-                fill={pyramidLevel === 2 ? "var(--accent)" : "var(--paper)"}
-                stroke="var(--ink)"
-                strokeWidth={pyramidLevel === 2 ? 3 : 1.5}
-                className="pyramid-tier"
-                onClick={() => setPyramidLevel(2)}
-                onKeyDown={(event) => selectTierByKey(event, 2)}
-                tabIndex={0}
-                role="button"
-                aria-pressed={pyramidLevel === 2}
-                aria-label={pyramidLevels[2].title}
-              />
-              <text x="300" y="172" textAnchor="middle" className="svg-label" pointerEvents="none">
-                3. พระราชกฤษฎีกา (พ.ร.ฎ. ม.175)
-              </text>
-
-              {/* Tier 4: Ministerial Regs */}
-              <polygon
-                points="100,197 500,197 550,255 50,255"
-                fill={pyramidLevel === 3 ? "var(--accent)" : "var(--wash)"}
-                stroke="var(--ink)"
-                strokeWidth={pyramidLevel === 3 ? 3 : 1.5}
-                className="pyramid-tier"
-                onClick={() => setPyramidLevel(3)}
-                onKeyDown={(event) => selectTierByKey(event, 3)}
-                tabIndex={0}
-                role="button"
-                aria-pressed={pyramidLevel === 3}
-                aria-label={pyramidLevels[3].title}
-              />
-              <text x="300" y="232" textAnchor="middle" className="svg-label" pointerEvents="none">
-                4. กฎกระทรวง / ประกาศกระทรวง
-              </text>
-
-              {/* Tier 5: Local Ordinances (Base) */}
-              <polygon
-                points="50,257 550,257 590,310 10,310"
-                fill={pyramidLevel === 4 ? "var(--accent)" : "var(--paper)"}
-                stroke="var(--ink)"
-                strokeWidth={pyramidLevel === 4 ? 3 : 1.5}
-                className="pyramid-tier"
-                onClick={() => setPyramidLevel(4)}
-                onKeyDown={(event) => selectTierByKey(event, 4)}
-                tabIndex={0}
-                role="button"
-                aria-pressed={pyramidLevel === 4}
-                aria-label={pyramidLevels[4].title}
-              />
-              <text x="300" y="290" textAnchor="middle" className="svg-label" pointerEvents="none">
-                5. ข้อบัญญัติท้องถิ่น (ม.249–250)
-              </text>
+              {pyramidNames.map((name, level) => {
+                const top = 5 + level * 56, half = 54 + level * 24;
+                return (
+                  <g key={level}>
+                    <polygon
+                      points={`${180 - half},${top} ${180 + half},${top} ${202 + half},${top + 54} ${158 - half},${top + 54}`}
+                      fill={pyramidLevel === level ? "var(--accent)" : level % 2 ? "var(--wash)" : "var(--paper)"}
+                      stroke="var(--ink)"
+                      strokeWidth={pyramidLevel === level ? 3 : 1.5}
+                      className="pyramid-tier"
+                      onClick={() => setPyramidLevel(level)}
+                      onKeyDown={(event) => selectTierByKey(event, level)}
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={pyramidLevel === level}
+                      aria-label={pyramidLevels[level].title}
+                    />
+                    <text x="180" y={top + 32} textAnchor="middle" className={level ? "svg-label" : "svg-label font-bold"} pointerEvents="none">{name}</text>
+                  </g>
+                );
+              })}
             </svg>
           </div>
 
@@ -682,7 +624,7 @@ export function CheatSheet() {
 
           <div className="decision-tree-container">
             <div className="tree-step">
-              <span className="mono tree-badge">GATE 1</span>
+              <span className="mono tree-badge">{tr(lang, "ด่านที่ 1", "Gate 1", "第1关")}</span>
               <h4>{tr(lang, "ความจำเป็นรีบด่วน", "Urgent & Inevitable Necessity", "迫切且不可避免的需要")}</h4>
               <p>
                 {tr(
@@ -697,7 +639,7 @@ export function CheatSheet() {
             <div className="tree-arrow mono">{tr(lang, "↓ ครบทั้งเหตุและความจำเป็นรีบด่วน", "↓ PURPOSE AND URGENT NECESSITY", "↓ 目的与紧急必要性均满足")}</div>
 
             <div className="tree-step">
-              <span className="mono tree-badge">GATE 2</span>
+              <span className="mono tree-badge">{tr(lang, "ด่านที่ 2", "Gate 2", "第2关")}</span>
               <h4>{tr(lang, "พระมหากษัตริย์ทรงตรา พ.ร.ก.", "The King Issues the Decree", "国王颁布紧急法令")}</h4>
               <p>
                 {tr(
@@ -712,7 +654,7 @@ export function CheatSheet() {
             <div className="tree-arrow mono">{tr(lang, "↓ ตรวจโดยศาลก่อนอนุมัติ หากมีคำร้อง", "↓ OPTIONAL CHECK BEFORE APPROVAL", "↓ 批准前的可选司法审查")}</div>
 
             <div className="tree-step">
-              <span className="mono tree-badge">GATE 3</span>
+              <span className="mono tree-badge">{tr(lang, "ด่านที่ 3", "Gate 3", "第3关")}</span>
               <h4>{tr(lang, "ศาลรัฐธรรมนูญตรวจสอบ (ม.173)", "Constitutional Court Check (Sec 173)", "宪法法院审查 (第173条)")}</h4>
               <p>
                 {tr(
@@ -726,7 +668,7 @@ export function CheatSheet() {
             <div className="tree-arrow mono">{tr(lang, "↓ เสนอสภาคราวประชุมถัดไปโดยไม่ชักช้า", "↓ SUBMIT NEXT SITTING WITHOUT DELAY", "↓ 下次会议毫不迟延地提交")}</div>
 
             <div className="tree-step">
-              <span className="mono tree-badge">GATE 4</span>
+              <span className="mono tree-badge">{tr(lang, "ด่านที่ 4", "Gate 4", "第4关")}</span>
               <h4>{tr(lang, "ด่านสภาตรวจสอบ (ม.172 ว.3)", "Parliamentary Approval Gate", "国会审查批准门")}</h4>
               <p>
                 {tr(
@@ -788,54 +730,54 @@ export function CheatSheet() {
 
             {/* Scale SVG */}
             <svg
-              viewBox="0 0 500 220"
-              className="crayon-svg"
+              viewBox="0 0 360 200"
+              className="crayon-svg pyramid-svg"
               role="img"
               aria-label={tr(lang, "ตาชั่งความได้สัดส่วน", "Scale of proportionality", "比例原则天平")}
             >
               {/* Stand */}
-              <line x1="250" y1="40" x2="250" y2="190" stroke="var(--ink)" strokeWidth="4" />
-              <line x1="180" y1="190" x2="320" y2="190" stroke="var(--ink)" strokeWidth="4" />
+              <line x1="180" y1="40" x2="180" y2="190" stroke="var(--ink)" strokeWidth="4" />
+              <line x1="120" y1="190" x2="240" y2="190" stroke="var(--ink)" strokeWidth="4" />
 
               {/* Fulcrum and Beam */}
               {scaleFactor === "balance" && (
                 <>
-                  <line x1="100" y1="70" x2="400" y2="70" stroke="var(--accent)" strokeWidth="4" />
+                  <line x1="88" y1="70" x2="272" y2="70" stroke="var(--accent)" strokeWidth="4" />
                   {/* Left Pan: State Interest */}
-                  <line x1="100" y1="70" x2="60" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
-                  <line x1="100" y1="70" x2="140" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
-                  <rect x="50" y="130" width="100" height="20" fill="var(--paper)" stroke="var(--ink)" />
-                  <text x="100" y="145" textAnchor="middle" className="svg-label">{tr(lang, "ประโยชน์สาธารณะ", "Public interest", "公共利益")}</text>
+                  <line x1="88" y1="70" x2="48" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
+                  <line x1="88" y1="70" x2="128" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
+                  <rect x="8" y="130" width="160" height="20" fill="var(--paper)" stroke="var(--ink)" />
+                  <text x="88" y="145" textAnchor="middle" className="svg-label">{tr(lang, "ประโยชน์สาธารณะ", "Public interest", "公共利益")}</text>
 
                   {/* Right Pan: Personal Rights */}
-                  <line x1="400" y1="70" x2="360" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
-                  <line x1="400" y1="70" x2="440" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
-                  <rect x="350" y="130" width="100" height="20" fill="var(--paper)" stroke="var(--ink)" />
-                  <text x="400" y="145" textAnchor="middle" className="svg-label">{tr(lang, "สิทธิเสรีภาพ", "Rights and liberties", "权利与自由")}</text>
+                  <line x1="272" y1="70" x2="232" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
+                  <line x1="272" y1="70" x2="312" y2="130" stroke="var(--ink)" strokeWidth="1.5" />
+                  <rect x="192" y="130" width="160" height="20" fill="var(--paper)" stroke="var(--ink)" />
+                  <text x="272" y="145" textAnchor="middle" className="svg-label">{tr(lang, "สิทธิเสรีภาพ", "Rights and liberties", "权利与自由")}</text>
                 </>
               )}
 
               {scaleFactor === "excess" && (
                 <>
-                  <line x1="100" y1="110" x2="400" y2="30" stroke="var(--bad-line)" strokeWidth="4" />
+                  <line x1="88" y1="110" x2="272" y2="30" stroke="var(--bad-line)" strokeWidth="4" />
                   {/* Left Pan lower: Excessive State intervention */}
-                  <line x1="100" y1="110" x2="60" y2="170" stroke="var(--ink)" strokeWidth="1.5" />
-                  <line x1="100" y1="110" x2="140" y2="170" stroke="var(--ink)" strokeWidth="1.5" />
-                  <rect x="50" y="170" width="100" height="20" fill="var(--bad-wash)" stroke="var(--ink)" />
-                  <text x="100" y="185" textAnchor="middle" className="svg-label">{tr(lang, "รัฐแทรกแซงล้นเกิน", "Excessive intervention", "过度干预")}</text>
+                  <line x1="88" y1="110" x2="48" y2="170" stroke="var(--ink)" strokeWidth="1.5" />
+                  <line x1="88" y1="110" x2="128" y2="170" stroke="var(--ink)" strokeWidth="1.5" />
+                  <rect x="8" y="170" width="160" height="20" fill="var(--bad-wash)" stroke="var(--ink)" />
+                  <text x="88" y="185" textAnchor="middle" className="svg-label">{tr(lang, "รัฐแทรกแซงล้นเกิน", "Excessive intervention", "过度干预")}</text>
 
                   {/* Right Pan elevated */}
-                  <line x1="400" y1="30" x2="360" y2="90" stroke="var(--ink)" strokeWidth="1.5" />
-                  <line x1="400" y1="30" x2="440" y2="90" stroke="var(--ink)" strokeWidth="1.5" />
-                  <rect x="350" y="90" width="100" height="20" fill="var(--bad-wash)" stroke="var(--ink)" />
-                  <text x="400" y="105" textAnchor="middle" className="svg-label">{tr(lang, "สิทธิถูกลิดรอนเกินเหตุ", "Excessive restriction", "过度限制")}</text>
+                  <line x1="272" y1="30" x2="232" y2="90" stroke="var(--ink)" strokeWidth="1.5" />
+                  <line x1="272" y1="30" x2="312" y2="90" stroke="var(--ink)" strokeWidth="1.5" />
+                  <rect x="192" y="90" width="160" height="20" fill="var(--bad-wash)" stroke="var(--ink)" />
+                  <text x="272" y="105" textAnchor="middle" className="svg-label">{tr(lang, "สิทธิถูกลิดรอนเกินเหตุ", "Excessive restriction", "过度限制")}</text>
                 </>
               )}
 
               {scaleFactor === "core" && (
                 <>
-                  <line x1="100" y1="130" x2="400" y2="10" stroke="var(--bad)" strokeWidth="4" />
-                  <text x="250" y="30" textAnchor="middle" fill="var(--bad)" className="svg-label font-bold">
+                  <line x1="88" y1="130" x2="272" y2="10" stroke="var(--bad)" strokeWidth="4" />
+                  <text x="4" y="18" fill="var(--bad)" className="svg-label font-bold">
                     {tr(lang, "ต้องไม่กระทบศักดิ์ศรีความเป็นมนุษย์", "Must respect human dignity", "不得损害人的尊严")}
                   </text>
                 </>
