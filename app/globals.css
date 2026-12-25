@@ -3742,7 +3742,14 @@ main:has(> .home-dashboard) { padding-bottom: 16px; }
 .civic-notebook > h1 { margin: 0 0 4px; }
 .civic-notebook > p:first-of-type { margin: 0 0 8px; }
 .civic-panorama { margin: 6px 0; text-align: center; }
-.civic-panorama img { width: 100%; height: auto; max-height: 220px; object-fit: contain; }
+.civic-scenes { display: grid; grid-template-columns: 528fr 447fr 590fr 607fr; max-width: 660px; margin-inline: auto; }
+.civic-scenes span { display: block; position: relative; overflow: hidden; }
+.civic-scenes img { position: absolute; top: 0; max-width: none; height: auto; }
+/* A phone shows one room at a readable size: the one being studied. */
+@media (max-width: 720px) {
+  .civic-scenes { display: flex; justify-content: center; height: 160px; }
+  .civic-scenes span:not([data-current="true"]) { display: none; }
+}
 .civic-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 3px solid var(--ink); margin-block: 8px; }
 .civic-rooms button { display: flex; flex-direction: column; text-align: left; gap: 2px; padding: 6px 8px; border: 0; background: transparent; }
 .civic-rooms button[aria-pressed="true"] { text-decoration:underline; text-decoration-color:var(--accent-deep); text-underline-offset:4px; }
@@ -4675,6 +4682,11 @@ footer {
 }
 .palace-recall > .palace-picture { width:min(100%,168px); justify-self:center; }
 .palace-caption { max-width:56ch; }
+/* A fixed width, so opening the answer never makes the paper jump sideways. */
+@media (min-width:721px) {
+  .palace-recall { width:min(100%,560px); }
+  .palace-recall:has(.palace-reveal[aria-expanded="true"]) { padding-block:28px; }
+}
 .palace-story { margin:0 0 8px; color:var(--muted); }
 .palace-prompt { margin:0 0 8px; }
 .palace-reveal,.palace-answer > button { padding-inline:12px; }
@@ -4698,6 +4710,7 @@ footer {
   [data-theme="dark"] .palace-recall { padding:8px 18px 16px; }
   [data-theme="dark"] .civic-panorama { margin-inline:calc(50% - 50vw); padding-inline:18px; }
   .palace-recall > .palace-picture { width:min(56%,184px); }
+  [data-theme="dark"] .palace-recall { margin-block-start:12px; }
   .palace-story,.palace-prompt { margin:0 0 6px; }
   .header .brand small { display:none; }
   .header-settings,.languages button { min-height:44px; }

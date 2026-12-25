@@ -15,6 +15,8 @@ import {
 } from "@/lib/civic";
 import { toggleBookmark } from "@/lib/marks";
 import { tr, sectionLabel } from "@/lib/i18n";
+// [left edge, width] of each room in the 2172px strip, in the same order as civicRooms.
+const civicScenes = [[0, 528], [528, 447], [975, 590], [1565, 607]];
 export function CivicNotebook() {
   const { lang, progress, marks, saveMarks, ready, storageError } = useStudy();
   const [room, setRoom] = useState("door");
@@ -61,18 +63,24 @@ export function CivicNotebook() {
         )}
       </p>
       <figure className="civic-panorama">
-        <Image
-          src="/illustrations/civic-palace-pastel.webp"
-          alt={tr(
+        <div className="civic-scenes" role="img" aria-label={tr(
             lang,
             "ติ๊กกี้เดินผ่านประตู โต๊ะบัตรเลือกตั้ง จัตุรัส และโต๊ะเงิน สี่จุดช่วยจำ",
             "Tikky visits a door, ballot table, public square and budget desk: four memory cues",
             "蒂琪走过门、选票桌、公共广场与预算桌：四个记忆线索",
-          )}
-          width={2172}
-          height={724}
-          sizes="(max-width:720px) 100vw, 900px"
-        />
+          )}>
+          {civicScenes.map(([left, width], i) => (
+            <span key={left} data-current={civicRooms[i]?.id === room} style={{ aspectRatio: `${width} / 726` }}>
+              <Image
+                src="/illustrations/civic-palace-pastel.webp"
+                alt=""
+                width={2172}
+                height={726}
+                style={{ width: `${217200 / width}%`, left: `${-left * 100 / width}%` }}
+              />
+            </span>
+          ))}
+        </div>
         <figcaption className="micro">
           {tr(
             lang,
