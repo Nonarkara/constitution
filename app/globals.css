@@ -39,6 +39,8 @@
   --display: 44px;
 }
 /* Mild: warm paper, lower blue light, softer ink — a desk lamp at night. */
+/* In the dark theme the room drawings keep a sheet of the mild paper, with its whole palette. */
+[data-theme="dark"] :is(.palace-recall, .civic-panorama),
 [data-theme="mild"] {
   color-scheme: light;
   --paper: #f3ecdc;
@@ -3739,8 +3741,8 @@ main:has(> .home-dashboard) { padding-bottom: 16px; }
 /* Four memory stations: artwork above, one active story below. */
 .civic-notebook > h1 { margin: 0 0 4px; }
 .civic-notebook > p:first-of-type { margin: 0 0 8px; }
-.civic-panorama { margin: 6px 0; }
-.civic-panorama img { width: 100%; height: auto; max-height: 156px; object-fit: contain; filter: var(--art); }
+.civic-panorama { margin: 6px 0; text-align: center; }
+.civic-panorama img { width: 100%; height: auto; max-height: 220px; object-fit: contain; }
 .civic-rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 3px solid var(--ink); margin-block: 8px; }
 .civic-rooms button { display: flex; flex-direction: column; text-align: left; gap: 2px; padding: 6px 8px; border: 0; background: transparent; }
 .civic-rooms button[aria-pressed="true"] { text-decoration:underline; text-decoration-color:var(--accent-deep); text-underline-offset:4px; }
@@ -3757,8 +3759,17 @@ main:has(> .home-dashboard) { padding-bottom: 16px; }
 
 /* Each illustrated strip uses the measured scene widths from PalacePicture. */
 .palace-picture { display:block; position:relative; width:100%; overflow:hidden; }
-.palace-picture img { position:absolute; top:0; max-width:none; height:100%; filter:var(--art); }
+.palace-picture img { position:absolute; top:0; max-width:none; height:100%; }
+/* These drawings are scenes painted on paper, so they are never cut out: multiply
+   lets the paper take the colour of whatever it lies on. */
+.palace-picture img,.civic-panorama img { mix-blend-mode:multiply; filter:brightness(1.025); }
+[data-theme="dark"] .palace-picture { background:#f3ecdc; }
+[data-theme="dark"] .palace-recall .palace-picture { background:none; }
+[data-theme="dark"] :is(.palace-recall,.civic-panorama) { background:var(--paper); color:var(--ink); padding:8px 16px; }
 .palace-picture-small { width:48px; flex-shrink:0; }
+/* One tile size for every room, whatever the width of its panel. */
+.palace-picture-small { aspect-ratio:4/5 !important; }
+.palace-picture.palace-picture-small img { height:auto; top:50%; transform:translateY(-50%); }
 .palace-index {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -4668,7 +4679,7 @@ footer {
 .palace-prompt { margin:0 0 8px; }
 .palace-reveal,.palace-answer > button { padding-inline:12px; }
 .palace-reveal { transition-property:transform; }
-.palace-reveal[aria-expanded="true"] { border-color:transparent; padding-inline:0; text-decoration:underline; }
+.palace-reveal[aria-expanded="true"],.palace-reveal[aria-expanded="true"]:hover { border-color:transparent; background:none; padding-inline:0; text-decoration:underline; }
 .palace-answer {
   max-width:62ch;
   margin-block-start:4px;
@@ -4683,6 +4694,9 @@ footer {
 @media (max-width:720px) {
   .palace-recall { grid-template-columns:minmax(0,1fr); gap:6px; }
   .palace-caption { max-width:none; }
+  .palace-recall { margin-inline:calc(50% - 50vw); padding:8px 18px 16px; }
+  [data-theme="dark"] .palace-recall { padding:8px 18px 16px; }
+  [data-theme="dark"] .civic-panorama { margin-inline:calc(50% - 50vw); padding-inline:18px; }
   .palace-recall > .palace-picture { width:min(56%,184px); }
   .palace-story,.palace-prompt { margin:0 0 6px; }
   .header .brand small { display:none; }

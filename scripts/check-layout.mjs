@@ -218,7 +218,7 @@ function measure(route, w, d) {
       if (gap < 0 || gap > 12 || revealBounds.bottom > win.innerHeight) {
         rec.openingError = 'memory question and reveal action are separated';
       } else if (w === 390 && (!picture || !cue || picture.getBoundingClientRect().width < 180 ||
-        questionBounds.width < recall.getBoundingClientRect().width - 1 ||
+        questionBounds.width < recall.clientWidth - parseFloat(win.getComputedStyle(recall).paddingLeft) * 2 - 1 ||
         cue.getBoundingClientRect().top < picture.getBoundingClientRect().bottom ||
         questionBounds.top < cue.getBoundingClientRect().bottom)) {
         rec.openingError = 'memory puzzle and question lose their reading width or order';
