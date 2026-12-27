@@ -4685,9 +4685,10 @@ footer {
 /* A fixed width, so opening the answer never makes the paper jump sideways. */
 @media (min-width:721px) {
   .palace-recall { width:min(100%,560px); }
+  .palace-recall > .palace-picture { width:160px; }
   .palace-recall:has(.palace-reveal[aria-expanded="true"]) { padding-block:28px; }
 }
-.palace-story { margin:0 0 8px; color:var(--muted); }
+.palace-story { margin:0 0 8px; color:var(--muted); font-size:var(--micro); }
 .palace-prompt { margin:0 0 8px; }
 .palace-reveal,.palace-answer > button { padding-inline:12px; }
 .palace-reveal { transition-property:transform; }
@@ -4712,6 +4713,9 @@ footer {
   .palace-recall > .palace-picture { width:min(56%,184px); }
   [data-theme="dark"] .palace-recall { margin-block-start:12px; }
   .palace-story,.palace-prompt { margin:0 0 6px; }
+  /* One centre line for drawing, words and button; the answer stays a left-aligned read. */
+  .palace-caption { text-align:center; }
+  .palace-answer { text-align:start; }
   .header .brand small { display:none; }
   .header-settings,.languages button { min-height:44px; }
   .sidebar { padding-top:0; }
