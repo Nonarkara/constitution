@@ -1452,12 +1452,16 @@ html[data-large="true"] {
 .cheatsheet-page {
   margin-bottom: 0;
 }
-.cheatsheet-tabs {
+/* Six tabs: 2, 3 or 6 to a row, so none is ever left alone, and columns share edges. */
+.flow-tabs.cheatsheet-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 4px;
   margin: 14px 0;
 }
-.cheatsheet-tabs button { padding:6px 8px; }
+.flow-tabs.cheatsheet-tabs button { width:100%; padding:6px 8px; }
+@media (min-width: 641px) { .flow-tabs.cheatsheet-tabs { grid-template-columns: repeat(3, minmax(0, max-content)); } }
+@media (min-width: 1100px) { .flow-tabs.cheatsheet-tabs { grid-template-columns: repeat(6, minmax(0, max-content)); } }
 .pokklong-session li button > :last-child { white-space: nowrap; }
 .drill-method { margin-block:8px; }
 .drill-method summary { width:fit-content; min-height:44px; padding-block:10px; cursor:pointer; }
@@ -1678,11 +1682,6 @@ html[data-large="true"] {
   margin: 10px 0 12px;
   font-size: var(--body);
   font-weight: 500;
-}
-@media (max-width: 600px) {
-  .cheatsheet-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* ============================================================
@@ -2595,6 +2594,8 @@ main:has(> .home-dashboard) { padding-bottom: 16px; }
 }
 .exam-paper-row {
   display: grid;
+  width: 100%;
+  place-content: start;
   gap: 1px;
   padding: 11px 0;
   text-align: left;
@@ -4947,18 +4948,25 @@ main > .crumbs, main > .page-back { margin-bottom: 8px; }
 /* On a phone, continue the lesson under the illustration as soon as its edge
    ends. Long guide titles and chapter selectors get the whole reading width. */
 @media (max-width: 720px) {
+  /* Drawing beside the title, everything else at full width underneath: text
+     wrapping round a drawing strands single words below it. */
   .study-opening,
   html[data-large="true"] .study-opening,
   .intro-copy:not(.intro-copy--map):has(> .study-art + .intro-text),
-  html[data-large="true"] .intro-copy:not(.intro-copy--map):has(> .study-art + .intro-text) {
-    display: flow-root;
+  html[data-large="true"] .intro-copy:not(.intro-copy--map):has(> .study-art + .intro-text),
+  .tikki-hero {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    align-content: start;
+    gap: 8px 12px;
   }
   .study-opening > .study-art,
-  .intro-copy > .study-art {
-    float: left;
-    margin: 0 12px 8px 0;
-  }
-  .study-opening > .study-art { width: min(36%, 128px); }
+  .intro-copy > .study-art,
+  .tikki-hero-art { grid-area: 1 / 1; width: 104px; max-width: none; margin: 0; float: none; }
+  .study-opening-copy, .intro-text, .tikki-hero-copy { display: contents; }
+  .study-opening-copy > *, .intro-text > *, .tikki-hero-copy > * { grid-column: 1 / -1; justify-self: start; }
+  .study-opening-copy > h1, .intro-text > h1, .tikki-hero-copy > h1 { grid-area: 1 / 2; margin: 0; }
   .read-head .lookup-label { display: block; clear: both; }
 }
 @media (max-width: 720px) {
@@ -4979,9 +4987,9 @@ main > .crumbs, main > .page-back { margin-bottom: 8px; }
 .polls-page .poll-choices { margin: 4px 0; padding-block: 0; }
 .polls-page .poll-choices .answer { min-height: 44px; padding: 6px 10px; margin-bottom: 4px; }
 .polls-page [role="status"]:empty { display: none; }
+.polls-page .reader-navigation { width: 100%; }
 @media (max-width: 720px) {
   .polls-page .study-opening { margin-bottom: 10px; }
-  .polls-page .study-opening > .study-art { width: min(28%, 104px); }
 }
 
 .intro-copy--map > .study-art { float: right; margin: 0 0 8px 12px; }
