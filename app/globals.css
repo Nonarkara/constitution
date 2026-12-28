@@ -5091,3 +5091,10 @@ main > .crumbs, main > .page-back { margin-bottom: 8px; }
 .notes-filter-row { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; }
 .notes-filter-row .notes-filter { width:auto; max-width:100%; margin:0; }
 .notes-map-region { margin-block-start:24px; }
+
+/* A standing note is a quiet line, not a box competing with the page's one
+   button. Alerts and status messages carry a role and keep the box. */
+p.notice:not([role]) { padding:0; border:0; background:none; color:var(--muted); }
+/* The page's action and its reason end before the reading starts. */
+.action-panel:has(> .action-panel-reason) { margin-bottom:24px; }
+@media (max-width:720px) { .intro-copy--map > .study-art { width:104px; } }
